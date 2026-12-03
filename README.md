@@ -10,10 +10,12 @@
         </p>
         <h2>更新項目</h2>
         <p>
+            <a href="https://boyoyon.github.io/HTMLs_translated_to_Japanese/papers/1983_ironies_of_automation.html">1983　自動化の皮肉</a><br>
+            　<a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261201_software_engineering_after_human_comprehension.html">人間が理解できるレベルを超えたソフトウェアエンジニアリング？コードではなくチェック項目をレビューしよう</a>　で引用されていた<br>
+            ---<br>
             <a href="https://boyoyon.github.io/HTMLs_translated_to_Japanese/papers/2026_proving_and_improving_PRH_with_jepas/2026_proving_and_improving_PRH_with_jepas.html">2026 JEPAを用いたプラトン的表現仮説の検証と改善</a><br>
             <a href="https://boyoyon.github.io/HTMLs_translated_to_Japanese/papers/2026_the_recipe_for_intelligence/2026_the_recipe_for_intelligence.html">2026 知能のレシピ</a><br>
             <a href="https://boyoyon.github.io/HTMLs_translated_to_Japanese/papers/2026_NeuroAI_and_Beyond/2026_NeuroAI_and_Beyond.html">2026 NeuroAIとその先へ</a><br>
-            ---<br>
             <a href="https://boyoyon.github.io/HTMLs_translated_to_Japanese/papers/2005_HOG/2005_HOG.html">2005 HOG</a><br>
             <a href="https://boyoyon.github.io/HTMLs_translated_to_Japanese/papers/1988_one_ai_or_many.html">1988 人工知能は一つかたくさんか?</a><br>
             <a href="https://boyoyon.github.io/HTMLs_translated_to_Japanese/papers/2026_illustrating_hyperbolic_surfaces/2026_illustrating_hyperbolic_surfaces.html">2026 メッシュ埋め込みによる双曲曲面の可視化</a><br>
