@@ -1,0 +1,1071 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        <meta charset="utf-8" />
+        <title>Ironies of Automation</title>
+        <style type="text/css">
+            p
+            {
+                padding-left: 2em;
+            }
+           .margin-abstract {
+               margin-left: 60px; /* 左マージンを広くする */
+               margin-right: 60px; /* 右マージンを広くする */
+           }
+        </style>
+    <style>
+        .styleRef { 
+            text-indent: -40px; /* 最初の行の字下げを逆方向に */
+            margin-left: 10px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+    <style>
+        .styleBullet { 
+            text-indent: -20px; /* 最初の行の字下げを逆方向に */
+            margin-left: 30px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+<style>
+.container {
+  display: flex;
+  flex-wrap: wrap;
+}
+.column {
+  flex: 0.50%; /* 幅を50%に設定して2列に */
+  box-sizing: border-box;
+  padding: 10px;
+}
+</style>
+
+    </head>
+    <body>
+        <h1><center>Ironies of Automation<br><span style="color:blue;">自動化の皮肉</span></center></h1>
+
+<center>LISANNE BAINBRIDGEt</center>
+
+
+<p class="margin-abstract">
+Key Words--Control engineering computer applications; man-machine systems; on-line operation;
+process control; system failure and recovery.
+</p>
+
+<p>
+<strong>Abstract</strong> --This paper discusses the ways in which automation of
+industrial processes may expand rather than eliminate problems
+with the human operator. Some comments will be made on
+methods of alleviating these problems within the "classic'
+approach of leaving the operator with responsibility for
+abnormal conditions, and on the potential for continued use of
+the human operator for on-line decision-making within
+human-computer collaboration.
+
+<br><span style="color:blue;">
+<strong>概要</strong>――本稿では、産業プロセスの自動化が、人間（オペレーター）に関わる問題を解消するどころか、むしろ拡大させ得るという点について論じる。また、異常事態への対処責任をオペレーターに委ねるという「古典的」なアプローチの枠組みの中で、こうした問題を軽減するための手法について考察する。さらに、人間とコンピュータの協働において、オンラインでの意思決定を担う存在としてオペレーターを継続的に活用する可能性についても検討する。
+</span>
+<p>
+
+<p>
+<div class="styleBullet">
+<ul><li>
+Irony <span style="color:blue;">皮肉</span><br> 
+combination of circumstances, the result of which is the
+direct opposite of what might be expected.
+
+<br><span style="color:blue;">
+状況の組み合わせであり、その結果が、予想されるものとは正反対になること。
+</span>
+
+</li><br><li>
+
+Paradox <span style="color:blue;">パラドックス</span><br> 
+seemingly absurd though perhaps really well-founded
+statement.
+
+<br><span style="color:blue;">
+一見不条理に思えるが、実際には十分な根拠があるかもしれない言明。
+</span>
+</li></ul></div>
+</p>
+
+<p>
+THE classic aim of automation is to replace human manual
+control, planning and problem solving by automatic devices and
+computers. However, as Bibby and colleagues (1975) point out:
+"even highly automated systems, such as electric power networks,
+need human beings for supervision, adjustment, main.tenance,
+expansion and improvement. Therefore one can draw the
+paradoxical conclusion that automated systems still are
+man-machine systems, for which both technical and human
+factors are important." This paper suggests that the increased
+interest in human factors among engineers reflects the irony that
+the more advanced a control system is, so the more crucial may be
+the contribution of the human operator.
+
+<br><span style="color:blue;">
+自動化の古典的な目的は、人間による手動の制御、計画立案、および問題解決を、自動装置やコンピュータに置き換えることにある。しかし、ビビー（Bibby）ら（1975）が指摘するように、「電力網のように高度に自動化されたシステムであっても、監視、調整、保守、拡張、そして改善の面で人間を必要とする。したがって、自動化システムといえども、依然として人間と機械からなるシステムであり、そこでは技術的要因と人間的要因の双方が重要である、という逆説的な結論が導き出される」。本稿では、エンジニアの間で人間的要因（ヒューマン・ファクター）に対する関心が高まっていることは、ある種の皮肉を反映していると論じる。すなわち、制御システムが高度になればなるほど、人間であるオペレーターの貢献がより決定的なものになり得る、ということである。
+</span>
+</p><p>
+
+This paper is particularly concerned with control in process
+industries, although examples will be drawn from flight-deck
+automation. In process plants the different modes of operation
+may be automated to different extents, for example normal
+operation and shut-down may be atomatic while start-up and
+abnormal conditions are manual. The problems of the use of
+automatic or manual control are a function of the predictability
+of process behaviour, whatever the mode of operation. The first
+two sections of this paper discuss automatic on-line control
+where a human operator is expected to take-over in abnormal
+conditions, the last section introduces some aspects of humancomputer collaboration in on-line control.
+
+
+<br><span style="color:blue;">
+本稿では、主にプロセス産業における制御を取り上げるが、例として航空機の操縦席における自動化の事例も用いる。プロセスプラントでは、運転モードごとに自動化の程度が異なる場合がある。例えば、通常運転や停止操作は自動化されている一方で、起動操作や異常時の対応は手動で行われるといったケースである。運転モードのいかんにかかわらず、自動制御と手動制御のどちらを採用するかという問題は、プロセス挙動の予測可能性に依存する。本稿の最初の2つのセクションでは、異常時に人間（オペレーター）が制御を引き継ぐことを前提とした自動オンライン制御について論じ、最後のセクションでは、オンライン制御における人間とコンピュータの協働の側面について紹介する。
+</span>
+</p>
+
+<h2>1. Introduction <span style="color:blue;">はじめに</span></h2>
+
+<p>
+The important ironies of the classic approach to automation
+lie in the expectations of the system designers, and in the nature of
+the tasks left for the human operators to carry out.
+
+<br><span style="color:blue;">
+自動化に対する従来のアプローチにおける重要な皮肉は、システム設計者の抱く期待と、人間であるオペレーターに委ねられたタスクの性質との間に存在している。
+</span>
+</p><p>
+
+The designer's view of the human operator may be that the
+operator is unreliable and inefficient, so should be eliminated
+from the system. There are two ironies of this attitude. One is that designer errors can be a major source of operating problems.
+Unfortunately people who have collected data on this are
+reluctant to publish them, as the actual figures are difficult to
+interpret. (Some types of error may be reported more readily than
+others, and there may be disagreement about their origin.) The
+second irony is that the designer who tries to eliminate the
+operator still leaves the operator to do the tasks which the
+designer cannot think how to automate. It is this approach which
+causes the problems to be discussed here, as it means that the
+operator can be left with an arbitrary collection of tasks, and little
+thought may have been given to providing support for them.
+
+<br><span style="color:blue;">
+設計者は、人間（オペレーター）を信頼できず非効率な存在と見なし、システムから排除すべきだと考えることがある。こうした姿勢には、二つの皮肉な側面がある。第一に、設計者自身のミスが、運用上の問題の大きな原因となり得るという点である。残念ながら、この点に関するデータを収集した人々は、その公表に消極的である。というのも、実際の数値を解釈するのが困難だからだ（特定の種類のミスは報告されやすい一方で、そうでないものもあり、また、ミスの発生源についても見解が分かれる可能性がある）。第二の皮肉は、オペレーターを排除しようとする設計者が、結局のところ、自動化の方法を思いつかないようなタスクを、そのままオペレーターに押し付けているという点である。まさにこのアプローチこそが、ここで議論する問題を引き起こす原因となっている。というのも、このやり方では、オペレーターは（体系的な検討なしに）寄せ集められたようなタスクを任されることになり、しかも、それらのタスクを遂行するためのサポートについては、ほとんど考慮がなされていない可能性があるからである。
+</span>
+</p>
+
+<h3>1.1. Tasks after automation. <span style="color:blue;">自動化後のタスク</span></h3>
+
+<p>
+There are two general categories
+of task left for an operator in an automated system. He may be
+expected to monitor that the automatic system is operating
+correctly, and if it is not he may be expected to call a more
+experienced operator or to take-over himself. We will discuss the
+ironies of manual take-over first, as the points made also have
+implications for monitoring. To take over and stabilize the
+process requires manual control skills, to diagnose the fault as a
+basis for shut down or recovery requires cognitive skills.
+
+<br><span style="color:blue;">
+自動化システムにおいて、オペレーターに委ねられるタスクは、大きく分けて2つのカテゴリーに分類できる。1つは、自動システムが正しく動作しているかを監視することであり、もし正しく動作していない場合には、より経験豊富なオペレーターを呼ぶか、あるいはオペレーター自身が制御を引き継ぐことが求められる。ここではまず、手動による制御の引き継ぎに伴う「皮肉（パラドックス）」について論じる。ここで指摘する点は、監視という側面にも示唆を与えるものだからである。プロセスを引き継いで安定させるには手動制御のスキルが必要であり、また、停止や復旧の判断材料として不具合を診断するには、認知的なスキルが必要となる。
+</span>
+</p>
+
+<h4>1.1.1. Manual control skills. <span style="color:blue;">手動制御スキル</span></h4>
+
+<p>
+Several studies (Edwards and Lees,
+1974) have shown the difference between inexperienced and
+experienced process operators making a step change. The
+experienced operator makes the minimum number of actions,
+and the process output moves smoothly and quickly to the new
+level, while with an inexperienced operator it oscillates round the
+target value. Unfortunately, physical skills deteriorate when they
+are not used, particularly the refinements of gain and timing. This
+means that a formerly experienced operator who has been
+monitoring an automated process may now be an inexperienced
+one. If he takes over he may set the process into oscillation. He
+may have to wait for feedback, rather than controlling by openloop, and it will be difficult for him to interpret whether the
+feedback shows that there is something wrong with the system or
+more simply that he has misjudged his control action. He will
+need to make actions to counteract his ineffective control, which
+will add to his work load. When manual take-over is needed there
+is likely to be something wrong with the process, so that unusual
+actions will be needed to control it, and one can argue that the
+operator needs to be more rather than less skilled, and less rather
+than more loaded, than average.
+
+<br><span style="color:blue;">
+いくつかの研究（Edwards and Lees, 1974）により、プロセスオペレーターがステップ状の変化（急激な設定変更など）を行う際、経験者と未経験者の間で違いが生じることが示されている。経験豊富なオペレーターは最小限の操作を行うため、プロセス出力は円滑かつ迅速に新しい目標値へと移行する。一方、経験の浅いオペレーターが操作すると、出力は目標値の周辺で振動してしまう。残念なことに、身体的なスキル（特にゲインやタイミングの微調整といった技能）は、使用されないままでいると低下してしまう。つまり、かつては熟練していたオペレーターであっても、自動化されたプロセスを監視し続けているうちに、実質的には「未経験者」の状態になっている可能性があるということである。もし彼が制御を引き継ぐことになれば、プロセスを振動させてしまうかもしれない。彼は（予測に基づいて操作する）オープンループ制御ではなく、フィードバックを待ってから操作を行う必要に迫られるだろう。その際、得られたフィードバックが「システムに何らかの異常がある」ことを示しているのか、それとも単に「自身の操作判断が誤っていた」だけなのかを判断するのは困難である。彼は自身の不適切な制御を修正するための操作を強いられることになり、それがさらなる負荷となってのしかかる。手動への切り替えが必要となる状況では、プロセスに何らかの異常が生じている可能性が高く、制御のために通常とは異なる対応が求められる。したがって、そのような状況下では、オペレーターには平均的なレベルよりも高いスキルが求められる一方で、負荷は平均よりも低い状態であることが望ましいと言える。
+</span>
+</p>
+
+<h4>1.1.2. Cognitive skills. <span style="color:blue;">認知スキル</span></h4>
+
+<p>
+Long-term knowledge: An operator who finds out how to
+control the plant for himself, without explicit training, uses a set
+of propositions about possible process behaviour, from which he
+generates strategies to try (e.g. Bainbridge, 1981). Similarly an
+operator will only be able to generate successful new strategies for
+unusual situations if he has an adequate knowledge of the
+process. There are two problems with this for 'machine-minding'
+operators. One is that efficient retrieval of knowledge from longterm memory depends on frequency of use (consider any subject
+which you passed an examination in at school and have not
+thought about since). The other is that this type of knowledge
+develops only through use and feedback about its effectiveness.
+People given this knowledge in theoretical classroom instruction
+without appropriate practical exercises will probably not
+understand much of it, as it will not be within a framework which
+makes it meaningful, and they will not remember much of it as it
+will not be associated with retrieval strategies which are
+integrated with the rest of the task. There is some concern that the
+present generation of automated systems, which are monitored
+by former manual operators, are riding on their skills, which later
+generations of operators cannot be expected to have.
+
+<br><span style="color:blue;">
+その知識をどれだけ頻繁に使っているかに左右されるという点である（学校の試験に合格したものの、それ以来一度も考えたことのない主題を思い浮かべてみてほしい）。第二に、こうした知識は、実際に使用し、その有効性に関するフィードバックを得ることを通じてのみ形成されるという点である。適切な実技演習を伴わず、座学の理論的な指導だけでこうした知識を与えられた場合、学習者はその内容をほとんど理解できない可能性が高い。なぜなら、知識を意味あるものとして位置づけるための枠組みが欠けているからである。また、タスク全体の中に組み込まれた「知識を引き出すための戦略」と結びついていないため、記憶にも定着しにくい。現在の自動化システムは、かつて手動で操作を行っていたオペレーターたちによる監視に支えられているが、彼らが持つようなスキルを、後の世代のオペレーターたちも備えているとは期待できないという懸念がある。
+</span>
+</p><p>
+
+Working storage: The other important aspect of cognitive
+skills in on-line decision making is that decisions are made within
+the context of the operator's knowledge of the current state of the
+process. This is a more complex form of running memory than the
+notion of a limited capacity short-term store used for items such
+as telephone numbers. The operator has in his head (Bainbridge,
+1975) not raw data about the process state, but results of making
+predictions and decisions about the process which will be useful
+in future situations, including his future actions. This information
+takes time to build up. Manual operators may come into the
+control room quarter to half an hour before they are due to take
+over control, so they can get this feel for what the process is doing.
+The implication of this for manual take-over from automatically
+controlled plant is that the operator who has to do something
+quickly can only do so on the basis of minimum information, he
+will not be able to make decisions based on wide knowledge of the
+plant state until he has had time to check and think about it.
+
+<br><span style="color:blue;">
+ワーキング・ストレージ（作業記憶）：リアルタイムの意思決定における認知スキルのもう一つの重要な側面は、意思決定が、プロセス（工程）の現在の状態に関するオペレーターの知識という文脈の中で行われるという点である。これは、電話番号のような情報を保持する「容量が限られた短期記憶」という概念よりも、はるかに複雑な形態の「稼働中の記憶（ランニング・メモリ）」といえる。オペレーターの頭の中には（Bainbridge, 1975）、プロセス状態に関する生のデータそのものではなく、将来の状況や自身の今後の行動に役立つような、プロセスに関する予測や意思決定の結果が蓄積されている。こうした情報を構築するには時間がかかる。手動操作を行うオペレーターは、担当を引き継ぐ15分から30分前には制御室に入り、プロセスが現在どのような状態にあるのかという感覚を把握しようとすることがある。自動制御されているプラ​​ントにおいて、オペレーターが手動操作に切り替える際、このことは重要な意味を持つ。すなわち、迅速な対応を迫られたオペレーターは、最小限の情報に基づいて行動せざるを得ないということである。プラントの状態について十分に確認し、検討する時間が確保できない限り、オペレーターはプラントの状況に関する広範な知識に基づいた意思決定を行うことはできないのである。
+</span>
+</p>
+
+<h4>1.1.3 Monitoring <span style="color:blue;">監視</span></h4>
+
+<p>
+It may seem that the operator who is expected
+solely to monitor that the automatics are acting correctly, and to
+call the supervisor if they are not, has a relatively simple task
+which does not raise the above complexities. One complexity
+which it does raise of course is that the supervisor too will not be
+able to take-over if he has not been reviewing his relevant
+knowledge, or practising a crucial manual skill. Another problem
+arises when one asks whether monitoring can be done by an
+unskilled operator.
+
+<br><span style="color:blue;">
+自動装置が正しく作動しているかを監視し、もしそうでなければ監督者に連絡する――。こうした役割を担うオペレーターの業務は、一見すると単純であり、前述のような複雑さを伴わないように思えるかもしれない。しかし、当然ながらここには複雑な側面も存在する。例えば、監督者自身が関連する知識を常に確認しておらず、あるいは重要な手動操作のスキルを練習していなければ、いざという時にオペレーターから業務を引き継ぐことはできないだろう。また、そもそも監視という作業を、熟練していないオペレーターに任せられるのか、という問題も生じてくる。
+</span>
+</p><p>
+
+We know from many 'vigilance" studies (Mackworth, 1950)
+that it is impossible for even a highly motivated human being to
+maintain effective visual attention towards a source of
+information on which very little happens, for more than about
+half an hour. This means that it is humanly impossible to carry
+out the basic function of monitoring for unlikely abnormalities~
+which therefore has to be done by an automatic alarm system
+connected to sound signals. (Manual operators will notice
+abnormal behaviour of variables which they look at as part of
+their control task, but may be equally poor at noticing changes
+on others.) This raises the question of who notices when the alarm
+system is not working properly. Again, the operator will not
+monitor the automatics effectively if they have been operating
+acceptably for a long period. A classic method of enforcing
+operator attention to a steady-state system is to require him to
+make a log, Unfortunately people can write down numbers
+without noticing what they are.
+
+<br><span style="color:blue;">
+「警戒（ビジランス）」に関する数多くの研究（Mackworth, 1950）から、たとえ非常に意欲の高い人間であっても、ほとんど変化のない情報源に対して、30分以上もの間、有効な視覚的注意を維持し続けることは不可能であることがわかっている。つまり、めったに起こらない異常を監視するという基本的な機能を人間が担うことは不可能であり、したがって、この役割は音響信号と連動した自動警報システムに委ねざるを得ないということになる。（作業者は、自身の制御タスクの一環として監視している変数に異常が生じれば気づくことができるかもしれないが、それ以外の変数に生じた変化には、同様に気づきにくい可能性がある。）ここで、「自動警報システムが正常に機能していないことに、誰が気づくのか」という疑問が生じる。また、自動システムが長期間にわたって問題なく稼働し続けている場合、作業者はその自動システムを適切に監視しなくなる傾向がある。安定した状態で稼働するシステムに対して作業者の注意を向けさせるための古典的な手法として、記録（ログ）の作成を義務付けるというものがある。しかし残念なことに、人は、そこに記されている数値が何を意味しているのかを意識することなく、単に数値を書き留めることができてしまうのである。
+</span>
+</p><p>
+
+A more serious irony is that the automatic control system has
+been put in because it can do the job better than the operator, but
+yet the operator is being asked to monitor that it is working
+effectively. There are two types of problem with this. In complex
+modes of operation the monitor needs to know what the corrcct
+behaviour of the process should be, for example in batch
+processes where the variables have to follow a particular
+trajectory in time. Such knowledge requires either special
+training or special displays.
+
+<br><span style="color:blue;">
+さらに深刻な皮肉は、自動制御システムが
+オペレーターよりも優れた仕事をこなせるから導入されたにもかかわらず、
+オペレーターにはそのシステムが効果的に機能しているかどうかを監視するよう求められている点です。
+これには2つの問題点があります。
+複雑な動作モードでは、監視者はプロセスの正しい動作が
+どのようなものであるべきかを知る必要があります。
+例えば、バッチ処理では、変数が時間とともに特定の軌跡をたどる必要があります。
+このような知識を得るには、
+特別な訓練か、特別な表示が必要です。
+</span>
+</p><p>
+
+The second problem is that if the decisions can be fully
+specified then a computer can make them more quickly, taking
+into account more dimensions and using more accurately
+specified criteria than a human operator can. There is therefore
+no way in which the human operator can check in real-time that
+the computer is following its rules correctly. One can therefore
+only expect the operator to monitor the computer's decisions at
+some meta-level, to decide whether the computer's decisions are
+'acceptable', If the computer is being used to make the decisions
+because human judgement and intuitive reasoning are not
+adequate in this context, then which of the decisions is to be
+accepted ? The human monitor has been given an impossible task.
+
+<br><span style="color:blue;">
+第二の問題は、意思決定のプロセスを完全に規定できるのであれば、コンピュータは人間よりも迅速に、より多くの側面を考慮し、より厳密に定義された基準を用いて意思決定を行えるという点にある。したがって、コンピュータがルールに則って正しく動作しているかどうかを、人間がリアルタイムで確認する術はない。そのため、人間に期待できることといえば、コンピュータの意思決定をメタレベルから監視し、その判断が「許容できる」ものかどうかを判断することくらいである。もし、人間の判断力や直感的な推論が不十分であるという理由でコンピュータに意思決定を委ねているのだとすれば、そのコンピュータが下した判断のうち、どれを「許容できる」と見なすべきなのだろうか。結局のところ、人間には、遂行不可能な課題が課されているのである。
+</span>
+</p>
+
+<h3>1.2. Operator attitudes. <span style="color:blue;">オペレーターの姿勢</span></h3>
+
+<p>
+ I know of one automated plant where
+the management had to be present during the night shift, or the
+operators switched the process to 'manual'. This raises general
+issues about the importance of skill to the individual. One result
+of skill is that the operator knows he can take-over adequately if
+required. Otherwise the job is one of the worst types, it is very
+boring but very responsible, yet there is no opportunity to aquire
+or maintain the qualities required to handle the responsibility.
+The level of skill that a worker has is also a major aspect of his
+status, both within and outside the working community. If the job
+is 'deskilled' by being reduced to monitoring, this is difficult for
+the individuals involved to come to terms with. It also leads to the
+ironies of incongruous pay differentials, when the deskilled
+workers insist on a high pay level as the remaining symbol of a
+status which is no longer justified by the job content.
+
+
+<br><span style="color:blue;">
+ある自動化された工場では、夜勤の際に管理職が立ち会っていなければ、オペレーターが作業工程を「手動」に切り替えてしまうという事例があった。このことは、個人にとって「スキル」がいかに重要かという一般的な問題を提起している。スキルを持つことの利点の一つは、必要が生じた際に、オペレーター自身が適切に作業を引き継げるという確信を持てることにある。そうでなければ、その仕事は最悪の類のものとなってしまう。つまり、非常に退屈であるにもかかわらず大きな責任を伴う一方で、その責任を果たすために必要な能力を習得したり維持したりする機会は一切ない、という状況に陥るからである。労働者が持つスキルの水準は、職場内外におけるその人の地位を決定づける重要な要素でもある。もし仕事が単なる「監視」作業へと矮小化され、スキルが不要なもの（デスクルド）になってしまえば、当事者たちはその現実を受け入れることに苦しむことになる。さらに、ここには皮肉な事態も生じる。仕事の内容からはもはや正当化できないにもかかわらず、かつての地位の象徴として高い賃金水準を求め続ける労働者たちが現れ、不釣り合いな賃金格差が生じてしまうのである。
+</span>
+</p><p>
+
+Ekkers and colleagues (1979) have published a preliminary
+study of the correlations between control system characteristics
+and the operators' subjective health and feeling of achievement.
+To greatly simplify: high coherence of process information, high
+process complexity and high process controllability (whether
+manual or by adequate automatics) were all associated with low
+levels of stress and workload and good health, and the inverse,
+while fast process dynamics and a high frequency of actions
+which cannot be made directly on the interface were associated
+with high stress and workload and poor health. High process
+controllability, good interface ergonomics and a rich pattern of
+activities were all associated with high feeling of achievement.
+Many studies show that high levels of stress lead to errors, whitc
+poor health and low job satisfaction lead to the high indirect costs
+of absenteeism, etc. (e.g. Mobley and colleagues, 1979).
+
+
+<br><span style="color:blue;">
+Ekkersら（1979）は、制御システムの特性と、オペレーターの主観的な健康状態および達成感との相関に関する予備的研究を発表した。極めて単純化して言えば、プロセス情報の高い整合性、プロセスの高い複雑さ、そして（手動操作であれ適切な自動化によるものであれ）高いプロセス制御可能性は、いずれも低いストレスやワークロード、良好な健康状態と関連していた。逆に、プロセスのダイナミクスが速い場合や、インターフェース上で直接操作できないようなアクションの頻度が高い場合は、高いストレスやワークロード、健康状態の悪化と関連していた。また、高いプロセス制御可能性、優れたインターフェース・エルゴノミクス、そして多様な活動パターンは、いずれも高い達成感と関連していた。多くの研究が示しているように、高レベルのストレスはエラーを招くほか、健康状態の悪化や低い職務満足度は、欠勤などによる多大な間接的コストにつながる（例：Mobleyら、1979）。
+</span>
+</p>
+
+<h2>2. Approaches to solutions <span style="color:blue;">解決へのアプローチ</span></h2>
+
+<p>
+One might state these problems as a paradox, that by
+automating the process the human operator is given a task which
+is only possible for someone who is in on-line control. This
+section will discuss some possible solutions to problems of
+maintaining the efficiency and skills of the operator if he is
+expected to monitor and take over control; the next section will
+introduce recent proposals for keeping the human operator online with computer support.
+
+
+<br><span style="color:blue;">
+こうした問題は、ある種のパラドックスとして表現できるかもしれない。すなわち、プロセスを自動化することで、人間であるオペレーターには、本来「オンラインで制御を行っている者」にしか遂行不可能なタスクが課されることになる、というパラドックスである。本節では、オペレーターが監視を行い、必要に応じて制御を引き継ぐことが求められる状況下で、その効率やスキルを維持するための解決策について論じる。続く節では、コンピュータの支援を活用し、人間であるオペレーターを「オンライン」の状態に保つための近年の提案を紹介する。
+</span>
+</p><p>
+
+Solving these problems involves very multi-dimensional
+decision making: suggestions for discussion will be made here.
+The recommendations in any particular case will depend on such
+factors as process size and complexity, the rate of process change,
+the speed and frequency of process or automatic control failure,
+the variability of the product and the environment, the simplicity
+and cost of shut down, and the qualities of the operator.
+
+
+<br><span style="color:blue;">
+こうした問題の解決には、極めて多面的な意思決定が求められます。本稿では、検討の指針となる提案を提示します。個別のケースにおける推奨事項は、プロセスの規模や複雑さ、変化の頻度、プロセスや自動制御の故障が発生する速度や頻度、製品および環境の変動性、停止の容易さとそのコスト、そしてオペレーターの資質といった要因によって異なります。
+</span>
+</p>
+
+<h3>2.1. Monitoring. <span style="color:blue;">監視</span></h3>
+
+<p>
+ In any situation where a low probability
+event must be noticed quickly then the operator must be given
+artificial assistance, if necessary even alarms on alarms. In a
+process with a large number of loops there is no way in which the
+human operator can get quickly to the correct part of the plant
+without alarms, preferably also some form of alarm analysis.
+Unfortunately a proliferation of flashing red lights will confuse
+rather than help. There are major problems and ironies in the
+design of large alarm systems for the human operator
+(Rasmussen and Rouse, 1981).
+
+<br><span style="color:blue;">
+発生確率の低い事象を迅速に認識しなければならない状況下では、オペレーターに対して何らかの人工的な支援、場合によっては「アラームに対するアラーム（重層的なアラーム）」のような仕組みさえも提供する必要がある。多数の制御ループを抱えるプロセスにおいて、アラームがなければ、オペレーターがプラント内の適切な箇所を即座に特定することは不可能に近い。さらに言えば、何らかの形でのアラーム分析も併せて提供されることが望ましい。しかし残念なことに、赤く点滅する警告灯が過剰に増えてしまうと、それは助けになるどころか、かえってオペレーターを混乱させる結果を招く。オペレーターを対象とした大規模なアラームシステムの設計には、重大な問題と皮肉な側面が潜んでいる（Rasmussen and Rouse, 1981）。
+</span>
+</p><p>
+
+Displays can help the operator to monitor automatic control
+performance, by showing the target values. This is simple for
+single tolerance bands, but becomes more complex if tolerances
+change throughout batch processing. One possible solution is to
+show the currently appropriate tolerances on a VDU by software
+generation. This does not actually get round the problems, but
+only raises the same ones in a different form. The operator will
+not watch the VDU if there is a very low probability of the
+computer control failing. If the computer can generate the
+required values then it should also be able to do the monitoring
+and alarms. And how does the operator monitor that the
+computer is working correctly, or take over if it obviously is not'?
+Major problems may be raised for an operator who is highly
+practised at using computer generated displays if these are no
+longer available in an emergency. One ironic but sensible
+suggestion is that direct wired displays should be used for the
+main process information, and software displays for quantitative
+detail (Jervis and Pope, 1977).
+
+<br><span style="color:blue;">
+表示装置は、目標値を提示することで、オペレーターが自動制御の動作状況を監視する一助となり得る。許容範囲（トレランス）が一定であれば話は単純だが、バッチ処理の過程で許容範囲が変化するような場合には、事態はより複雑になる。一つの解決策として、ソフトウェアによって生成された許容範囲を、その時々に応じてディスプレイ（VDU）上に表示するという方法がある。しかし、これでは根本的な問題が解決されるわけではなく、単に別の形で同じ問題が浮上するに過ぎない。コンピュータ制御が失敗する可能性が極めて低い場合、オペレーターはディスプレイを注視しなくなるだろう。もしコンピュータが必要な値を生成できるのであれば、監視やアラームの機能もコンピュータ自身が担えるはずである。では、コンピュータが正しく動作しているかどうかをオペレーターはどう監視すればよいのか。また、明らかに正常に動作していない場合、オペレーターはどうやって制御を引き継げばよいのだろうか。コンピュータが生成する表示に完全に依存して慣れきっているオペレーターにとって、緊急時にそれらの表示が利用できなくなることは、重大な問題を引き起こしかねない。皮肉なようだが理にかなった提案として、主要なプロセス情報にはハードウェア的に直接接続された表示装置を用い、定量的な詳細情報にはソフトウェアによる表示を用いるべきだという考え方がある（Jervis and Pope, 1977）。
+</span>
+</p><p>
+
+'Catastrophic' breaks to failure are relatively easy to identify.
+Unfortunately automatic control can 'camouflage' system failure
+by controlling against the variable changes, so that trends do not
+become apparent until they are beyond control. This implies that
+the automatics should also monitor unusual variable movement.
+"Graceful degradation' of performance is quoted in 'Fitts List's of
+man-computer qualities as an advantage of man over machine.
+This is not an aspect of human performance to be aimed for in
+computers, as it can raise problems with monitoring for failure (e.g.
+Wiener and Curry, 1980); automatic systems should fail obviously.
+
+<br><span style="color:blue;">
+「壊滅的」な故障は、比較的容易に特定できる。
+しかし残念なことに、自動制御はシステム上の故障を「隠蔽」してしまうことがある。変数の変化に対して制御が働くことで、事態が制御不能になるまで、その傾向が表面化しないからである。このことは、自動化システムには、変数の異常な動きを監視する機能も備わっているべきであることを示唆している。
+「性能の緩やかな低下（グレースフル・デグラデーション）」は、人間とコンピュータの特性を比較した「フィッツのリスト（Fitts' List）」において、機械に対する人間の利点として挙げられている。しかし、コンピュータにおいてこのような性能低下の仕方を追求すべきではない。なぜなら、これでは故障の監視に問題が生じる可能性があるからである（例：Wiener and Curry, 1980）。自動化システムは、故障した際にそれが明白にわかるような形で停止すべきである。
+</span>
+</p><p>
+
+If the-human operator must monitor the details of computer
+decision making then, ironically, it is necessary for the computer
+to make these decisions using methods and criteria, and at a rate,
+which the operator can follow, even when this may not be the
+most efficient method technically. If this is not done then when
+the operator does not believe or agree with the computer be will
+be unable to trace back through the system's decision sequence to
+see how far he does agree.
+
+<br><span style="color:blue;">
+もし人間がコンピュータの意思決定の詳細を監視しなければならないのであれば、皮肉なことに、コンピュータは、たとえそれが技術的に最も効率的な手法ではないとしても、人間が追跡可能な手法や基準を用い、かつ人間が追跡できる速度で意思決定を行う必要がある。そうでなければ、人間がコンピュータの判断を信じられない、あるいは同意できない場合に、システムの意思決定の過程を遡って、どの段階までなら同意できるのかを確認することができなくなってしまう。
+</span>
+</p><p>
+
+One method of overcoming vigilance problems which is
+frequently suggested is to increase the signal rate artificially. It
+would be a mistake, however, to increase artificially the rate of
+computer failure as the operator will then not trust the system.
+Ephrath (1980) has reported a study in which system
+performance was worse with computer aiding, because the
+operator made the decisions anyway, and checking the computer
+added to his workload.
+
+
+<br><span style="color:blue;">
+警戒（監視）に関する問題を克服する手法として、信号の発生頻度を人工的に高めるという提案がしばしばなされる。しかし、コンピュータの故障発生率を人工的に高めることは誤りである。なぜなら、そうするとオペレータがシステムを信頼しなくなってしまうからである。Ephrath（1980）は、コンピュータによる支援があるにもかかわらず、かえってシステム性能が低下したという研究結果を報告している。その理由は、最終的な意思決定は依然としてオペレータ自身が行う必要があり、さらにコンピュータの動作を確認する作業が加わったことで、オペレータの負荷が増大したためである。
+</span>
+</p>
+
+<h3>2.2. Working storage. <span style="color:blue;">作業用ストレージ</span></h3>
+
+<p>
+ If the human operator is not involved in
+on-line control he will not have detailed knowledge of the current
+state of the system. One can ask what limita~tions this places on
+the possibility for effective manual take-over, whether for
+stabilization or shut-down of the process, or for fault diagnosis.
+
+<br><span style="color:blue;">
+人間がオンライン制御に関与していない場合、その人間はシステムの現在の状態について詳細な知識を持たないことになる。ここで問われるのは、こうした状況が、プロセスの安定化や停止、あるいは故障診断といった目的で、人間が効果的に制御を引き継ぐ可能性に対してどのような制約をもたらすか、という点である。
+</span>
+</p><p>
+
+The straightforward solution when shut-down is simple and
+low-cost is to shut down automatically. The problems arise with
+processes which, because of complexity, cost or other factors (e.g.
+an aircraft in the air) must be stabilized rather than shut-down.
+Should this be done manually or automatically? Manual shutdown is usable if the process dynamics can be left for several
+minutes while the operator works out what is happening. For
+very fast failures, within a few seconds (e.g. pressurized water
+nuclear reactor rather than an aircraft), when there is no warning
+from prior changes so that on-line working storage would also be
+useless, then reliable automatic response is necessary, whatever
+the investment needed, and if this is not possible then the process
+should not be built if the costs of failure are unacceptable.
+
+<br><span style="color:blue;">
+停止が容易かつ低コストで行える場合、その解決策は自動停止させることである。問題が生じるのは、複雑さやコスト、その他の要因（例えば飛行中の航空機など）により、停止させるのではなく安定化させなければならないプロセスの場合である。では、これを手動で行うべきか、それとも自動で行うべきか。プロセス・ダイナミクス（動特性）の観点から、オペレーターが状況を把握するまでの数分間、そのまま放置しても問題がないのであれば、手動での停止が可能である。一方、数秒以内に発生するような極めて急速な障害（例えば、航空機ではなく加圧水型原子炉の場合など）において、事前の変化による予兆がなく、オンライン上の作業用データも役に立たないような状況では、どれほどの投資が必要であっても、信頼性の高い自動応答が不可欠となる。もしそのような自動応答が実現できないのであれば、障害発生時のコストが許容できないようなプロセスは、そもそも構築すべきではない。
+</span>
+</p><p>
+
+With less fast failures it may be possible to 'buy time' with
+overlearned manual responses. This requires frequent practice on
+a high fidelity simulator, and a sufficient understanding of system
+failures to be sure that all categories of failure are covered. If
+response to failure requires a larger number of separate actions
+than can be made in the time available then some must be made
+automatically and the remainder by a highly practised operator.
+
+<br><span style="color:blue;">
+「急速に進行する障害」の発生頻度を抑えることができれば、十分に習熟した手動操作によって「時間を稼ぐ」ことが可能になるかもしれない。これには、高精度のシミュレーターを用いた頻繁な訓練と、あらゆる種類の障害を網羅できるだけの、システム障害に関する十分な理解が不可欠である。もし障害への対処に、利用可能な時間内では実行しきれないほど多数の個別操作が必要となる場合、その一部は自動化し、残りは十分に訓練を積んだオペレーターが実行しなければならない。
+</span>
+</p>
+
+<h3>2.3. Long-term knowledge. <span style="color:blue;">長期的な知識</span></h3>
+
+<p>
+ Points in the previous section make
+it clear that it can be important to maintain manual skills. One
+possibility is to allow the operator to use hands-on control for a
+short period in each shift. If this suggestion is laughable then
+simulator practice must be provided. A simulator adequate to
+teach the basic behaviour of the process can be very primitive.
+Accurate fast reactions can only be learned on a high fidelity
+simulator, so if such reactions are necessary then this is a
+necessary cost.
+
+<br><span style="color:blue;">
+前節で述べた点から、手動操作のスキルを維持しておくことが重要となり得ることが明らかである。一つの選択肢として、各シフトにおいてオペレーターが短時間、実際に手動で制御を行う機会を設けることが考えられる。もしこの提案が現実離れしている（笑止千万である）というのであれば、シミュレーターを用いた訓練を実施しなければならない。プロセスの基本的な挙動を教えるためのシミュレーターであれば、非常に簡素なもので十分である。一方、正確かつ迅速な反応を習得するには、忠実度の高いシミュレーターが不可欠である。したがって、そうした反応が求められるのであれば、それにかかるコストは避けて通れないものとなる。
+</span>
+</p><p>
+
+Similar points can be made about the cognitive skills of
+scheduling and diagnosis. Simple pictorial representations are
+adequate for training some types of fault detection (Duncan and
+Shepherd, 1975), but only if faults can be identified from the
+steady-state appearance of the control panel, and waiting for the
+steady-state is acceptable. If fault detection involves identifying
+changes over time then dynamic simulators are needed for
+training (Marshall and Shepherd, 1981). Simple recognition
+training is also not sufficient to develop skills for dealing with
+unknown faults or for choosing corrective actions (Duncan,
+1981).
+
+<br><span style="color:blue;">
+スケジューリングや診断といった認知スキルについても、同様のことが言える。故障検出の訓練には、単純な図解による表現で十分な場合もある（Duncan and Shepherd, 1975）。ただし、これは制御盤の定常状態の様子から故障を特定できること、そして定常状態になるまで待つことが許容される場合に限られる。もし故障検出に、時間の経過に伴う変化の特定が含まれるのであれば、訓練には動的シミュレーターが必要となる（Marshall and Shepherd, 1981）。また、未知の故障に対処したり、是正措置を選択したりするためのスキルを養うには、単なる認識訓練だけでは不十分である（Duncan, 1981）。
+</span>
+</p><p>
+
+There are problems with the use of any simulator to train for
+extreme situations. Unknown faults cannot be simulated, and
+system behaviour may not be known for faults which can be
+predicted but have not been experienced. This means that
+training must be concerned with general strategies rather than
+specific responses, for example simulations can be used to give
+experience with low probability events, which may be known to
+the trainer but not to the trainee. No one can be taught about
+unknown properties of the system, but they can be taught to
+practise solving problems within the known information. It is
+inadequate to expect the operator to react to unfamiliar events
+solely by consulting operating procedures. These cannot cover all
+the possibilities, so the operator is expected to monitor them and
+fill in the gaps. However, it is ironic to train operators in following
+instructions and then put them in the system to provide
+intelligence.
+
+<br><span style="color:blue;">
+極限状況に備えるための訓練にシミュレーターを用いることには、いくつかの問題がある。未知の障害をシミュレートすることは不可能であり、予測可能であっても実際に経験したことのない障害については、システムがどのような挙動を示すか不明な場合があるからだ。したがって、訓練においては、特定の状況に対する個別の対応策を教えることよりも、一般的な戦略を身につけさせることに重点を置く必要がある。例えば、シミュレーターを活用すれば、発生確率は低いものの、訓練指導者には既知であっても訓練生には未知であるような事象を経験させることができる。システムに未知の特性がある場合、それを教えることはできないが、既知の情報に基づいて問題を解決する訓練を行うことは可能である。オペレーターが、不慣れな事象に直面した際、単に操作手順書を参照するだけで適切に対応できると期待するのは不十分である。手順書ですべての可能性を網羅することはできないため、オペレーターには、状況を監視し、手順書に記載されていない部分を自らの判断で補うことが求められる。しかし、オペレーターに対して指示に従うよう訓練しておきながら、いざ現場ではシステムに知的な判断を下すことを期待するというのは、皮肉な話である。
+</span>
+</p><p>
+
+Of course, if there are frequent alarms throughout the day then
+the operator will have a large amount of experience of controlling
+and thinking about the process as part of his normal work.
+Perhaps the final irony is that it is the most successful automated
+systems, with rare need for manual intervention, which may need
+the greatest investment in human operator training.
+
+<br><span style="color:blue;">
+もちろん、1日を通して頻繁にアラームが鳴るような環境であれば、オペレーターは日常業務の一環として、プロセスを制御し、それについて考察するという豊富な経験を積むことになる。皮肉なことに、手動介入の必要性がほとんどない、最も成功した自動化システムこそ、オペレーターの訓練に最も大きな投資を必要とするのかもしれない。
+</span>
+</p><p>
+
+<h2>3. Human computer collaboration <span style="color:blue;">人間とコンピュータの協働</span></h2>
+
+<p>
+By taking away the easy parts of his task, automation can
+make the difficult parts of the human operator's task more
+difficult. Several writers (Wiener and Curry, 1980; Rouse, 1981)
+point out that the 'Fitts list' approach to automation, assigning to
+man and machine the tasks they are best at, is no longer sufficient.
+It does not consider the integration of man and computer, nor
+how to maintain the effectiveness of the human operator by
+supporting his skills and motivation. There will always be a
+substantial human involvement with automated systems,
+because criteria other than efficiency are involved, e.g. when the
+cost of automating some modes of operation is not justified by
+the value of the product, or because the public will not accept
+high-risk systems with no human component. This suggests that
+methods of human-computer collaboration need to be more
+fully developed. Definer (1981) lists the possible levels of human
+intervention in automated decision making. This paper will
+discuss the possibilities for computer intervention in human
+decision making. These include instructing or advising the
+operator, mitigating his errors, providing sophisticated displays,
+and assisting him when task loads are high. Rouse (1981) calls
+these 'covert' human-computer interaction.
+
+<br><span style="color:blue;">
+自動化は、作業のうち容易な部分を取り除くことで、人間が担う作業の困難な部分を、かえってより困難にしてしまう可能性がある。ウィーナーとカリー（Wiener and Curry, 1980）やラウス（Rouse, 1981）といった複数の著述家は、人間と機械それぞれが得意とするタスクを割り当てるという、いわゆる「フィッツのリスト（Fitts list）」に基づく自動化のアプローチは、もはや十分ではないと指摘している。このアプローチでは、人間とコンピュータの統合や、人間のスキルと意欲を支えることでオペレーターの有効性を維持するといった視点が考慮されていないからである。自動化されたシステムにおいても、人間が深く関与する場面は必ず存在する。その理由としては、効率以外の基準が関わってくることが挙げられる。例えば、特定の操作モードを自動化するためのコストが、それによって得られる価値に見合わない場合や、人間が介在しない高リスクなシステムを社会が受け入れない場合などがこれに該当する。このことは、人間とコンピュータの協調手法をより一層発展させる必要があることを示唆している。デファイナー（Definer, 1981）は、自動化された意思決定プロセスにおいて人間が介入しうる段階を挙げている。本稿では、人間による意思決定に対してコンピュータが介入する可能性について論じる。これには、オペレーターへの指示や助言、エラーの軽減、高度な情報表示の提供、そして作業負荷が高い際の支援などが含まれる。ラウス（Rouse, 1981）は、こうしたやり取りを「潜在的（covert）」な人間とコンピュータの相互作用と呼んでいる。
+</span>
+</p>
+
+<h3>3.1. Instructions and advice. <span style="color:blue;">指示と助言</span></h3>
+
+<p>
+ Using the computer to give
+instructions is inappropriate if the operator is simply acting as a
+transducer, as the computer could equally well activate a more
+reliable one. Thompson (1981) lists four types of advice, about:
+underlying causes, relative importance, alternative actions
+available, and how to implement actions. When following advice
+the operator's reactions will be slower, and less integrated than if he
+can generate the sequence of activity himself; and he is getting no
+practice in being 'intelligent'. There are also problems with the
+efficient display of procedural information.
+
+<br><span style="color:blue;">
+コンピュータを用いて指示を与えることは、オペレータが単なる「変換器（トランスデューサ）」として機能しているに過ぎない場合には不適切である。なぜなら、その役割であれば、コンピュータはより信頼性の高い別の手段によって代替できるからである。トンプソン（Thompson, 1981）は、助言の種類として、根本的な原因、相対的な重要性、取り得る代替行動、そして行動の実行方法という4つを挙げている。助言に従う場合、オペレータの反応は、自ら一連の活動手順を構築する場合と比べて遅くなり、統合の度合いも低くなる。さらに、これでは「知的に」振る舞うための訓練にもならない。また、手順に関する情報を効率的に提示するという点においても、いくつかの問題が存在する。
+</span>
+</p>
+
+<h3>3.2. Mitigating human error. <span style="color:blue;">ヒューマンエラーの軽減</span></h3>
+
+<p>
+ Machine possibilities for
+counteracting human error range from simple hardware
+interlocks to complex on-line computation. Except where specific
+sequences of operations must be followed it is more appropriate
+to place such 'checks' on the effects of actions, as this does not
+make assumptions about the strategy used to reach this effect.
+Under manual control human operators often obtain enough
+feedback about the results of their actions within a few seconds to
+correct their own errors (Ruffell-Smith, 1979), but Wiener and
+Curry (1980) give examples of humans making the same types of
+errors in setting up and monitoring automatic equipment, when
+they do not get adequate feedback. This should perhaps be
+designed in. Kreifeldt and McCarthy (1981) give advice about
+displays to help operators who have been interrupted in midsequence. Rouse (1981) suggests computer monitoring of human
+eye movements to check that instrument scanning is appropriate,
+for example to prevent tunnel vision.
+
+<br><span style="color:blue;">
+ヒューマンエラーに対処するための機械的な手段は、単純なハードウェア・インターロックから複雑なオンライン計算に至るまで多岐にわたる。特定の操作手順を厳密に守る必要がある場合を除けば、こうした「チェック」は、操作の結果に対して設けるのがより適切である。なぜなら、その結果に至るまでの戦略をあらかじめ限定（仮定）しなくて済むからである。手動制御下では、オペレーターは自身の操作結果に関するフィードバックを数秒以内に得ることが多く、それによって自らの誤りを修正できる（Ruffell-Smith, 1979）。しかし、WienerとCurry（1980）は、自動機器の設定や監視を行う際に、十分なフィードバックが得られないと、人間が同じような誤りを犯してしまう例を挙げている。こうした問題に対処するためには、設計段階から対策を組み込んでおくべきだろう。KreifeldtとMcCarthy（1981）は、一連の操作の途中で作業を中断されたオペレーターを支援するための表示（ディスプレイ）について助言を行っている。またRouse（1981）は、オペレーターの眼球運動をコンピュータで監視し、計器の走査（スキャン）が適切に行われているかを確認する手法を提案している。これは例えば、視野が極端に狭くなる「トンネル視」を防ぐといったことに役立つ。
+</span>
+</p>
+
+<h3>3.3. Software generated displays. <span style="color:blue;">ソフトウェアによって生成された表示</span></h3>
+
+<p>
+ The increasing availability of
+soft displays on VDUs raises fascinating possibilities for
+designing displays compatible with the specific knowledge and
+cognitive processes being used in a task. This has led to such rich
+veins of creative speculation that it seems rather mean to point
+out that there are difficulties in practice.
+
+<br><span style="color:blue;">
+VDU（表示装置）においてソフトディスプレイが利用しやすくなっていることは、特定のタスクで用いられる知識や認知プロセスに適合したディスプレイを設計するという、興味深い可能性を切り拓いている。こうした創造的な考察の数々は非常に豊かで魅力的であり、それだけに、実際に導入する際には困難が伴うという点を指摘するのは、少々気が引けるほどである。
+</span>
+</p><p>
+
+One possibility is to display only data relevant to a particular
+mode of operation, such as start-up, routine operations, or
+maintenance. Care is needed however, as it is possible for an
+interface which is ideal for normal conditions to camouflage the
+development of abnormal ones (Edwards, 1981).
+
+<br><span style="color:blue;">
+一つの可能​​性として、起動時、通常運転時、あるいは保守時といった、特定の運転モードに関連するデータのみを表示するという方法がある。ただし注意が必要である。なぜなら、通常の状態には理想的であっても、異常な状態の発生を隠蔽してしまうようなインターフェースになり得るからである（Edwards, 1981）。
+</span>
+</p><p>
+
+Goodstein (1981) has discussed process displays which are
+compatible with different types of operator skill, using a
+classification of three levels of behaviour suggested by
+Rasmussen (1979), i.e. skill based, rule based and knowledge
+based. The use of different types of skill is partly a function of the
+operator's experience though the types probably do not fall on a
+simple continuum. Chafin (1981) has discussed how interface
+design recommendations depend on whether the operator, is
+naive/novice/competent/expert. However, he was concerned with
+human access to computer data bases when not under time
+pressure. Man machine interaction under time pressure raises
+special problems. The change between knowledge-based
+thinking and 'reflex' reaction is not solely a function of practice,
+but also depends on the uncertainty of the environment, so that
+the same task elements may be done using different types of skill
+at different times. It could therefore confuse rather than help the
+operator to give him a display which is solely a function of his
+overall skill level. Non-time-stressed operators, if they find they
+have the wrong type of display, might themselves request a
+different level of information. This would add to the work load of
+someone making decisions which are paced by a dynamic system.
+Rouse (1981) has therefore suggested that the computer might
+identify which type of skill the operator is using, and change the
+displays (he does not say how this might be done), We do not
+know how confused operators would be by display changes
+which were not under their own control. Ephraph and Young
+(1981 ) have commented that it takes time for an operator to shift
+between activity modes, e.g. from monitoring to controlling, even
+when these are under his control, and one assumes that the same
+problems would arise with changes in display mode. Certainly a
+great deal of care would be needed to make sure that the different
+displays were compatible. Rasmussen and Lind's recent paper
+(1981) was about the different levels of abstraction at which the
+operator might be thinking about the process, which would
+define the knowledge base to be displayed. Again, although
+operators evidently do think at different levels of complexity and
+abstraction at different times, it is not clear that they would be
+able to use, or choose, many different displays under time stress.
+
+<br><span style="color:blue;">
+Goodstein (1981) は、Rasmussen (1979) が提唱した3つの行動レベル（スキルベース、ルールベース、知識ベース）の分類を用い、オペレータのさまざまなスキルタイプに適したプロセス表示について論じている。どのようなスキルタイプを用いるかは、オペレータの経験に一部依存するが、それらのタイプが単純な連続体上に位置づけられるわけではないだろう。Chafin (1981) は、オペレータの習熟度（未経験者、初心者、有能な者、熟練者）に応じて、インターフェース設計の推奨事項がどのように変わるかについて論じている。ただし、彼が扱ったのは、時間的制約がない状況下で人間がコンピュータ・データベースにアクセスする場合の話である。時間的制約下における人間と機械の相互作用には、特有の問題が生じる。知識に基づく思考から「反射的」な反応へと切り替わることは、単に練習の量だけで決まるのではなく、環境の不確実性にも左右される。そのため、同じタスク要素であっても、状況によって異なるスキルタイプを用いて実行される可能性がある。したがって、オペレータの全体的なスキルレベルのみに基づいて表示内容を決定することは、オペレータの助けになるどころか、かえって混乱を招く恐れがある。時間的制約のない状況であれば、オペレータは表示内容が適切でないと判断した際に、自ら別のレベルの情報を要求することができるかもしれない。しかし、動的なシステムによって意思決定のペースが左右される状況下では、そのような要求はオペレータの作業負荷を増大させることになる。そこでRouse (1981) は、コンピュータ側でオペレータが現在どのスキルタイプを用いているかを特定し、それに応じて表示内容を切り替えるという手法を提案した（具体的な実現方法については言及されていない）。オペレータが自ら制御できない形で表示内容が変更された場合、オペレータがどれほど混乱するかは不明である。EphraphとYoung (1981) は、オペレータが活動モード（例えば、監視から制御へ）を切り替える際には、たとえそれがオペレータ自身の制御下で行われる場合であっても時間を要すると指摘している。表示モードの変更においても、同様の問題が生じると考えられる。いずれにせよ、異なる表示内容の間で整合性を確保するためには、細心の注意が必要となるだろう。ラスムッセンとリンドによる近年の論文（1981年）は、オペレーターがプロセスについて思考する際の抽象度の違い――それが提示すべき知識ベースを規定することになる――を扱ったものである。もっとも、オペレーターが状況に応じて異なる複雑さや抽象度のレベルで思考していることは明らかだが、時間的プレッシャーの下で、彼らが多種多様な表示画面を使いこなしたり、あるいは選択したりできるかどうかは定かではない。
+</span>
+</p><p>
+
+Some points were made above about the problems of operators
+who have learned to work with computer generated displays,
+when these displays are no longer available in abnormal
+conditions. Recent research on human memory (Craik, 1979)
+suggests that the more processing for meaning that some data has
+received the more effectively it is remembered. This makes one
+wonder how much the operator will learn about the structure of
+the process if information about it is presented so successfully
+that he does not have to think about it to take it in. It certainly
+would be ironic if we find that the most compatible display is not
+the best display to give to the operator after all! (As usual with
+display choice decisions this would depend on the task to be
+done. A highly compatible display always supports rapid
+reactions. These points speculate whether they also support
+aquisition of the knowledge and thinking skills needed in
+abnormal conditions.)
+
+<br><span style="color:blue;">
+前述の通り、コンピュータ生成の表示画面に頼って作業することに慣れたオペレータが、異常事態においてそれらの表示を利用できなくなった場合に生じる問題について、いくつかの指摘がなされた。人間の記憶に関する近年の研究（Craik, 1979）によれば、データが意味的な処理を深く受けるほど、より効果的に記憶されるという。このことを踏まえると、プロセスに関する情報が、深く考えずとも容易に理解できるほど「うまく」提示されている場合、オペレータはそのプロセスの構造について、一体どれだけ学ぶことができるのだろうかという疑問が生じる。もし、最も「適合性（コンパティビリティ）が高い」表示画面が、結局のところオペレータにとって最善の表示画面ではないということが判明したとしたら、何とも皮肉な話である！（表示画面の選定において常のことだが、これは実行すべきタスクに依存する。適合性の高い表示画面は、常に迅速な反応を促すものである。ここで提起した点は、そうした表示画面が、異常事態において必要とされる知識や思考スキルの習得をもサポートし得るのか、という問いを投げかけている。）
+</span>
+</p><p>
+
+A few practical points can be suggested. There should be at
+least one source of information permanently available for each
+type of information which cannot be mapped simply onto others,
+e.g. about layout of plant in space as opposed to its functional
+topology. Operators should not have to page between displays to
+obtain information about abnormal states in parts of the process
+other than the one they are currently thinking about, nor between
+displays giving information needed within one decision process.
+Research on sophisticated displays should concentrate on the
+problems of ensuring compatibility between them, rather than
+finding which independent display is best for one particular
+function without considering its relation to information for other
+functions. To end on a more optimistic note, software displays
+offer some interesting possibilities for enriching the operator's
+task by allowing him to design his own interface.
+
+<br><span style="color:blue;">
+いくつか実践的な提案ができる。他の情報形式に単純に置き換えることができない各種類の情報については、常に参照可能な情報源を少なくとも1つ確保しておくべきである。例えば、プラントの機能的なトポロジー（構成）とは別に、空間的な配置に関する情報などがこれに該当する。オペレーターが、現在注目しているプロセス箇所とは別の場所で生じた異常状態について情報を得る際、あるいは、ある意思決定プロセスに必要な情報を得る際に、複数の画面を頻繁に切り替えて確認しなければならないような状況は避けるべきである。高度なディスプレイに関する研究においては、特定の機能に対して単独で最適なディスプレイを探すこと（その際、他の機能に関連する情報との関係は考慮されない）に注力するのではなく、ディスプレイ間での整合性をいかに確保するかという課題に焦点を当てるべきである。前向きな展望として付け加えるならば、ソフトウェアベースのディスプレイには、オペレーターが自らインターフェースを設計できるようにすることで、その業務内容をより充実させるという興味深い可能性がある。
+</span>
+</p>
+
+<h3>3.4. Relieving human work-load. <span style="color:blue;">人間の作業負荷を軽減する</span></h3>
+
+<p>
+ A computer can be used to
+reduce human work-load either by simplifying the operator's
+decisions, as above, or by taking over some of the decision
+making, The studies which have been done on this show that it is
+a complex issue. Ephrath and Young (1981) found that overall
+control performance was better with manual control of a single
+loop. but was also better with an autopilot in the complex
+environment of a cockpit simulator. This suggests that aiding is
+best used at higher work loads. However, the effect of the type of
+aiding depends on the type of work-load. Johannsen and Rouse
+(1981) found that pilots reported less depth of planning under
+autopilot in abnormal environmental conditions, presumably
+because the autopilot was dealing with the conditions, but more
+planning under emergency aircraft conditions, where they
+suggest that the autopilot frees the pilot from on-line control so
+he can think about other things. Chu and Rouse (1979) studied a
+situation with both computer aiding and autopilot. They
+arranged for the computer to take over decision making when the
+operator had a queue of one other task item to be dealt with and
+he was controlling manually, or after a queue of three items if the
+autopilot was controlling. The study by Enstrom and Rouse
+(1977) makes it clear why Rouse (1981) comments that more
+sophisticated on-line methods of adapting computer aiding to
+human work-load will only be possible if the work-load
+computations can be done in real time. (It would be rash to claim
+it as an irony that the aim of aiding human limited capacity has
+pushed computing to the limit of its capacity, as technology has a
+way of catching up with such remarks.) Enstrom and Rouse also
+make the important point that the human being must know
+which tasks the computer is dealing with and how, Otherwise the
+same problems arise as in human teams in which there is no clear
+allocation of responsibility. Sinaiko (1972) makes a comment
+which emphasizes the importance of the human operator's
+perception of the computer's abilities: "when loads were light, the
+man appeared willing to let the computer carry mosl of the
+assignment responsibility; when loads were heavy, the men much
+more often stepped in [and] over-rode the computer". Evidently,
+quite apart from technical considerations, the design of computer
+aiding is a multi-dimensional problem.
+
+<br><span style="color:blue;">
+コンピュータは、前述のようにオペレーターの意思決定を簡素化したり、あるいは意思決定の一部を肩代わりしたりすることで、人間の作業負荷を軽減するために利用できる。この点に関する研究からは、これが複雑な問題であることが示されている。EphrathとYoung（1981）の研究によると、単一ループの手動制御においては手動操作の方が全体的な制御性能が良好であったが、コックピット・シミュレーターのような複雑な環境下では、自動操縦（オートパイロット）を用いた場合の方が性能が優れていた。このことは、支援機能は作業負荷が高い状況で最も効果を発揮することを示唆している。ただし、どのような支援が有効かは、作業負荷の種類によって異なる。JohannsenとRouse（1981）は、異常な環境条件下で自動操縦を使用している際、パイロットによる計画の深さが低下したことを報告している。これはおそらく、自動操縦がその状況に対処していたためと考えられる。一方、航空機に緊急事態が発生した場合には、計画の深さが増すことが確認された。彼らは、自動操縦がパイロットをリアルタイムの制御業務から解放し、それによってパイロットが他の事柄について思考する余裕が生まれるためではないかと示唆している。ChuとRouse（1979）は、コンピュータによる支援と自動操縦の両方が存在する状況を調査した。彼らは、オペレーターが手動制御を行っている際に処理すべきタスクが1つ待機状態になった場合、あるいは自動操縦が行われている際に3つのタスクが待機状態になった場合に、コンピュータが意思決定を引き継ぐような設定にした。EnstromとRouse（1977）の研究は、Rouse（1981）が「人間の作業負荷に適応する、より高度なリアルタイムのコンピュータ支援手法は、作業負荷の計算がリアルタイムで行える場合にのみ実現可能である」と指摘した理由を明らかにしている。（人間の限られた能力を支援するという目的が、結果としてコンピュータの能力を限界まで押し広げることになった――これを皮肉と呼ぶのは早計だろう。なぜなら、技術というものは、往々にしてこうした指摘に追いついてしまうものだからである。）また、EnstromとRouseは重要な点として、人間は「コンピュータがどのタスクを、どのように処理しているのか」を把握していなければならないと指摘している。そうでなければ、責任の分担が明確でない人間同士のチームで生じるのと同様の問題が発生してしまう。 Sinaiko (1972) は、コンピュータの能力に対する人間（オペレーター）の認識が重要であることを強調し、次のように述べている。「負荷が軽いとき、人間はコンピュータに作業責任の大部分を委ねようとする傾向が見られた。一方、負荷が重くなると、人間が介入してコンピュータの判断を覆す（オーバーライドする）頻度が大幅に高まった」。明らかに、技術的な側面とは別に、コンピュータによる支援の設計は多面的な問題なのである。
+</span>
+</p>
+
+<h2>4. Conclusion <span style="color:blue;">結論</span></h2>
+
+<p>
+The ingenious suggestions reviewed in the last section show
+that humans working without time-pressure can be impressive
+problem solvers. The difficulty remains that they are less effective
+when under time pressure. 1 hope this paper has made clear both
+the irony that one is not by automating necessarily removing the
+difficulties, and also the possibility that resolving them will
+require even greater technological ingenuity than does classic
+automation.
+
+
+<br><span style="color:blue;">
+前節で検討した独創的な提案は、時間的なプレッシャーがない状況下であれば、人間は非常に優れた問題解決者となり得ることを示している。しかし、時間的なプレッシャーがかかるとその能力が低下してしまうという困難は依然として残る。本稿を通じて、自動化が必ずしも困難の解消につながるとは限らないという皮肉な側面と、そうした困難を解決するには、従来の自動化よりもさらに高度な技術的創意工夫が求められる可能性があるという点が明らかになったことを願う。
+</span>
+</p>
+
+<h2>Refrences <span style="color:blue;">参考文献</span></h2>
+<p>
+<div class="styleRef">
+<ul><li>
+Bainbridge, L. (1975). The representation of working storage and
+its use in the organisation of behaviour. In W. T. Singleton and
+P. Spurgeon (Eds.), Measurement of Human Resources. Taylor
+and Francis, London, pp. 165 183.
+
+</li><br><li>
+
+Bainbridge, L. (1981). Mathematical equations or processing
+routines? In J. Rasmussen and W. B. Rouse (Eds.), op. cir., pp.
+259-286.
+
+</li><br><li>
+
+Bibby, K. S., F. Margulies, J. E. Rijnsdorp and R. M. J. Withers
+(1975). Man's role in control systems. Proc. 6th IFAC
+Congress, Boston.
+
+</li><br><li>
+
+Chafin, R. L. (1981). A model for the control mode
+man-computer interface. Proc. 17th Ann. Conf on Manual
+Control, UCLA. JPL Publication 81-95, pp. 669 682.
+
+</li><br><li>
+
+Chu, Y. and W. B. Rouse (1979). Adaptive allocation of decision
+making responsibility between human and computer in multitask situations. IEEE Trans. Syst., Man & Cybern., SMC-9,
+769.
+
+</li><br><li>
+
+Craik, F. M. 11979). Human memory. Ann. Rev. Psychol., 30, 63.
+
+</li><br><li>
+
+Dellner, W. J. (1981 ). The user's role in automated fault detection
+and system recovery. In J. Rasmussen and W. B. Rouse (Eds.),
+op. cit., pp. 487--499.
+
+</li><br><li>
+
+Duncan, K. D. (1981). Training for fault diagnosis in industrial
+process plant. In J. Rasmussen and W. B. Rouse (Eds.), op. cir.,
+pp. 553-573.
+
+</li><br><li>
+
+Duncan, K. D. and A. Shepherd (1975). A simulator and training
+technique for diagnosing plant failures from control panels.
+Ergonomics, 18, 627.
+
+</li><br><li>
+
+Edwards, E. (1981). Current research needs in manual control.
+Proc. 1st European Ann. Con]', on Human Decision Making and
+Manual Control, Delft University, pp. 228-232.
+
+</li><br><li>
+
+Edwards, E. and F. P. Lees (Eds.) (1974). The Human Operator in
+Process Control. Taylor and Francis, London.
+
+</li><br><li>
+
+Ekkers, C. L., C. K. Pasmooij, A. A. F. Brouwers and A. J.
+Janusch (1979). Human control tasks: A comparative study in
+different man-machine systems. In J. E. Rijnsdorp (Ed.), Case
+Studies in Automation Related to Humanization of Work.
+Pergamon Press, Oxford, pp. 23-29.
+
+</li><br><li>
+
+Enstrom, K. O. and W. B. Rouse (1977). Real-time determination
+of how a human has allocated his attention between control
+and monitoring tasks. IEEE Trans. Syst., Man & Cybern.,
+SMC-7, 153.
+
+</li><br><li>
+
+Ephrath, A. R. (1980). Verbal presentation. NATO Symposium on
+Human Detection and Diagnosis of System Failures, Roskilde,
+Denmark.
+
+</li><br><li>
+
+Ephrath, A. R. and L. R. Young (1981). Monitoring vs. man-inthe-loop detection of aircraft control failures. In J. Rasmussen
+and W. B. Rouse (Eds.), op. cir., pp. 143-154.
+
+</li><br><li>
+
+Gaodstein, L. P. (1981). Discriminative display support for
+process operators. In J. Rasmussen and W. B. Rouse (Eds.), op.
+cit., pp. 433-449.
+
+</li><br><li>
+
+Jervis, M. W. and R. H. Pope (1977). Trends in operator-process
+communication development. Central Electricity Generating
+Board, E/REP/054/77.
+
+</li><br><li>
+
+Johannsen, G. and W. B. Rouse (1981). Problem solving
+behaviour of pilots in abnormal and emergency situations.
+Proc. 1st European Ann. Conf. on Human Decision Making and
+Manual Control, Delft University, pp. 142-150.
+
+</li><br><li>
+
+Kreifeldt, J. G. and M. E. McCarthy (1981). Interruption as a test
+of the user-computer interface. Proc. 17th Ann. Conf. on
+Manual Control, UCLA. JPL Publication 81-95, pp. 655-667.
+
+</li><br><li>
+
+Mackworth, N. H. (1950). Researches on the measurement of
+human performance. Reprinted in H. W. Sinaiko (Ed.),
+Selected Papers on Human Factors in the Design and Use of
+Control Systems (1961). Dover Publications, New York, pp.
+174-331.
+
+</li><br><li>
+
+Marshall, E. C. and A. Shepherd (1981). A fault-finding training
+programme for continuous plant operators. In J. Rasmussen
+and W. B. Rouse (Eds.), op. cit., pp. 575-588.
+
+</li><br><li>
+
+Mobley, W. H., R. W. Griffeth, H. H. Hand and B. M. Meglino
+(1979). Review and conceptual analysis of the employee
+turnover process. Psychol. Bull., 86, 493.
+
+</li><br><li>
+
+Rasmussen, J. (1979). On the structure of knowledge--a
+morphology of mental models in a man-machine system
+context. Riso National Laboratory, Denmark, RISO-M-2192.
+
+</li><br><li>
+
+Rasmussen, J. and M. Lind (1981). Coping with complexity. Proc.
+1st European Ann. Conf. on Human Decision Making and
+Manual Control, Delft University, pp. 70-91.
+
+</li><br><li>
+
+Rasmussen, J. and W. B. Rouse (Eds.) (1981). Human Detection
+and Diagnosis of System Failures. Plenum Press, New York.
+
+</li><br><li>
+
+Rouse, W. B. (1981). Human-computer interaction in the control
+of dynamic systems. Computing Surveys, 13, 71.
+
+</li><br><li>
+
+Ruffell-Smith, P. (1979). A simulator study of the interaction of
+pilot workload with errors, vigilance, and decisions, NASA
+TM-78482.
+
+</li><br><li>
+
+Sinaiko, H. W. (1972). Human intervention and full automation
+in control systems. Appl. Ergonomics, 3, 3.
+
+</li><br><li>
+
+Thompson, D. A. (1981). Commercial air crew detection of
+system failures: state of the art and future trends. In J.
+Rasmussen and W. B. Rouse (Eds.), op. cit., pp. 37-48,
+
+</li><br><li>
+
+Wiener, E. L. and R. E. Curry (1980), Flight-deck automation:
+promises and problems. Ergonomics, 23, 995. 
+</li></ul></div>
+</p>
+    </body>
+</html>
