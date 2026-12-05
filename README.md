@@ -10,6 +10,7 @@
         </p>
         <h2>更新項目</h2>
         <p>
+            <a href="https://boyoyon.github.io/HTMLs_translated_to_Japanese/papers/2026_Bernhard_Riemann_Reflections_on_a_Bicentennial.html">2026 ベルンハルト・リーマン：生誕200年を振り返って</a><br>
             <a href="https://boyoyon.github.io/HTMLs_translated_to_Japanese/papers/1983_ironies_of_automation.html">1983　自動化の皮肉</a><br>
             　<a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261201_software_engineering_after_human_comprehension.html">人間が理解できるレベルを超えたソフトウェアエンジニアリング？コードではなくチェック項目をレビューしよう</a>　で引用されていた<br>
             ---<br>
