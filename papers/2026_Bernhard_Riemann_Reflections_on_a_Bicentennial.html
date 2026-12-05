@@ -1,0 +1,2147 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        <meta charset="utf-8" />
+        <title>Bernhard Riemann</title>
+        <style type="text/css">
+            p
+            {
+                padding-left: 2em;
+            }
+           .margin-abstract {
+               margin-left: 60px; /* 左マージンを広くする */
+               margin-right: 60px; /* 右マージンを広くする */
+           }
+        </style>
+    <style>
+        .styleRef { 
+            text-indent: -40px; /* 最初の行の字下げを逆方向に */
+            margin-left: 10px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+    <style>
+        .styleBullet { 
+            text-indent: -20px; /* 最初の行の字下げを逆方向に */
+            margin-left: 30px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+<style>
+.container {
+  display: flex;
+  flex-wrap: wrap;
+}
+.column {
+  flex: 0.50%; /* 幅を50%に設定して2列に */
+  box-sizing: border-box;
+  padding: 10px;
+}
+</style>
+
+    </head>
+    <body>
+        <h1><center>Bernhard Riemann: Reflections on a Bicentennial<br><span style="color:blue;">ベルンハルト・リーマン：生誕200年を振り返って</span></center></h1>
+
+<center>Athanase Papadopoulos</center>
+<br>
+<center>November 30, 2026</center>
+
+<p style="padding-left:15em;">
+
+After a quiet preparation Riemann came forward like a
+bright meteor, only to be extinguished soon afterwards.
+(Felix Klein, Development of mathematics in the 19th
+century, 1926, English transl. R. Hermann,)
+<br><span style="color:blue;">
+静かな準備期間を経て、リーマンはまるで輝く流星のように現れたが、その直後に消えてしまった。
+（フェリックス・クライン、『19世紀における数学の発展』、1926年、R・ハーマンによる英訳）
+</span>
+</p>
+
+<h2><center>Abstract <span style="color:blue;">要旨</span></center></h2>
+
+<p class="margin-abstract">
+This paper was written at the occasion of the 200th anniversary of the birth
+of Bernhard Riemann (1826-1866). Within a limited framework, we have tried to
+include, in addition to a few chosen elements of Riemann’s mathematical work,
+aspects of his ideas on physics and philosophy. The focus is also on Riemann’s
+character, the direct influences he was subject to, and the impact of his work on
+some chosen group mathematicians that followed him. I have included this in the
+broader idea of historical continuity in mathematics. The presentation is based on
+Riemann’s correspondence with his family and other firsthand accounts about his
+life and work. The final version of this article will appear in the Indian Mathematics
+Consortium Bulletin. The paper was also the subject of a colloquium talk I gave
+at the Chebyshev laboratory of the Saint Petersburg State University, in October
+2026.
+
+<br><span style="color:blue;">
+本稿は、ベルンハルト・リーマン（1826-1866）の生誕200周年を記念して執筆されたものである。限られた紙面の中ではあるが、リーマンの数学的業績からいくつかの要素を選び出すとともに、物理学や哲学に関する彼の思想の側面についても触れることを試みた。また、リーマンの人柄や彼が受けた直接的な影響、そして彼の業績が後代の数学者たちに与えた影響にも焦点を当てている。これらは、数学における歴史的連続性というより広い枠組みの中に位置づけられる。本稿の記述は、リーマンが家族と交わした書簡や、彼の生涯および業績に関する一次資料に基づいている。最終版は『Indian Mathematics Consortium Bulletin』に掲載される予定である。なお、本稿の内容は、2026年10月にサンクトペテルブルク国立大学のチェビシェフ研究所で行ったコロキウム講演のテーマでもある。
+</span>
+</p>
+
+<p class="margin-abstract">
+Keywords Bernhard Riemann, Nineteenth century, Riemann surface, History of
+mathematics, moduli space, Johann Peter Gustav Lejeune Dirichlet, Hermann Weil,
+Andr´e Weil, Alexander Grothendieck
+
+<p class="margin-abstract">
+AMS codes 01A70, 01A51
+</p>
+
+<h2>1. Introduction: Historical continuity in mathematics <br><span style="color:blue;">序論：数学における歴史的連続性</span></h2>
+
+<p>
+This year, we celebrate the 200th anniversary of the birth of Bernhard Riemann (1826-
+1866). I would like to start my commemoration by saying a few general words about
+our mathematical ancestors, who bequeathed to us the theories we are building upon,
+the problems we are working on, and the tools to solve them.
+
+<br><span style="color:blue;">
+今年は、ベルンハルト・リーマン（1826-1866）の生誕200周年にあたります。この記念すべき機会にあたり、まずは私たちの数学の先人たちについて、少し触れておきたいと思います。彼らは、私たちが現在その上に理論を築き上げ、取り組み、そして問題を解くための道具として活用している数々の遺産を、私たちに残してくれました。
+</span>
+</p><p>
+
+More so than in the other sciences, historical continuity is particularly evident in
+mathematics. Every mathematician contributes, to the best of his ability, to explore
+this coherent and hermetic universe of mathematics — hermetic because only those who
+work within it can contemplate it and feel its secrets. In mathematics, and unlike in
+the other sciences, fundamental concepts and theories never die; they are passed down
+from generation to generation, and it often happens that each receiving generation can
+use them with almost no change. One need only think of Euclid’s Elements, where the
+axioms, definitions, and propositions are still in use about 2300 years after they were
+written, with the very same words. Euclid is not an isolated case: Nearly two-thousandyear-old treatises by Archimedes, Apollonius, Diophantus, Theodosius, Menelaus and
+others could serve as bases for courses taught to our students today — and sometimes
+they do; the author of these lines gave courses on non-Euclidean geometry based on
+Menelaus’s Spherics [27], a work written in the first century of our era. The editor
+of an English modern version of Leonhard Euler’s Introductio in analysin infinitorum
+(Introduction to the analysis of the infinite) writes that Andr´e Weil “was trying to
+convince the mathematical community that our students of mathematics would profit
+much more from a study of Euler’s Introductio in Analysin Infinitorum, rather than of the
+available modern textbooks” (see the Introduction to Vol. 1 of the English translation
+[7]). Mathematics, especially that written by the masters, never goes out of date.
+
+<br><span style="color:blue;">
+他の科学分野と比べても、数学においては歴史的な連続性がとりわけ顕著である。数学者は皆、自身の能力の限りを尽くして、数学という一貫した、ある種「閉ざされた」宇宙を探究する。ここで「閉ざされた」というのは、その内部に身を置く者だけが、その世界を深く考察し、そこに秘められた謎を感じ取ることができるからである。他の科学分野とは異なり、数学における基本的な概念や理論は決して消滅することがない。それらは世代から世代へと受け継がれ、後代の数学者たちが、ほとんど手を加えることなくそのまま利用できることも珍しくない。その好例がユークリッドの『原論』である。そこに記された公理、定義、命題は、約2300年を経た今日でも、当時と全く同じ言葉のまま使われ続けている。ユークリッドだけが例外というわけではない。アルキメデス、アポロニウス、ディオファントス、テオドシオス、メネラオスらによる2000年近く前の著作も、現代の学生向けの講義の基礎となり得るし、実際にそうなることもある。筆者自身、紀元1世紀に書かれたメネラオスの『球面論（Spherics）』[27]に基づき、非ユークリッド幾何学の講義を行った経験がある。レオンハルト・オイラーの著書『無限解析序説（Introductio in analysin infinitorum）』の現代英語版の編集者は、アンドレ・ヴェイユが数学界に対して、「現代の教科書で学ぶよりも、オイラーの『無限解析序説』を学ぶ方が、学生たちにとって遥かに有益である」と説こうとしていた、と記している（英語版第1巻の序文[7]を参照）。数学、とりわけ巨匠たちが記した数学は、決して時代遅れになることはない。
+</span>
+</p><p>
+
+Thus, it is not surprising that Riemann, in his writings, very frequently expresses
+his debt to his predecessors. For every topic on which he worked, he was thoroughly
+familiar with the existing literature. His 1854 Habilitation concise<sup>1</sup> address, Uber die ¨
+Hypothesen, welche der Geometrie zu Grunde liegen (On the hypotheses which lie at
+the foundations of geometry), is full of references to his predecessors: Euclid, Legendre,
+Abel, Lagrange, Pfaff and others. In the final section of this address, we can read:
+
+<br><span style="color:blue;">
+したがって、リーマンが自身の著作の中で、先人たちから受けた恩恵について頻繁に言及していることは、何ら驚くべきことではない。彼は、自らが取り組んだあらゆる主題について、既存の文献を完全に把握していた。1854年に行われた教授資格取得のための講演『幾何学の基礎をなす仮説について（Über die Hypothesen, welche der Geometrie zu Grunde liegen）』には、ユークリッド、ルジャンドル、アーベル、ラグランジュ、プファフといった先人たちへの言及が数多く盛り込まれている。この講演の最終節には、次のように記されている。
+</span>
+</p><p style="padding-left:4em;">
+The progress of recent centuries in the knowledge of mechanics depends almost
+entirely on the exactness of the construction which has become possible through the
+invention of infinitesimal calculus, and through the simple principles discovered by
+Archimedes, Galileo, and Newton, and used by modern physics.<sup>2</sup>
+
+<br><span style="color:blue;">
+近世紀における力学の知見の進展は、そのほぼすべてが、構築の正確さに依存している。この正確さは、微積分学の発明、ならびにアルキメデス、ガリレオ、ニュートンによって発見され、現代物理学において用いられている単純な諸原理によって、実現可能となったものである。<sup>2</sup>
+</span>
+</p>
+
+<p style="padding-left:4em;">
+<sup>1</sup> The original publication is 18 pages long, with generous margins.
+
+<br><span style="color:blue;">
+元の出版物は18ページからなり、余白が広くとられている。
+</span>
+</p><p style="padding-left:4em;">
+
+<sup>2</sup> Regarding Riemann’s Habilitation, I am using the English translation by the mathematician and
+philosopher W. K. Clifford (1845-1879), see [33].
+
+<br><span style="color:blue;">
+リーマンの教授資格論文については、数学者であり哲学者でもあるW. K. クリフォード（1845-1879）による英訳を用いている（[33]を参照）。
+</span>
+</p><p>
+
+
+The references are eloquent: Archimedes, who developed the first integral calculus,
+allowing him to compute length, area and volume, Galileo, who introduced the modern
+notions of motion, velocity and acceleration, and Newton, who was the first to give
+a mathematical expression to the forces of nature, which allowed him to describe the
+motion of bodies in resisting media, and to whom is attributed a celebrated notion of
+space, the “Newtonian space”.
+
+<br><span style="color:blue;">
+挙げられた例は雄弁に物語っている。アルキメデスは、長さ、面積、体積の計算を可能にする初期の積分法を編み出した。ガリレオは、運動、速度、加速度といった現代的な概念を導入した。そしてニュートンは、自然界の力に対して初めて数学的な表現を与え、それによって抵抗のある媒質中における物体の運動を記述することを可能にした。また、空間に関する著名な概念である「ニュートン空間」も、彼に帰せられるものである。
+</span>
+</p><p>
+
+As a matter of fact, the subject of Riemann’s Habilitation lecture includes the three
+domains of Newton’s major opus, the Philosophiæ Naturalis Principia Mathematica
+(Mathematical Principles of Natural Philosophy): mathematics, physics and philosophy.
+It is also interesting to note that Archimedes, Galileo and Newton are quoted as the
+three founders of mechanics in the Discours pr´eliminaire (which plays the role of an
+Introduction) of Joseph Fourier’s Th´eorie analytique de la chaleur (Analytic theory of
+heat) [8, p. i–ii], a work in which the author lays down the foundations of the theory
+of trigonometric series. Fourier’s dissertation was written 32 years before Riemann’s
+Habilitation thesis carrying the title Uber die Darstellbarkeit einer Function durch eine ¨
+trigonometrische Reihe (On the representability of a function by a trigonometric series)
+[31], which is precisely concerned with trigonometric series. Again, in this work, the
+care with which Riemann analyses the evolution of the field he is expanding, since its
+birth, and the wealth of historical details he gives, are another indication of how much he
+valued the history of mathematical ideas, and how much he was aware of the historical
+developments of the topics he was working on. Like in his other writings, Riemann
+reviews in this dissertation the important paths and sometimes warns against the wrong
+tracks that some of his predecessors took for the solutions of the various problems he
+was tackling. In the same work, he lays down the foundations of the modern theory
+of integration, after reviewing results and conjectures by Euler, d’Alembert, Lagrange,
+Daniel Bernoulli, Dirichlet, Fourier and others on trigonometric series, a topic which
+served as a motivation for his development of what became known later as the Riemann
+integral. It is also worth noting, since Riemann quotes Archimedes on several occasions,
+that Bourbaki considers the latter to be one of the main founders of integration theory.
+Let me quote Bourbaki’s Elements of History of mathematics [4, p. 247-248]:
+
+<br><span style="color:blue;">
+実際、リーマンの教授資格取得講義の主題には、ニュートンの主著『自然哲学の数学的諸原理（Philosophiæ Naturalis Principia Mathematica）』が扱う三つの領域、すなわち数学、物理学、哲学が含まれている。また興味深いことに、ジョゼフ・フーリエの著書『熱の解析的理論（Théorie analytique de la chaleur）』の「序論（Discours préliminaire）」において、アルキメデス、ガリレオ、ニュートンの三人が力学の創始者として挙げられている[8, p. i–ii]。この書物の中で、フーリエは三角級数論の基礎を築いた。フーリエのこの著作は、リーマンの教授資格取得論文『三角級数による関数の表現可能性について（Über die Darstellbarkeit einer Function durch eine trigonometrische Reihe）』[31]の執筆より32年前に書かれたものであり、この論文もまさに三角級数を扱っている。この論文において、リーマンは自らが発展させようとしている分野の誕生から現在までの変遷を極めて丁寧に分析しており、歴史的な詳細も豊富に提示している。これは、彼がいかに数学的アイデアの歴史を重んじ、自身が取り組んでいる主題の歴史的発展を深く認識していたかを示すものである。他の著作と同様、リーマンはこの論文においても、彼が取り組んでいた様々な問題の解決に向けて先人たちが歩んだ重要な道筋を振り返り、時には彼らが陥った誤った方向性に対して注意を促している。また同論文の中で、リーマンはオイラー、ダランベール、ラグランジュ、ダニエル・ベルヌーイ、ディリクレ、フーリエらによる三角級数に関する成果や予想を検討した上で、現代の積分論の基礎を築いた。この三角級数という主題こそが、後に「リーマン積分」として知られることになる概念を彼が発展させる動機となったのである。さらに、リーマンが随所でアルキメデスに言及していることも特筆すべき点である。実際、ブルバキはアルキメデスを積分論の主要な創始者の一人と見なしている。ブルバキの『数学史の諸要素』[4, 247–248頁]から引用しよう。
+</span>
+</p><p style="padding-left:4em;">
+
+Concerning integration, Cauchy’s work represents a return to the sound traditions
+of antiquity and the early 17th century, but one based on technical methods that
+were still inadequate. To define the definite integral, Cauchy returns to the method
+of exhaustion, or as we would say, to “Riemann sums” (which would be better called
+“Archimedes sums”, or “Eudoxus sums”).
+
+<br><span style="color:blue;">
+積分に関して言えば、コーシーの業績は、古代および17世紀初頭の堅実な伝統への回帰を意味するものである。ただし、その根底にある技術的手法は、依然として不十分なものであった。定積分を定義するにあたり、コーシーは「取り尽くし法」――現代の言葉で言えば「リーマン和」（むしろ「アルキメデスの和」あるいは「エウドクソスの和」と呼ぶのがふさわしいだろう）――に立ち返っている。
+</span>
+</p><p>
+
+One may recall here that Archimedes had developed the tools necessary for calculating
+areas of figures such as discs, sections of parabolas and sections of a sphere, considering
+analogues of what we call Riemann sums. On this matter, I would like to refer to a recent
+article by Demetrios Christodoulou [5]. As for Eudoxus, we owe to him the so-called
+exhaustion method, used by Euclid in Book XII of the Elements, a book which is due
+to Eudoxus. In fact, integration theory started precisely in Book XII. The exhaustion
+method continued developing and was greatly extended by Archimedes.
+
+<br><span style="color:blue;">
+ここで想起されるのは、アルキメデスが、今日「リーマン和」と呼んでいるものに相当する考え方を用いて、円板、放物線の一部、あるいは球の一部といった図形の面積を計算するために必要な手法を編み出したことである。この点に関しては、デメトリオス・クリストドゥルーによる近年の論文[5]を参照したい。一方、エウドクソスについては、いわゆる「取り尽くし法」を考案した功績がある。この手法は、エウドクソスの業績とされる『原論』第12巻において、ユークリッドによって用いられている。実のところ、積分論の歴史は、まさにこの『原論』第12巻から始まったのである。取り尽くし法はその後も発展を続け、アルキメデスによって大きく拡張された。
+</span>
+</p><p>
+
+Riemann’s sense of history and historical continuity is also plainly manifest in the
+two-page announcement of his memoir Beitr¨age zur Theorie der durch die Gauss’sche
+Reihe \(F(α, β, γ, x)\) darstellbaren Functionen (Contribution to the theory of functions
+representable by Gauss’s series \(F(α, β, γ, x))\) published in 1857 (see [34] for the announcement
+and [35] for the memoir itself). In this memoir, he presents the origin of the questions
+on which he was working, related to the properties and behavior of hypergeometric
+functions, and while doing so, he mentions the names of Wallis, Euler, Pfaff, Gauss,
+Gudermann, Jacobi and Kummer. There are many other examples of Riemann paying
+tribute to his predecessors for their work on which he built.
+
+<br><span style="color:blue;">
+リーマンの歴史的感覚や歴史的連続性に対する意識は、1857年に発表された論文『ガウスの超幾何級数 \(F(\alpha, \beta, \gamma, x)\) によって表現される関数論への寄与（Beiträge zur Theorie der durch die Gauss’sche Reihe \(F(\alpha, \beta, \gamma, x)\) darstellbaren Functionen）』の2ページにわたる予告編においても、明白に見て取ることができる（予告編については[34]を、論文本体については[35]を参照のこと）。この論文の中で、リーマンは自身が取り組んでいた問題（超幾何関数の性質や挙動に関するもの）の起源を提示しており、その過程でウォリス、オイラー、プファフ、ガウス、グーダーマン、ヤコビ、クンマーといった人々の名を挙げている。リーマンが、自身の研究の礎となった先人たちの業績に対して敬意を表している例は、他にも数多く存在する。
+</span>
+</p><p>
+
+The next section contains, as every commemorative article should, some biographical
+details about Riemann. All along this section, I shall stress on his teachers, another way
+to honor his predecessors.
+
+<br><span style="color:blue;">
+次の節では、記念記事には欠かせないものとして、リーマンの生涯に関する詳細をいくつか紹介する。この節全体を通じて、私は彼の師たちに焦点を当てるつもりである。これもまた、先人たちを称える一つの方法だからだ。
+</span>
+</p>
+
+<h2>2. Vita and studies <span style="color:blue;">経歴と研究</span></h2>
+
+<p>
+As sources for Riemann’s biography, we have at our disposal first-hand accounts that
+include letters he wrote to his family, which allow us, to some extent, to reliably trace
+part of his life story. The letters are easily available, see e.g. [17], and [38] for English
+translations of some of them.<sup>3</sup> Based on such documents, we can also get a sense of
+Riemann’s feelings about his school studies, information on the courses he followed at
+university, his anxieties, and some of his needs. Together with notes about him written
+by his teachers, these documents give us some insight into his state of mind during the
+important period of his life when he was a school pupil, and then a university student.
+These letters and notes have helped various authors to write a number of biographies of
+Riemann.
+
+<br><span style="color:blue;">
+リーマンの伝記の資料として、彼が家族に宛てた手紙をはじめとする一次資料が残されており、これらを用いることで、彼の生涯の一部をある程度確実にたどることができる。こうした手紙は容易に入手可能であり、例えば[17]や[38]には、その一部の英訳が収録されている。<sup>3</sup> こうした資料から、学校での学習に対するリーマンの心情や、大学で受講した講義の内容、彼が抱えていた不安、あるいは彼が必要としていた事柄などをうかがい知ることができる。教師たちによる彼に関する記録と併せて、これらの資料は、彼が学生（学校生徒および大学生）であったという人生の重要な時期における、彼の精神状態を理解する手がかりとなる。こうした手紙や記録は、これまで多くの著者がリーマンの伝記を執筆する際の助けとなってきた。
+</span>
+</p><p style="padding-left:4em;">
+
+<sup>3</sup> Some dates differ from source to source and there may be mistakes in the transcription of the
+dates. We have done our best to transmit the content of some of these letters and to follow the natural
+chronology.
+
+<br><span style="color:blue;">
+資料によって日付が異なる場合があり、日付の書き写しに誤りが含まれている可能性もあります。私たちは、これらの書簡の内容を伝え、自然な時系列に沿って構成するよう最善を尽くしました。
+</span>
+</p><p>
+
+
+Georg Friedrich Bernhard Riemann, usually called simply Bernhard Riemann, was
+born on September 17, 1826, in Breselenz, a small isolated farming and pastoral village
+of very few inhabitants, which was part of the Kingdom of Hanover, now in Germany.
+The region was poor and undeveloped. His father, Friedrich Bernhard Riemann, was a
+Lutheran pastor of modest means. Soon after young Bernhard’s birth, the family moved
+to Quickborn, an even smaller village, situated about 15 kilometers from Breselenz. This
+sums up the environment in which the future mathematician, who was the second of six
+siblings, spent his childhood.
+
+<br><span style="color:blue;">
+ゲオルク・フリードリヒ・ベルンハルト・リーマン（通常は単にベルンハルト・リーマンと呼ばれる）は、1826年9月17日、ハノーファー王国（現在のドイツ）のブレーゼレンツという村で生まれた。そこは、住民がごくわずかしかいない、人里離れた小さな農牧村であった。この地域は貧しく、未開発の状態にあった。父のフリードリヒ・ベルンハルト・リーマンは、ルター派の牧師であり、決して裕福とは言えない暮らし向きであった。ベルンハルトが生まれて間もなく、一家はブレーゼレンツから約15キロ離れた、さらに小さな村であるクイックボルンへと移り住んだ。6人兄弟の次男として生まれたこの将来の数学者は、こうした環境の中で幼少期を過ごしたのである。
+</span>
+</p><p>
+
+Until age fourteen, Bernhard Riemann received his teaching at home, mostly from
+his father, because there was no nearby school. In 1840, his parents sent him to Hanover,
+where he entered secondary school, living with his grandmother. The latter died two
+years later, and his family moved him to the Johanneum Gynmasium in L¨uneburg,<sup>4</sup>
+another town in the Kingdom of Hanover, where he lived as a boarding pupil, from
+1842 to 1846. The school had a good reputation. The inscription doctrinae, virtuti,
+humanitati (To learning, to virtue, and to humanity) hung above its entrance. The
+focus of instruction was on the classical languages. Riemann’s mother, Charlotte Ebell,
+died in 1846.
+
+<br><span style="color:blue;">
+ベルンハルト・リーマンは14歳になるまで、近くに学校がなかったため、主に父親から自宅で教育を受けていた。1840年、両親は彼をハノーファーに送り、そこで中等学校に入学させた。彼は祖母の家に住んでいたが、2年後に祖母が亡くなったため、家族は彼をハノーファー王国内の別の町であるリューネブルクのヨハネウム・ギムナジウム（Johanneum Gymnasium）<sup>4</sup>へ転校させた。彼は1842年から1846年まで、そこで寄宿生として過ごした。この学校は評判が良く、その入り口の上には「学問、徳、人間性のために（doctrinae, virtuti, humanitati）」という銘文が掲げられていた。教育の中心は古典語であった。リーマンの母シャルロッテ・エーベルは、1846年に亡くなった。
+</span>
+</p><p style="padding-left:4em;">
+
+<sup>4</sup> Neuenschwander, in [17], says that Riemann, after spending two years at Hanover’s high school, was
+sent by his parents to the Johanneum L¨uneburg, following difficulties with his teachers in Hanover. To
+support this, the author refers to a correspondence exchanged between Riemann and his father in 1842.
+The same author notes that Riemann’s certificate upon leaving the high school in Hanover included the
+remark that, in recent times, he had drawn criticism for his childish behavior (kindisches Benehmen).
+
+<br><span style="color:blue;">
+ノイエンシュヴァンダーは[17]において、リーマンがハノーファーの高等中学校に2年間在籍した後、教師たちとの間に困難が生じたことを受けて、両親によってリューネブルクのヨハネウム（Johanneum Lüneburg）へ転校させられたと述べている。この根拠として、著者は1842年にリーマンと彼の父親の間で交わされた書簡を挙げている。また同著者は、リーマンがハノーファーの高等中学校を離れる際に発行された修了証書に、最近の彼の子供っぽい振る舞い（kindisches Benehmen）が批判を招いていたという旨の記述が含まれていたと指摘している。
+</span>
+</p><p>
+
+Initially, the young Bernhard was meant to become, like his father, a Protestant
+pastor. Encouraging him in this direction was a natural choice for his parents, as it
+would have been a way to ensure that their son would have a livelihood and a social
+standing. Those who knew him at that time, including his high school teachers, said
+that he developed a special interest in mathematics at an early age, though it was not
+his unique favorite subject; he enjoyed studying in general and was gifted in all areas,
+especially the classics.
+
+<br><span style="color:blue;">
+若い頃のベルンハルトは、当初、父親と同じくプロテスタントの牧師になることが期待されていた。両親が彼をその道へ進むよう促したのは、それが息子の生計と社会的地位を確実に保証する手段になると考えたからであり、ごく自然な選択であった。当時の彼を知る人々（高校の教師たちを含む）によれば、彼は幼い頃から数学に特別な関心を抱いていたという。もっとも、数学だけが飛び抜けて好きだったわけではなく、彼は勉強全般を好み、あらゆる分野で才能を発揮していた。とりわけ古典の分野においては秀でていた。
+</span>
+</p><p>
+
+Since his childhood, Bernhard Riemann was a lonely boy, subject to depression and
+with difficulties to interact with his schoolmates. He used to return home whenever he
+could, to be with his family; it was the only place where he felt comfortable. But those
+opportunities were not very frequent, since traveling was expensive and complicated.
+
+<br><span style="color:blue;">
+幼い頃から、ベルンハルト・リーマンは孤独な少年であり、うつ的な傾向を抱え、学校の同級生たちとうまく関わることができなかった。彼はできる限り家に帰って家族と過ごそうとした。そこだけが、彼にとって心安らぐ場所だったからだ。しかし、当時は移動に多額の費用がかかり、手間もかかるものだったため、そうした機会はあまり多くはなかった。
+</span>
+</p><p>
+
+Riemann liked history. In a letter to his father, dated May 3, 1840 (he was 14), he
+complains about the fact that at the Gymnasium there were fewer lessons on history
+than on Rechnen (computing). On August 5, 1841, he writes, again to his father, that he
+has the highest grade, among his classmates, in history. Besides history, Riemann was
+doing very well in Greek, Latin and German composition (letters of February 1, 1845
+and March 8, 1845). According to another letter to his father, dated April 30, 1845,
+it is only at that point that he started being seriously attracted by mathematics. He
+mentions that his mathematics teacher, Constantin Schmalfuss, seeing his capabilities,
+advised him to pursue studies in mathematics.
+
+<br><span style="color:blue;">
+リーマンは歴史を好んでいた。1840年5月3日付の父宛ての手紙（当時14歳）の中で、彼はギムナジウムにおける歴史の授業時間が、「計算（Rechnen）」の授業時間よりも少ないことについて不満を述べている。1841年8月5日には、再び父宛ての手紙で、歴史の成績がクラスで一番良かったと報告している。歴史以外にも、リーマンはギリシャ語、ラテン語、ドイツ語の作文で非常に優秀な成績を収めていた（1845年2月1日および3月8日付の手紙）。1845年4月30日付の父宛ての別の手紙によると、彼が数学に本格的に惹かれ始めたのは、ちょうどその頃のことである。彼は、数学教師のコンスタンティン・シュマルフスが自身の才能を見抜き、数学の道を追求するよう助言してくれたと記している。
+</span>
+</p><p>
+
+Schmalfuss was also the Director of the L¨uneburg Gymnasium. When he noticed
+how easily his pupil was making progress in mathematics, and the degree of maturity
+he had attained in a short time, he decided to exempt him from taking his class and
+allowed him to borrow advanced mathematics books from his own library and to read
+them on his own. Riemann took this opportunity and started studying these books.
+This is how he became familiar at an early age with some foundational mathematical
+texts, including works of great mathematicians of the past such as Euclid, Archimedes,
+Descartes, and Newton. On one occasion he borrowed a nine hundred page book by
+Legendre on number theory which, it is said, he read in six days.
+
+<br><span style="color:blue;">
+シュマルフスはリューネブルク・ギムナジウムの校長でもあった。彼は、教え子であるリーマンが数学において驚くほど容易に上達し、短期間のうちに高い成熟度に達していることに気づくと、彼を自身の授業から免除することにした。さらに、自身の蔵書から数学の専門書を貸し出し、それらを独学で読むことを許可した。リーマンはこの機会を活かし、それらの書物を学び始めた。こうして彼は幼い頃から、ユークリッド、アルキメデス、デカルト、ニュートンといった過去の偉大な数学者たちの著作をはじめとする、数学の基礎的な文献に親しむこととなった。ある時には、ルジャンドルによる数論に関する900ページもの書物を借りたが、それをわずか6日間で読み終えたと伝えられている。
+</span>
+</p><p>
+
+In the same letter to his father, April 30, 1845, Riemann declares that he plans to
+enroll the University of G¨ottingen to study theology, but that in reality he must think
+more, before he decides what to do, since, if he does not take the right way, he “will
+bring nothing good to any subject.” The last sentence, the will of “bringing something
+good to a subject”, is remarkable, from a high-school pupil, and it shows how mature
+he was at age 19.
+
+<br><span style="color:blue;">
+1845年4月30日付の父親宛ての手紙の中で、リーマンはゲッティンゲン大学に入学して神学を学ぶつもりだと述べている。しかし実際には、進路を決定する前にもっとよく考える必要があるという。なぜなら、もし正しい道を選ばなければ、「どの学問分野においても、何ら有益なものをもたらすことはできない」からである。この「学問分野に何らかの有益なものをもたらしたい」という意欲が示された一文は、高校生のものとしては極めて注目に値するものであり、19歳当時の彼がいかに成熟していたかを物語っている。
+</span>
+</p><p>
+
+On April 25,1846, Riemann enrolled at the faculty of theology of the University of
+G¨ottingen, with the encouragements of his father. While he was there, he managed to
+attend lectures on mathematics. In particular, during the winter semester 1846/47, he
+followed a course by Carl Friedrich Gauss and another one by Moritz Stern<sup>5</sup>  on definite
+integrals. For each course, he had to pay some amount of money. Universities in Europe
+were not tuition-free, as they are today. In a letter to his father dated November 15,
+1846, Riemann writes [38]: “I have enrolled in six courses, for a total cost of three Louis
+d’or and three Thaler.<sup>6</sup> Namely, Cultural History of Greece and Rome, by Hermann,
+Introduction to the Study of Theology by Ehrenfeuchter, Recent Church History by
+Reincke, General Physiology by Lotze, The Definite Integral by Stern, and the Theory
+of least squares by Gauss.” He adds: “General natural history would be very interesting,
+and I would certainly attend, if along with everything else I had enough money.”
+
+
+<br><span style="color:blue;">
+1846年4月25日、リーマンは父親の勧めもあり、ゲッティンゲン大学の神学部に入学した。在学中、彼は数学の講義も受講することができた。特に1846年から1847年にかけての冬学期には、カール・フリードリヒ・ガウスの講義と、モリッツ・シュテルンによる定積分に関する講義を受講した。当時、ヨーロッパの大学は現在のように授業料が無料というわけではなく、各講義に対して受講料を支払う必要があった。1846年11月15日付の父親宛ての手紙の中で、リーマンは次のように記している[38]。「私は6つの講義を履修登録しました。費用は合計でルイ・ドール金貨3枚とターラー銀貨3ターラーです。具体的には、ヘルマンによる『ギリシャ・ローマ文化史』、エーレンフォイヒターによる『神学研究入門』、ラインケによる『近現代教会史』、ロッツェによる『一般生理学』、シュテルンによる『定積分』、そしてガウスによる『最小二乗法』です。」さらに彼はこう付け加えている。「『一般自然史』も非常に面白そうなので、もし他の講義に加えて十分な資金があれば、ぜひ受講したいところなのですが。」
+</span>
+</p><p style="padding-left:4em;">
+
+<sup>5</sup> Moritz Abraham Stern (1807-1894), who was teaching at G¨ottingen, had earned his doctorate at
+that same university, before a jury chaired by Gauss. A class of prime numbers is named after him.
+
+<br><span style="color:blue;">
+ゲッティンゲンで教鞭をとっていたモーリッツ・アブラハム・ステルン（1807-1894）は、同大学で博士号を取得した。その際の審査委員会では、ガウスが委員長を務めた。ある種の素数のクラスに、彼の名が冠されている。
+</span>
+</p><p style="padding-left:4em;">
+
+<sup>6</sup> This is a mixed gold and silver coinage used in past accounting. If the transcription in [38] is correct,
+this means that the tuition at the University of G¨ottingen was very costy.
+
+<br><span style="color:blue;">
+これは、かつての会計において用いられた金銀混用の貨幣体系である。[38]の記述が正確であるとすれば、ゲッティンゲン大学の授業料は非常に高額であったということになる。
+</span>
+</p><p>
+
+Neuenschwander, in [17], reports that the University of G¨ottingen has kept a list of
+books that Riemann borrowed from its Library. These records show that Riemann, at
+that time, was interested not only in Gauss’s works but also, and above all, in works
+of some French mathematicians. He borrowed Cauchy’s Course in Analysis, Differential
+Calculus, and Mathematical Exercises, and Legendre’s Treatise on Elliptic Functions and
+Eulerian integrals. <sup>7</sup>
+
+<br><span style="color:blue;">
+ノイエンシュヴァンダーは[17]において、ゲッティンゲン大学が、リーマンが同大学の図書館から借り出した書籍のリストを保管していると報告している。これらの記録から、当時のリーマンがガウスの著作だけでなく、とりわけフランスの数学者たちの著作にも関心を寄せていたことがわかる。彼はコーシーの『解析学教程』、『微分法』、『数学演習』を借り出したほか、ルジャンドルの『楕円関数論およびオイラー積分論』も借り出している。<sup>7</sup>
+</span>
+</p><p style="padding-left:4em;">
+
+<sup>7</sup> This treatise by Legendre was published in three volumes between 1825 and 1828. The author
+establishes there a classification and conducts an in-depth study of elliptic integrals and functions,
+laying important groundwork for this topic and for the subsequent works of Abel, Jacobi, and Riemann
+on it.
+
+<br><span style="color:blue;">
+ルジャンドルによるこの著作は、1825年から1828年にかけて全3巻で出版された。著者は本書において、楕円積分および楕円関数の分類を確立するとともに、それらについて詳細な研究を行っており、この分野における重要な基礎を築いた。これは、後にアーベル、ヤコビ、リーマンらによって展開される研究の礎ともなった。
+</span>
+</p><p>
+
+After this, Riemann asked his father the permission to transfer to the faculty of
+philosophy so that he could study mathematics, and his father responded positively.
+And thus began the brief but dazzling career of the man who arguably is the most
+brilliant mathematician of modern times.
+
+<br><span style="color:blue;">
+その後、リーマンは数学を学ぶために哲学部へ転籍する許可を父親に求め、父親はこれに快く応じた。こうして、近代で最も傑出した数学者と言っても過言ではないこの人物の、短くも鮮烈なキャリアが幕を開けたのである。
+</span>
+</p><p>
+
+Between 1847 and 1849, with a break in 1848,<sup>8</sup> Riemann studied mathematics at
+the University of Berlin. His professors included Jakob Steiner, Charles Gustave Jacob
+Jacobi, Johann Peter Gustav Lejeune Dirichlet and Gotthold Eisenstein, that is, some
+of the greatest German mathematicians of that generation.
+
+<br><span style="color:blue;">
+1847年から1849年にかけて（1848年は中断期間）<sup>8</sup>、リーマンはベルリン大学で数学を学んだ。彼の教授陣には、ヤーコプ・シュタイナー、カール・グスタフ・ヤーコプ・ヤコビ、ヨハン・ペーター・グスタフ・ルジューヌ・ディリクレ、ゴットホルト・アイゼンシュタインといった、当時のドイツを代表する偉大な数学者たちが名を連ねていた。
+</span>
+</p><p style="padding-left:4em;">
+
+<sup>8</sup> Major disturbances took place in Berlin in 1848, linked to a popular uprising aimed at demanding a
+constitution, freedom of the press, and German unity. The army fired on the crowd, triggering intense
+street fighting and the erection of barricades. The disturbances continued into 1849. We learn from
+[17] that in the spring of 1849, yielding to his father’s will, who was alarmed by the unrest in Berlin,
+Riemann returned to G¨ottingen, where the situation was calmer.
+
+<br><span style="color:blue;">
+1848年、ベルリンで大きな騒乱が発生した。これは、憲法の制定、出版の自由、そしてドイツの統一を求める民衆蜂起に関連したものであった。軍隊が群衆に向けて発砲したことで激しい市街戦が引き起こされ、バリケードが築かれた。この騒乱は1849年まで続いた。[17]によると、1849年春、ベルリンの情勢不安に危機感を抱いた父親の意向に従い、リーマンは状況がより落ち着いていたゲッティンゲンへと戻った。
+</span>
+</p><p>
+
+It appears, from the thoughts Riemann noted down, that Dirichlet was the teacher
+he admired the most. Johann Peter Gustav Lejeune Dirichlet (1805-1859), who taught
+in Berlin from 1828 to 1855, is considered the founder of analytic number theory, with
+fundamental contributions to trigonometric series (not unrelated to number theory), and
+to potential theory. These are all topics that were dear to Riemann. Later, Riemann met
+Dirichlet again in G¨ottingen, where Riemann became a student and Dirichlet served as
+a professor. After Dirichlet passed away in 1859, Riemann succeeded him as a professor
+and head of the mathematics department at the University of G¨ottingen.
+
+<br><span style="color:blue;">
+リーマンが書き残した考察からうかがえるのは、彼が最も敬愛していた教師がディリクレであったということである。ヨハン・ペーター・グスタフ・ルジューヌ・ディリクレ（1805-1859）は、1828年から1855年までベルリンで教鞭を執った人物であり、解析的数論の創始者と見なされている。彼は三角級数（数論とも無縁ではない）やポテンシャル論において、基礎的な貢献を残した。これらはすべて、リーマンが深く関心を寄せていた分野である。その後、リーマンはゲッティンゲンで再びディリクレと出会うことになる。当時、リーマンは学生であり、ディリクレは教授を務めていた。1859年にディリクレが亡くなると、リーマンはその後任として、ゲッティンゲン大学の教授および数学科主任に就任した。
+</span>
+</p><p>
+
+Dirichlet’s lectures in Berlin, at that epoch, were centered mostly on theoretical
+physics, with a stress on partial differential equations. It is from these lectures that
+Riemann became familiar with potential theory, a topic which was to play an important
+role in his later work, especially in his work on uniformization. Klein, in his Development
+of mathematics in the 19th century [14, p. 234-235], published posthumously in 1926
+and 1927, writes the following:
+
+<br><span style="color:blue;">
+当時ベルリンで行われていたディリクレの講義は、主に理論物理学を扱うものであり、特に偏微分方程式に重点が置かれていた。リーマンはこれらの講義を通じてポテンシャル論に触れることとなったが、この理論は彼の後年の研究、とりわけ一意化に関する研究において重要な役割を果たすことになる。クラインは、1926年から1927年にかけて死後出版された『19世紀における数学の発展』[14, 234-235頁]の中で、次のように記している。
+</span>
+</p><p style="padding-left:4em;">
+
+Dirichlet loved to make things clear to himself in an intuitive substrate; along with
+this he would give acute, logical analyses of foundational questions and would avoid
+long computations as much as possible. His manner suited Riemann, who adopted
+it and worked according to Dirichlet’s methods.
+
+<br><span style="color:blue;">
+ディリクレは、直感的な基盤の上で物事を自分自身にとって明確にすることを好んだ。それと同時に、彼は基礎的な問題に対して鋭く論理的な分析を行い、長々とした計算は可能な限り避けるようにしていた。こうした手法はリーマンの気質に合っており、リーマンはそれを取り入れて、ディリクレの手法に則って研究を進めた。
+</span>
+</p><p>
+
+Riemann’s admiration for Dirichlet is expressed at several places in his writings,
+for instance in the third section of the historical part of his Habilitation dissertation
+on trigonometric series which we already mentioned. Speaking of trigonometric series,
+Riemann describes Dirichlet as the mathematician who laid a solid foundation for a
+great deal of important analytical research. He recalls that Dirichlet highlighted an
+error made by Euler and succeeded in clarifying a question that had occupied so many
+eminent geometers over the preceding seventy years. He clearly explains how his own
+work draws inspiration from Dirichlet’s and builds upon it. He then explains how Fourier
+series, in addition to their applications in physics, are also used in pure mathematics —
+more specifically, in number theory — and that Dirichlet was a pioneer in this field as
+well.
+
+<br><span style="color:blue;">
+リーマンがディリクレに対して抱いていた敬意は、彼の著作の随所に見て取れる。例えば、すでに言及した「三角級数」に関する教授資格論文の歴史的考察を扱った第3節などがその一例である。三角級数に関連して、リーマンはディリクレを、数多くの重要な解析学的研究の強固な礎を築いた数学者として評している。リーマンは、ディリクレがオイラーの犯した誤りを指摘し、それまでの70年間にわたり多くの著名な数学者たちを悩ませてきた問題を解明することに成功したと回想している。また、彼自身の研究がディリクレの研究から着想を得て、それを発展させたものであることを明確に説明している。さらにリーマンは、フーリエ級数が物理学への応用にとどまらず、純粋数学、とりわけ数論においても用いられていること、そしてディリクレがこの分野においても先駆者であったことを説いている。
+</span>
+</p><p>
+
+During his stay at Berlin, Riemann also attended lectures on optics by the physicist
+Wilhelm Dove (1803-1879), which he found very interesting, and on astronomy, by the
+prominent German astronomer Johan Franz Enke (1791-1865) (letter without date,
+quoted in [38]). About the latter, Riemann says that “his presentation for the most
+part is rather dry and boring, however the time that we spend at the observatory once
+a week, from 6pm to 8pm, is useful and instructive.”
+
+<br><span style="color:blue;">
+ベルリン滞在中、リーマンは物理学者ヴィルヘルム・ドーヴェ（1803-1879）による光学の講義や、著名なドイツの天文学者ヨハン・フランツ・エンケ（1791-1865）による天文学の講義にも出席した（日付のない書簡、[38]に引用）。後者についてリーマンは、「講義は概してかなり味気なく退屈なものだが、週に一度、午後6時から8時まで天文台で過ごす時間は有益であり、学びが多い」と述べている。
+</span>
+</p><p>
+
+Besides Dirichlet, one may mention Jacobi. In a letter to his father, dated May
+30, 1849, Riemann writes [38]: “Jacobi has just begun a series of lectures in which he
+leads off once again with the entire system of the theory of elliptic functions in the most
+advanced, but elementary way.” In another letter (written around the same period but
+without date), also sent from Berlin, Riemann writes: “I enrolled with five other students
+into a private class (Privatissumum) with Eisenstein, who was promoted in the course
+of this semester to a Privatdozent, with a paper on the theory of elliptic functions.”
+
+<br><span style="color:blue;">
+ディリクレのほかに、ヤコビの名を挙げることができる。1849年5月30日付の父宛ての書簡の中で、リーマンは次のように記している[38]。「ヤコビがちょうど一連の講義を始めたところです。彼はその冒頭で、楕円関数論の体系全体を、極めて高度でありながらも初等的な手法で提示しています」。また、同じ時期にベルリンから送られた別の書簡（日付は記されていない）の中で、リーマンは次のように述べている。「私は他の5人の学生とともに、アイゼンシュタインによる私的な講義（プリヴァティッシムム）に登録しました。アイゼンシュタインは、この学期の途中で、楕円関数論に関する論文によって私講師（プリヴァートドツェント）に昇格しました」。
+</span>
+</p><p>
+
+In the fall of 1849, after two years spent in Berlin, Riemann returned to G¨ottingen,
+where he began working on his doctoral dissertation under Gauss’s supervision. But
+the first contact between Gauss and Riemann had taken place before Gauss officially
+became Riemann’s mentor. Already in 1846, in a letter dated November 5, Riemann
+informing his father about the courses he plans to follow, mentions a course by Gauss
+on the method of least squares.<sup>9</sup> After that, and during his two year stay in Berlin
+(1847–1849), Riemann continued studying thoroughly Gauss’s papers. In a letter to his
+father, dated May 30, 1849, he writes:
+
+<br><span style="color:blue;">
+1849年の秋、ベルリンで2年間を過ごしたリーマンはゲッティンゲンに戻り、ガウスの指導のもとで博士論文の執筆に取りかかった。しかし、ガウスとリーマンの最初の接点は、ガウスが正式にリーマンの指導教官となる以前にすでに生じていた。1846年11月5日付の父宛ての手紙の中で、リーマンは受講予定の講義について触れており、その中にガウスによる「最小二乗法」に関する講義が含まれていたのである。<sup>9</sup> その後、ベルリン滞在中の2年間（1847年〜1849年）も、リーマンはガウスの論文を徹底的に研究し続けた。1849年5月30日付の父宛ての手紙には、次のように記されている。
+</span>
+</p><p style="padding-left:4em;">
+
+Dirichlet has arranged to me to have access to the library. Without his assistance,
+I fear there would have been obstacles. I am usually in the reading room by nine in
+the morning, to read two papers by Gauss that are not available anywhere else. I
+have looked fruitlessly for a long time in the catalog of the Royal library for another
+work of Gauss, which won the Copenhagen prize, and finally just got it through Dr.
+Dale of the Observatory. I am still studying it.<sup>10</sup>
+
+<br><span style="color:blue;">
+ディリクレが、私が図書館を利用できるよう手配してくれた。彼の助けがなければ、おそらく様々な困難に直面していただろう。私はたいてい朝9時には閲覧室に入り、他では読むことのできないガウスの論文2編に目を通している。コペンハーゲン賞を受賞したガウスの別の著作についても、王立図書館の目録を長い間探し回ったが見つからなかった。ところが、天文台のデール博士を通じて、ようやくそれを入手することができた。現在も引き続き、その研究を続けている。<sup>10</sup>
+</span>
+</p><p style="padding-left:4em;">
+
+<sup>9</sup> This is a method for minimizing the sum of the squared residuals, that is, the differences between
+observed values and the values predicted by the model. Gauss developed the method of least squares
+around 1794-1795 in his work on tracking planetary and stellar orbits.
+
+<br><span style="color:blue;">
+これは、観測値とモデルによる予測値との差である「残差」の二乗和を最小化するための手法である。ガウスは、惑星や恒星の軌道を追跡する研究の過程で、1794年から1795年頃にこの「最小二乗法」を考案した。
+</span>
+</p><p style="padding-left:4em;">
+
+<sup>10</sup> Gauss’s paper that won the Copenhagen prize, is titled Allgemeine Aufl¨osung der Aufgabe: die
+Abbildung des Einen auf eine andere Fl¨ache so einzurichten, dass die Abbildung dem Abgebildeten in
+den kleinsten Theilen ¨ahnlich wird (General solution of the problem: to map one surface onto another
+so that the image is similar to the original in its smallest parts) [9]. Itwas published in 1825 in the
+Astronomische Abhandlungen (Memoirs on astronomy). This paper won a prize for a competition proposed by the Copenhagen Royal Society of Sciences in 1822 whose subject was: “To represent the
+parts of a given surface onto another surface in such a way that the representation is similar to the
+original in its infinitesimal parts.” In this paper, Gauss proved his famous result saying (in modern
+terms) that on a real-analytic surface, every sufficiently small neighborhood of an arbitrary point can
+be mapped conformally onto a subset of the plane. Gauss did not solve the general problem of mapping
+conformally an arbitrary finite portion of the surface. This question was settled by Riemann, after
+Gauss, in his doctoral dissertation. The so-called Riemann mapping Theorem asserts that any nonempty, simply connected open set in the complex plane which is not the entire plane can be mapped
+one-to-one conformally onto the open unit disk.
+
+<br><span style="color:blue;">
+コペンハーゲン賞を受賞したガウスの論文の題名は、『ある曲面を別の曲面上に写像する際、その写像が微小な部分において元の図形と相似になるようにするための一般的な解法』（原題：*Allgemeine Auflösung der Aufgabe: die Abbildung des Einen auf eine andere Fläche so einzurichten, dass die Abbildung dem Abgebildeten in den kleinsten Theilen ähnlich wird*）である[9]。この論文は1825年、『天文学論文集』（*Astronomische Abhandlungen*）に掲載された。同論文は、1822年にコペンハーゲン王立科学アカデミーが公募した懸賞論文に対するもので、その課題は「与えられた曲面上の各部分を別の曲面上に写像する際、その写像が無限小の部分において元の図形と相似になるようにすること」であった。この論文の中でガウスは、現代的な表現を用いれば、「実解析的な曲面上において、任意の点の十分小さな近傍は、平面上の部分集合へと等角写像できる」という有名な結果を証明した。ただし、ガウスは曲面上の任意の有限領域を等角写像するという一般的な問題までは解決しなかった。この問いは、ガウスの後にリーマンが自身の博士論文において解決した。いわゆる「リーマンの写像定理」とは、複素平面上の空でない単連結な開集合であって、平面全体とは異なるものは、単位開円板へと一対一の等角写像が可能である、というものである。
+</span>
+</p><p>
+
+Regarding his written production, Riemann endorsed Gauss’ principle: pauca sed
+matura (few but ripe).
+
+<br><span style="color:blue;">
+自身の著作に関して、リーマンはガウスの原則「pauca sed matura（数は少ないが、熟している）」を支持した。
+</span>
+</p><p>
+
+During the same stay in Berlin, Riemann followed lectures by Dirichlet on topics
+related to Gauss’s works. He writes to his father (letter without date): “My own course
+of specialization is the one with Dirichlet; he lectures on an area of mathematics to which
+Gauss owes his entire reputation. I have applied myself very seriously to this subject,
+not without success, I hope.”
+
+<br><span style="color:blue;">
+ベルリン滞在中、リーマンはディリクレによる講義を聴講した。その講義のテーマは、ガウスの業績に関連するものだった。リーマンは父宛ての手紙（日付なし）の中で、次のように記している。「私はディリクレのもとで専門的な研究を進めています。彼が講義しているのは、ガウスがその名声のすべてを築くこととなった数学の分野です。私はこの主題に非常に真剣に取り組んでおり、それなりの成果も得られているのではないかと思っています。」
+</span>
+</p><p>
+
+In G¨ottingen, after his return in 1849, Riemann attended lectures and seminars by
+the newly hired physics professor Wilhelm Eduard Weber (1804-1891), who was also
+Gauss’s collaborator and close friend. Klein writes, in the Development of mathematics
+in the 19th century [14, p. 235]:
+
+<br><span style="color:blue;">
+1849年にゲッティンゲンに戻ったリーマンは、新たに物理学教授として招聘されたヴィルヘルム・エドゥアルト・ヴェーバー（1804-1891）の講義やゼミに出席した。ヴェーバーはガウスの共同研究者であり、親しい友人でもあった。クラインは『19世紀における数学の発展』[14, p. 235]の中で、次のように記している。
+</span>
+</p><p style="padding-left:4em;">
+
+In Weber, Riemann found a patron and a fatherly friend. Weber recognized Riemann’s
+genius and drew the shy student to him. [...] Riemann’s interest in the mathematical
+treatment of nature was awakened by Weber, and Riemann was strongly influenced
+by Weber’s questions.
+
+<br><span style="color:blue;">
+リーマンはウェーバーの中に、パトロンであり、父親のような友人でもある存在を見出した。ウェーバーはリーマンの天才的な才能を見抜き、内気な学生であった彼を自身の側へと引き寄せた。……自然を数学的に扱うことに対するリーマンの関心はウェーバーによって呼び覚まされ、彼はウェーバーが投げかける問いから強い影響を受けた。
+</span>
+</p><p>
+
+Riemann’s doctoral dissertation was defended at the University of G¨ottingen in 1851.
+This dissertation, titled Grundlagen f¨ur eine allgemeine Theorie der Functionen einer
+ver¨anderlichen complexen Gr¨osse (Foundations for a General Theory of Functions of a
+Complex Variable) [29], is probably the most important piece of work to appear as a
+doctoral thesis. It was submitted on December 16, 1851. In a letter to his brother, dated
+November 26, 1851, Riemann writes that after he delivered his doctoral dissertation
+manuscript, Gauss took it home and examined it for a few days, but that before reading
+it, Gauss told him that for years he had been preparing an essay, on which he is still
+occupied, whose subject is the same, at least in part, as that covered by this dissertation.
+He also told him that he had already expressed his intention to write on that subject in
+his doctoral dissertation which, at that time, was already 52 years old.
+
+<br><span style="color:blue;">
+リーマンは1851年にゲッティンゲン大学で博士論文の審査を受けた。
+『複素変数の関数の一般理論の基礎（Grundlagen für eine allgemeine Theorie der Functionen einer veränderlichen complexen Grösse）』[29]と題されたこの論文は、博士論文として発表されたものの中で、おそらく最も重要な業績であろう。この論文は1851年12月16日に提出された。1851年11月26日付の兄弟宛ての手紙の中で、リーマンは次のように記している。博士論文の原稿を提出した後、ガウスはそれを持ち帰って数日間検討した。しかし、ガウスは論文に目を通す前に、自身も長年ある論文の執筆に取り組んでおり、その主題は（少なくとも部分的には）リーマンの博士論文で扱われているものと同じであると語った。さらにガウスは、自分もかつて博士論文において、その主題について執筆する意向を表明していたと述べた。なお、ガウス自身の博士論文は、その時点で52年も前のものとなっていた。
+</span>
+</p><p>
+
+After Riemann obtained his doctoral degree, and upon Gauss’s recommendation, he
+was admitted, again at G¨ottingen University, to work on his Habilitation, the degree
+which would allow him to be a Privatdozent, that is, to teach and examine students at
+university.<sup>11</sup> He spent thirty months working on his Habilitation dissertation. This is the
+memoir which we already mentioned, called Uber die Darstellbarkeit einer Function durch ¨
+eine trigonometrische Reihe (On the representability of a function by a trigonometric
+series) [31]. In this memoir, Riemann obtained the conditions that we now call the
+Riemann integrability condition, that ensure that a function has an integral.
+
+<br><span style="color:blue;">
+リーマンは博士号を取得した後、ガウスの推薦を受けて、再びゲッティンゲン大学において「ハビリタシオン（Habilitation）」の取得に向けた研究を開始した。これは、大学で学生を教え、試験を行う資格である「私講師（Privatdozent）」となるために必要な学位であった。<sup>11</sup> 彼は30ヶ月を費やして、このハビリタシオンのための論文を執筆した。それが、すでに言及した『三角級数による関数の表現可能性について（Über die Darstellbarkeit einer Function durch eine trigonometrische Reihe）』[31] と題された論文である。この論文の中でリーマンは、ある関数が積分可能であることを保証するための条件を導き出した。これは今日、「リーマン可積分条件」と呼ばれているものである。
+</span>
+</p><p style="padding-left:4em;">
+
+<sup>11</sup> Originally, the word Privatdozent refers to an unpaid lecturer who received fees from the students
+attending his lectures.
+
+<br><span style="color:blue;">
+本来、「プリヴァートドツェント（Privatdozent）」という言葉は、無給の講師でありながら、自身の講義に出席する学生から謝礼を受け取っていた人物を指す。
+</span>
+</p><p>
+
+For his Habilitation, which he completed under Gauss, Riemann was required, as
+part of his qualifying examination, to deliver a Habilitation lecture. It was customary
+at G¨ottingen that the candidate prepares three topics for that lecture. Gauss (being
+Riemann’s mentor) had to choose one of them to hear him lecturing. Riemann prepared
+two lectures on mathematical physics (mainly electricity and magnetism) and one on
+geometry. Gauss chose the lecture on geometry, and Riemann delivered his lecture, Uber ¨
+die Hypothesen welche der Geometrie zu Grunde liegen (On the Hypotheses Which Lie
+at the Foundations of Geometry), on June 10, 1854. This lecture is considered to be
+the founding stone of Riemannian geometry and, beyond that, of all modern geometry,
+and it revolutionized mathematics. It consisted of two parts. In the first one, Riemann
+introduced the notion of n-dimensional space, ultimately establishing the foundation for
+what is known today as a Riemannian manifold.
+
+<br><span style="color:blue;">
+ガウスの指導の下で教授資格（ハビリタシオン）を取得するにあたり、リーマンは資格審査の一環として、教授資格取得講義を行うことを求められた。ゲッティンゲン大学では、候補者が講義のテーマを3つ用意し、指導教官であるガウスがその中から1つを選んで聴講するという慣習があった。リーマンは数理物理学（主に電気と磁気）に関するテーマを2つ、幾何学に関するテーマを1つ用意した。ガウスは幾何学のテーマを選び、これを受けてリーマンは1854年6月10日、『幾何学の基礎をなす仮説について』（原題：*Über die Hypothesen, welche der Geometrie zu Grunde liegen*）と題する講義を行った。この講義はリーマン幾何学、ひいては現代幾何学全般の礎となったものであり、数学に革命をもたらした。講義は2部構成となっていた。第1部において、リーマンはn次元空間の概念を導入し、今日「リーマン多様体」として知られるものの基礎を確立した。
+</span>
+</p><p>
+
+It is interesting to note that the German word Mannigfaltigkeit which Riemann
+chose to denote a manifold in the mathematical sense, was already used in the German
+philosophical literature (but not in mathematics), in particular by Kant. Indeed, in the
+latter’s Kritik der reinen Vernunft (Critique of Pure Reason), the word Mannigfaltigkeit,
+usually translated into English by “manifold” or “diversity”, designates the raw, unorganised
+and fragmented data (colors, sounds, textures, and shapes) that our senses receive from
+the external world before our minds organize it into coherent experiences. Leibniz, who
+usually wrote in French or Latin (and not in German, which was his mother tongue), in
+his famous work, Monadologie (Monadology), originally written in French, used the word
+multiplicit´e (multiplicity), to describe a complex plurality co-existing within a single,
+simple substance, a word which his German translators and commentators transformed
+again into Mannigfaltigkeit. The German philosopher Johann Friedrich Herbart whom
+Riemann — according to his own account, as we shall recall below — considered himself
+the heir, in his philosophical writings (late 18th and early 19th centuries), argued that
+our minds actively construct the concept of space through psychological experience, and
+used extensively in this context the same word, Mannigfaltigkeit, to mean a continuous,
+structured system of mental concepts. We refer the interested reader to the article
+Philosophy behind mathematics [18] by K. Ohshika on the use of the term Mannigfaltigkeit
+by Riemann, and how the modern precise notion of manifold was later made out of it,
+through the works of Poincar´e, Hilbert, Weyl and others. On the same subject, we
+also refer to the articles Mathematical practice as philosophy, with Galois, Riemann,
+and Grothendieck by Arkady Plotnitsky [22] and Le concept de vari´et´e et la nouvelle
+g´eom´etrie de l’espace dans la pens´ee de Bernhard Riemann. L’´emergence d’une nouvelle
+vision des math´ematiques et de ses rapports avec les sciences fondamentales (The concept
+of manifold and the new geometry of space in Bernhard Riemann’s thinking. The
+emergence of a new vision of mathematics and its relations with fundamental sciences)
+[3] by Luciano Boi.
+
+<br><span style="color:blue;">
+興味深いことに、リーマンが数学的な意味での「多様体（manifold）」を表すために選んだドイツ語の「Mannigfaltigkeit」という言葉は、それ以前から（数学以外の分野、特に）ドイツの哲学文献において用いられていた。実際、カントの『純粋理性批判（Kritik der reinen Vernunft）』において、「Mannigfaltigkeit」（英語では通常「manifold」や「diversity」と訳される）という語は、我々の感覚が外界から受け取る、未整理で断片的なデータ（色、音、質感、形など）を指している。これらは、我々の精神によって一貫した経験へと組織化される前の状態にあるものである。ライプニッツは、通常フランス語やラテン語で執筆していたが（母国語であるドイツ語は使わなかった）、フランス語で書かれた有名な著作『単子論（Monadologie）』の中で、「multiplicité（多重性）」という言葉を用い、単一の単純な実体の中に共存する複雑な複数性を表現した。この語は、後にドイツ語への翻訳者や注釈者たちによって「Mannigfaltigkeit」と訳し直されることとなった。ドイツの哲学者ヨハン・フリードリヒ・ヘルバルトは――リーマン自身が（後述するように）自らをその継承者と見なしていた人物だが――その哲学著作（18世紀末から19世紀初頭）において、我々の精神は心理的経験を通じて空間の概念を能動的に構築すると論じた。彼はこの文脈の中で、「Mannigfaltigkeit」という同じ語を、精神的概念からなる連続的かつ構造化された体系を指すものとして多用した。リーマンによる「Mannigfaltigkeit」という用語の用法や、それがポアンカレ、ヒルベルト、ワイルらを経て、いかにして現代の厳密な「多様体（manifold）」の概念へと発展していったかについては、大鹿健一氏による論文『数学の背後にある哲学（Philosophy behind mathematics）[18]』を参照されたい。同じテーマに関連して、アルカディ・プロトニツキー（Arkady Plotnitsky）による論文『ガロア、リーマン、グロタンディークをめぐる、哲学としての数学的実践（Mathematical practice as philosophy, with Galois, Riemann, and Grothendieck）』[22]、およびルチアーノ・ボイ（Luciano Boi）による論文『ベルンハルト・リーマンの思想における多様体の概念と空間の新しい幾何学――数学の新たなヴィジョンと基礎科学との関係の出現（Le concept de vari´et´e et la nouvelle g´eom´etrie de l’espace dans la pens´ee de Bernhard Riemann. L’´emergence d’une nouvelle vision des math´ematiques et de ses rapports avec les sciences fondamentales）』[3] も参照されたい。
+</span>
+</p><p>
+
+It is also interesting to recall that Riemann was familiar, from his religious background
+and theological studies, with the word Dreifaltigkeit, the German word for Trinity,
+etymologically suggesting a kind of “three-foldedness”. The word Mannigfaltigkeit is
+obtained from the word Dreifaltigkeit by replacing the prefix Drei (meaning three) by
+the prefix Mannig (which means many).
+
+<br><span style="color:blue;">
+また、リーマンが自身の宗教的背景や神学研究を通じて、「三位一体」を意味するドイツ語「Dreifaltigkeit」という言葉に親しんでいたことを想起するのも興味深い。この語は、語源的に「三つの重なり」のようなものを暗示している。「Mannigfaltigkeit」という語は、この「Dreifaltigkeit」という語における接頭辞「Drei」（「三」を意味する）を、接頭辞「Mannig」（「多数」を意味する）に置き換えることで得られるものである。
+</span>
+</p><p>
+
+On February 5, 1854, right after the submission of his Habilitationsschrift, Riemann
+wrote to his father:
+
+<br><span style="color:blue;">
+1854年2月5日、教授資格論文を提出した直後、リーマンは父親に次のように書き送った。
+</span>
+</p><p style="padding-left:4em;">
+
+I resumed my investigations into the coherence of the laws of Nature and got so
+involved in it that I could not tear myself loose. The continuous preoccupation with
+it has become bad for my health. In fact, right after New Year’s, my usual affliction
+set in with such persistence that I could only obtain relief through the strongest
+remedies. As a result I felt very ill, felt unable to work, and sought to again put my
+health in order through long walks.
+
+<br><span style="color:blue;">
+私は自然法則の整合性に関する探究を再開したが、それに深くのめり込みすぎて、どうしても手を引くことができなくなってしまった。絶えずそのことばかり考えていたせいで、健康を損なってしまったのである。実際、年が明けてすぐ、いつもの持病がひどくぶり返し、非常に強力な薬を使わなければ症状を和らげることができないほどだった。その結果、ひどく体調を崩して仕事もままならなくなり、長い散歩を通じて健康を立て直そうと努めることになった。
+</span>
+</p><p>
+
+This letter indicates that Riemann’s illness was exacerbated by the heavy workload he
+placed on himself. In a letter to his brother dated June 26, 1854, he writes, in the same
+tone:
+
+<br><span style="color:blue;">
+この手紙は、リーマンの病気が、彼自身に課した過重な仕事によって悪化したことを示している。1854年6月26日付の兄弟宛ての手紙の中で、彼は同じような調子で次のように記している。
+</span>
+</p><p style="padding-left:4em;">
+
+[. . . ] I had completed my habilitation paper at the beginning of December, submitted
+it to the dean, and soon after once again turned to my investigation on the coherence
+of the fundamental laws in physics; also that I so immersed myself in it that when
+the theme for my examination lecture was posted at the colloquium, I could not
+immediately tear myself away. Right after, I came down sick, partly, of course, as
+a result of too much brooding, and partly as a result of sitting a lot in my room
+during bad weather.
+
+<br><span style="color:blue;">
+12月初め、私は教授資格論文を書き上げて学部長に提出した。その後まもなく、物理学における基本法則の整合性に関する研究に再び取り組むようになった。その研究にあまりに没頭してしまったため、コロキウムで試験講義のテーマが発表された際にも、すぐには研究から意識を切り離すことができなかったほどである。その直後、私は体調を崩した。もちろん、考えすぎたことが一因ではあるが、悪天候が続く中で部屋にこもり、座ってばかりいたことも原因の一つであった。
+</span>
+</p><p>
+
+Gauss exerted a profound influence on Riemann. Some historians of mathematics
+argue that because Gauss was elderly, in poor health and notoriously averse to teaching
+when Riemann enrolled as his doctoral student, his guidance must have been limited.
+This assumption, however, contradicts the sheer scope and variety of Riemann’s mathematical
+ideas, many of which he himself explicitly attributed to Gauss’s direct mentorship or
+writings. On this subject, there is, unfortunately, a vast body of literature written
+by historians of mathematics who are not mathematicians themselves and who fail to
+understand that, ultimately, a mathematician’s influence on his students cannot be
+measured by the time spent in conversation. Articles that may mislead the reader
+continue to appear on this topic; see, for example, the recent article [39]. Gauss passed
+away in 1855, just a year after Riemann completed his Habilitation, but his intellectual
+imprint on Riemann remained permanent.
+
+<br><span style="color:blue;">
+ガウスはリーマンに甚大な影響を与えた。数学史家の中には、リーマンがガウスの指導下で博士課程に入った当時、ガウスはすでに高齢で健康状態も悪く、教えることを極端に嫌うことで知られていたため、その指導は限られたものだったはずだと主張する者もいる。しかし、こうした推測は、リーマンが展開した数学的アイデアの驚くべき広がりや多様性と矛盾する。実際、リーマン自身、それらのアイデアの多くはガウスの直接的な指導や著作に由来するものだと明言している。残念なことに、この問題に関しては、数学者ではない数学史家たちによる膨大な文献が存在する。彼らは、数学者が弟子に与える影響というものは、結局のところ、対話に費やした時間だけで測れるものではないということを理解していない。このテーマに関しては、読者を誤った方向に導きかねない論考がいまだに出現し続けている。例えば、最近の論文[39]などがその一例である。ガウスは1855年に死去した――リーマンが教授資格論文（ハビリタシオン）を完成させたわずか1年後のことである――が、リーマンに対するガウスの知的影響は、その後も永続的に残ることとなった。
+</span>
+</p><p>
+
+Dirichlet moved to G¨ottingen in 1855, and Riemann was already there. Felix Klein
+writes in the work we already mentioned [14]:
+
+<br><span style="color:blue;">
+1855年、ディリクレはゲッティンゲンに移ったが、そこにはすでにリーマンがいた。フェリックス・クラインは、前述の著作[14]の中で次のように記している。
+</span>
+</p><p style="padding-left:4em;">
+
+Riemann was bound to Dirichlet by the strong inner sympathy of a like mode of
+thought. Dirichlet loved to make things clear to himself in an intuitive substrate;
+along with this he would give acute, logical analyses of foundational questions and
+would avoid long computations as much as possible. His manner suited Riemann,
+who adopted it and worked according to Dirichlet’s methods.
+
+<br><span style="color:blue;">
+リーマンとディリクレは、思考様式が似通っているという深い内的な共感によって結ばれていた。ディリクレは、直感的な基盤の上に物事を明確に捉えることを好み、それと同時に、基礎的な問題に対して鋭く論理的な分析を加える一方、長々とした計算は可能な限り避けるという姿勢をとっていた。こうした手法はリーマンの気質に合致しており、リーマンはそれを取り入れ、ディリクレの手法に則って研究を進めた。
+</span>
+</p><p>
+
+Riemann became (what we would call today) an associate professor at G¨ottingen in
+1857 and a full professor in 1859.
+
+<br><span style="color:blue;">
+リーマンは1857年にゲッティンゲンで（今日で言うところの）准教授となり、1859年には正教授となった。
+</span>
+</p><p>
+
+During the year 1860, Riemann visited Paris for a few weeks, and he met there, among
+others, the French mathematicians Joseph Bertrand, Charles Briot, Charles Hermite,
+Victor Puiseux, and Joseph Serret. Among them, Briot besides being a mathematician,
+was a physicist and an astronomer. In particular, he devised a formula for light dispersion
+that bears his name. In mathematics, he worked on Abelian and elliptic functions, a
+subject which Riemann cherished. Riemann wrote to his sister that he had known and
+admired Briot for quite some time already, “because of his excellent work”.
+
+<br><span style="color:blue;">
+1860年、リーマンは数週間にわたってパリを訪れた。その際、彼はフランスの数学者たち――ジョゼフ・ベルトラン、シャルル・ブリオ、シャルル・エルミート、ヴィクトル・ピュイズー、ジョゼフ・セレーら――と面会した。彼らの中で、ブリオは数学者であると同時に、物理学者、天文学者でもあった。特に彼は、自身の名を冠した光の分散に関する公式を考案している。数学の分野では、リーマンが大切にしていたテーマであるアーベル関数や楕円関数について研究を行った。リーマンは妹への手紙の中で、ブリオの「優れた業績」ゆえに、以前から彼を知っており、高く評価していたと記している。
+</span>
+</p><p>
+
+In June of 1862, Riemann married Elise Koch, a friend of his sisters. The same year,
+he suffered from an attack of pleurisy. Always in poor health, he spent a large part of the
+years that followed in Italy, where his doctors had advised him to go because the climate
+there was favorable to his health. He found financial support and took a leave of absence
+from G¨ottingen for these trips to Italy, where he had mathematical colleagues with whom
+he could discuss. One of these colleagues was Enrico Betti (1823-1892), known to all
+topologists for the Betti numbers associated with a topological space (the name was
+given by Poincar´e). Betti was also a physicist (we are familiar with the Maxwell–Betti
+reciprocity theorem) and a specialist in potential theory. He was also among the first
+to understand the importance of Galois theory. At Betti’s suggestion, Riemann was
+offered a position at the University of Pisa, but he declined it, precisely because of his
+health. But he spent two consecutive summers in Pisa. Andr´e Weil published an article
+titled Riemann, Betti and the birth of topology [40] which contains the transcription of
+two letters from Betti to his colleague and friend Placido Tardy, dated October 6 and
+10, 1863, in which he describes in detail his fascinating conversations with Riemann on
+the birth of “analysis situs”, the word used for the field that became later known as
+“topology”, a field of which Riemann was one of the major founders.
+
+<br><span style="color:blue;">
+1862年6月、リーマンは妹の友人であったエリーゼ・コッホと結婚した。同年、彼は胸膜炎を患った。もともと健康状態が優れなかったリーマンは、その後の数年間の大部分をイタリアで過ごした。イタリアの気候が健康に良いと医師から勧められたためである。彼は経済的な支援を得て、ゲッティンゲン大学から休暇を取り、イタリアへ渡った。そこには、数学について議論できる同僚たちがいた。その一人にエンリコ・ベッティ（1823-1892）がいる。彼は、位相空間に関連する「ベッティ数」によって、トポロジー（位相幾何学）を学ぶ者にはよく知られた人物である（この名称はポアンカレによって名付けられた）。ベッティは物理学者でもあり（「マクスウェル・ベッティの相反定理」で知られる）、ポテンシャル論の専門家でもあった。また彼は、ガロア理論の重要性をいち早く理解した人物の一人でもあった。ベッティの勧めにより、リーマンはピサ大学の職を打診されたが、健康上の理由からこれを辞退した。それでも、リーマンは2年続けて夏をピサで過ごした。アンドレ・ヴェイユは『リーマン、ベッティ、そしてトポロジーの誕生』[40]と題する論文を発表した。その中には、ベッティが同僚であり友人でもあったプラシド・タルディに宛てた2通の手紙（1863年10月6日付および10日付）が収録されている。手紙には、リーマンと交わした興味深い対話の内容が詳細に記されていた。その対話のテーマは、「アナリシス・シトゥス（analysis situs）」の誕生についてである。これは後に「トポロジー」として知られるようになる分野を指す言葉であり、リーマンはその主要な創始者の一人であった。
+</span>
+</p><p>
+
+As soon as he returned to G¨ottingen, Riemann fell ill again, as his body could not
+tolerate the cold weather. His only child, a daughter called Ida, whom he named after
+his older sister, was born in Italy.
+
+<br><span style="color:blue;">
+ゲッティンゲンに戻るとすぐに、リーマンは再び体調を崩した。彼の体は寒さに耐えられなかったのである。彼にはイーダという名の娘が一人いた。この名は、彼の姉にちなんで名付けられたものであり、娘はイタリアで生まれた。
+</span>
+</p><p>
+
+In early June 1866, Riemann again decided to go to Italy. He wanted to spend a few
+peaceful months on the shores of Lago Maggiore to recover his forces and finish some
+works he had started. His departure was delayed a little because of the war; indeed,
+these were the first days of the war between Prussia and Austria.<sup>12</sup> Riemann reached
+the Lago Maggiore on June 16, 1866. That was his last trip to Italy. He died there a
+few days later, on July 20, in Selasca on Lago Maggiore, a hamlet, like the place he was
+born; he is buried in the nearby cemetery there.
+
+<br><span style="color:blue;">
+1866年6月初旬、リーマンは再びイタリアへ向かうことを決意した。彼はマッジョーレ湖畔で数ヶ月を穏やかに過ごし、体力を回復させるとともに、着手していたいくつかの仕事を仕上げたいと考えていた。戦争の影響で出発は少し遅れた。実際、当時はプロイセンとオーストリアの間の戦争が始まったばかりの時期であった。<sup>12</sup> リーマンは1866年6月16日にマッジョーレ湖畔に到着した。これが彼にとって最後のイタリア旅行となった。その数日後の7月20日、彼はマッジョーレ湖畔のセラスカという小さな集落で息を引き取った。そこは、彼が生まれた場所と似たような集落であった。彼は現在、その近くの墓地に埋葬されている。
+</span>
+</p><p style="padding-left:4em;">
+
+<sup>12</sup> The conflict started essentially over a dispute for territory. The key opponents were, on the one
+side, Austria and its allied German states, including Bavaria, Saxony, Hanover, and W¨urttemberg, and
+on the other side, Prussia and allies, including the Kingdom of Italy.
+
+<br><span style="color:blue;">
+この紛争は、本質的には領土をめぐる争いから始まった。主要な対立陣営は、一方にオーストリアおよびバイエルン、ザクセン、ハノーファー、ヴュルテンベルクといった同盟関係にあるドイツ諸邦があり、もう一方にプロイセンおよびイタリア王国を含む同盟勢力があった。
+</span>
+</p><p>
+
+
+Riemann’s life was short, and the same was true for most people in his close family.
+Along with his mother, three of his sisters and one brother, died before him, deeply
+shadowing his life. He published his first work at the age of 25 and he died at the age
+of 39. Thus, his productive period lasted only 15 years. His collected works, which have
+had a profound and everlasting influence on mathematics, stand in a single slim volume.
+
+<br><span style="color:blue;">
+リーマンの生涯は短かった。彼の近親者の多くも同様であり、母親に加え、3人の姉妹と1人の兄弟が彼より先に亡くなったことは、彼の人生に深い影を落としていた。彼は25歳で最初の論文を発表し、39歳でこの世を去った。したがって、彼が研究活動を行えた期間はわずか15年間にすぎない。数学に深く、永続的な影響を与えた彼の著作集は、わずか1冊の薄い本にまとめられている。
+</span>
+</p><p>
+
+During his lifetime, Riemann found it difficult to have friends. The only place where
+he felt at home was his family’s village of Quickborn, where he often used to go, until
+his father’s death in 1855.
+
+<br><span style="color:blue;">
+リーマンは生涯を通じて、友人を作ることが難しかった。彼が心から安らげる唯一の場所は、家族が暮らすクイックボルンという村であり、1855年に父親が亡くなるまで、彼はそこへ頻繁に足を運んでいた。
+</span>
+</p>
+
+<h2>3. A a short summary of a long story <span style="color:blue;">長い物語の短い要約</span></h2>
+
+<p>
+It is impossible to provide a serious account of Riemann’s mathematical work within the
+limited space of a few pages. Instead, in the next section, I will focus on a single topic
+that is dear to me personally: Riemann surfaces and their moduli. But before that, and
+since this is a celebration of Riemann’s work, I feel committed to make at least a short
+list of some of his major contributions.
+
+<br><span style="color:blue;">
+リーマンの数学的業績について、数ページという限られた紙面で本格的に論じることは不可能である。そこで次節では、私個人が特に愛着を抱いているテーマ、すなわち「リーマン面とそのモジュライ」に焦点を当てて論じることにしたい。だがその前に、本稿はリーマンの業績を称えるためのものである以上、彼の主要な貢献のいくつかを、少なくとも簡潔にリストアップしておくべきだろう。
+</span>
+</p><p>
+
+The reader already knows, or has understood by now, that Riemann worked on a
+variety of topics and that his writings had a wide and profound impact on mathematics.
+In fact, Riemann’s writings had a permanent influence on philosophy and physics as
+well, and beyond this, on human knowledge. Besides the theory of Riemann surfaces
+and their moduli, which is the subject of the next section, I mention the following
+fields on which Riemann had an everlasting influence: differential geometry, topology,
+the theories of algebraic and complex functions, integration theory, number theory
+and the zeta function, minimal surfaces, uniformization, the theories of elliptic and
+Abelian integrals, the hypergeometric series, trigonometric series, electromagnetism,
+heat propagation, theta functions, Brownian motion, probability theory, quadratic forms,
+electricity, gravitation, electrodynamics, magnetism, the investigations on the nature of
+space, and many others. Riemann’s ideas had a great impact on several 20th century
+philosophers, including the mathematician-philosophers about whom I will mention more
+in the later sections: Hermann Weyl, Andr´e Weil and Alexander Grothendieck. But
+one could also talk about Riemann’s influence on the mathematician-philosopher Ren´e
+Thom, discussed in several chapters of the book [19], and also on a whole generation
+of French philosophers who were not mathematicians, including Gilles Deleuze, F´elix
+Guattari, Henri Bergson, Albert Lautman, Jules Vuillemin, and there are others. To
+talk about Riemann’s influence on all of them needs numerous articles.
+
+<br><span style="color:blue;">
+読者はすでに、あるいは今や理解していることだろうが、リーマンは多岐にわたるテーマに取り組み、その著作は数学に対して広範かつ深遠な影響を及ぼした。実際、リーマンの著作は哲学や物理学、さらには人類の知そのものに対しても、永続的な影響を与えている。次節で扱うリーマン面およびそのモジュライの理論に加え、リーマンが不朽の影響を及ぼした分野として、微分幾何学、トポロジー、代数関数論・複素関数論、積分論、数論およびゼータ関数、極小曲面、一意化、楕円積分・アーベル積分論、超幾何級数、三角級数、電磁気学、熱伝導、テータ関数、ブラウン運動、確率論、二次形式、電気、重力、電気力学、磁気、空間の性質に関する探究など、数多くの領域が挙げられる。リーマンの思想は、20世紀の複数の哲学者たちに多大な影響を与えた。その中には、後の節で詳しく触れる数学者兼哲学者であるヘルマン・ワイル、アンドレ・ヴェイユ、アレクサンドル・グロタンディークらが含まれる。また、本書[19]のいくつかの章で論じられている数学者兼哲学者ルネ・トムに対するリーマンの影響についても言及できるだろう。さらに、ジル・ドゥルーズ、フェリックス・ガタリ、アンリ・ベルクソン、アルベール・ロートマン、ジュール・ヴィユマンといった、数学者ではないフランスの哲学者たちの世代全体に対しても、リーマンは影響を及ぼしている。これらすべてに対するリーマンの影響を論じるには、膨大な数の論文が必要となるだろう。
+</span>
+</p><p>
+
+Finally, let me point out that understanding the relationship between the concepts
+of discreteness and continuity in mathematics and physics, and more generally the
+relationship between mathematics and physics, which are topics that were dear to
+Riemann and which are discussed in some detail in the collective book [12]. For the
+impact of Riemann on the philosophy of mathematics and physics, I would like to
+mention the articles [23, 24, 22, 25, 26] by Arkady Plotnitsky.
+
+<br><span style="color:blue;">
+最後に、数学および物理学における「離散性」と「連続性」という概念の間の関係、さらにはより広く数学と物理学の間の関係について理解しておくことの重要性を指摘しておきたい。これらはリーマンが大切にしていたテーマであり、論集[12]において詳細に論じられている。また、数学および物理学の哲学に対するリーマンの影響については、アルカディ・プロトニツキー（Arkady Plotnitsky）による論文[23, 24, 22, 25, 26]に言及しておきたい。
+</span>
+</p>
+
+<h2>4. Riemann surfaces and the problem of moduli <br><span style="color:blue;">リーマン面とモジュライ問題</span></h2>
+
+<p>
+Riemann’s work on what became known as the theory of Riemann surfaces was partly
+motivated by the desire to find a domain of definition for an algebraic multi-valued
+complex-analytic function (like \(z \mapsto \sqrt{z}\)) on which this function becomes single-valued.
+(As a matter of fact, this is the origin of the word “uniformization” as it was used by
+Riemann).<sup>13</sup> The study of Riemann surfaces is also closely related to, and sometimes
+identified with, the theory of functions of a complex variable, which includes, as a special subfield, that of algebraic functions. This is one of the far-reaching subjects of
+Riemann’s investigations, and its development is one of the most important achievements
+of nineteenth century mathematics.
+
+<br><span style="color:blue;">
+リーマンによる、後に「リーマン面論」として知られるようになる研究は、代数的な多価複素解析関数（\(z \mapsto \sqrt{z}\) のようなもの）に対して、その関数が単価となるような定義域を見出したいという動機から、部分的に生じたものである。（実際、リーマンが用いた「一意化（uniformization）」という言葉は、このことに由来している。）<sup>13</sup> リーマン面の研究は、複素変数関数論とも密接に関連しており、場合によってはそれと同一視されることもある。複素変数関数論には、その特別な一分野として代数関数論が含まれる。これはリーマンの研究の中でも極めて広範な影響を及ぼすテーマの一つであり、その発展は19世紀数学における最も重要な業績の一つ​​に数えられる。
+</span>
+</p><p style="padding-left:4em;">
+
+<sup>13</sup> I learned from Yi Huang that the Chinese translation of uniformization is precisely “to render singlevalued”.
+
+<br><span style="color:blue;">
+イー・ファン（Yi Huang）から、uniformizationの中国語訳はまさに「単一値化する（to render singlevalued）」ことであると教わった。
+</span>
+</p><p>
+
+The main works of Riemann on this theory is his doctoral dissertation, Grundlagen
+f¨ur eine allgemeine Theorie der Functionen einer ver¨anderlichen complexen Gr¨osse
+(Foundations for a General Theory of Functions of a Complex Variable) [29] (1851)
+and his memoir Theorie der Abel’schen Functionen (The theory of Abelian functions)
+[30] (1857). On Riemann’s dissertation, Ahlfors writes [1]:
+
+<br><span style="color:blue;">
+この理論に関するリーマンの主な著作は、博士論文 *Grundlagen für eine allgemeine Theorie der Functionen einer veränderlichen complexen Grosse* (複素変数関数の一般理論の基礎) [29] (1851) と回想録 *Theorie der Abel’schen Functionen* (アーベル関数の理論) です。 [30] (1857)。リーマンの学位論文に関して、アールフォルスは次のように書いています [1]。
+</span>
+</p><p style="padding-left:4em;">
+
+This paper marks the birth of geometric function theory [. . . ] Very few mathematical
+papers have exercised an influence on the later development of mathematics which
+is comparable to the stimulus received from Riemann’s dissertation. It contains the
+germ to a major part of the modern theory of analytic functions, it initiated the
+systematic study of topology, it revolutionized algebraic topology, and it paved the
+way for Riemann’s own approach to differential geometry. [. . . ] The central idea of
+Riemann’s thesis is that of combining geometric thought with complex analysis.
+
+<br><span style="color:blue;">
+本論文は、幾何学的関数論の誕生を告げるものである。リーマンの学位論文がその後の数学の発展に与えた刺激に匹敵するような影響を及ぼした数学論文は、極めて稀である。この論文には、現代の解析関数論の主要部分の萌芽が含まれており、位相幾何学の体系的な研究の端緒を開き、代数的位相幾何学に革命をもたらし、さらにはリーマン自身の微分幾何学へのアプローチの道筋を切り拓いた。リーマンの論文の核心にあるのは、幾何学的な思考と複素解析を融合させるという着想である。
+</span>
+</p><p>
+
+In Riemann’s doctoral dissertation, we find for the first time the concept of a Riemann
+surface, the first uniformization theorem (the “Riemann mapping theorem”), and the
+introduction of potential theory in the theory of Riemann surfaces (the Dirichlet principle).
+Ahlfors writes in [1, p. 4]: “Riemann virtually puts equality signs between two-dimensional
+potential theory and complex function theory.” We also find, in this thesis, several
+fundamental topological concepts, including the notions of connectedness, of simpleconnectedness, of degree of connectivity, of coverings and of genus of a surface. We
+also find there the first version of the Riemann–Roch theorem, the first equivalence
+relation between Riemann surfaces (in the form of birational equivalence), the first
+developments of the theory of theta functions, of the Jacobian, of Abelian integrals and of
+the characterization of these integrals by their period matrices. Furthermore, Riemann
+stated there for the first time that the “number of moduli” of the set of equivalence
+classes of a closed surface of genus \(g ≥ 2\) is \(3g − 3\). A central question, which remained
+open for several decades, was to give a precise meaning to this moduli count, and the
+effort to answer it gave rise to the birth of the theory of moduli and Teichm¨uller spaces,
+and to works on this topic by Weierstrass, Schwarz, Dedekind, Klein, Poincar´e, Hilbert,
+Fricke, Koebe, Brouwer, Weyl, Torelli, Siegel, Teichm¨uller, Weil, Grothendieck, Ahlfors,
+Bers, Mumford, Deligne, Thurston, McMullen, Witten, Yau, Kontsevich, Mirzakhani
+and many others.
+
+<br><span style="color:blue;">
+リーマンの博士論文には、リーマン面という概念、最初の単一化定理（いわゆる「リーマンの写像定理」）、そしてリーマン面論におけるポテンシャル論の導入（ディリクレの原理）が初めて示されている。アールフォルスは[1, p. 4]において、「リーマンは、二次元ポテンシャル論と複素関数論の間に、事実上、等号を置いたのである」と述べている。また、この論文には、連結性、単連結性、連結度、被覆、そして曲面の種数といった、いくつかの基本的な位相幾何学的概念も登場する。さらに、リーマン・ロッホの定理の最初の形、リーマン面間の最初の同値関係（有理型同値という形での）、テータ関数論やヤコビ多様体、アーベル積分に関する初期の展開、そしてそれらの積分を周期行列によって特徴づける手法もここに見られる。加えてリーマンは、種数 \(g ≥ 2\) の閉曲面に対する同値類の集合の「モジュライの数」が \(3g − 3\) であることを、初めて明言した。このモジュライの数に厳密な意味を与えるという中心的な問いは、その後数十年にわたって未解決のままであった。この問いに答えようとする取り組みが、モジュライ理論やタイヒミュラー空間論の誕生につながり、ワイエルシュトラス、シュヴァルツ、デデキント、クライン、ポアンカレ、ヒルベルト、フリッケ、ケーベ、ブラウワー、ワイル、トレッリ、ジーゲル、タイヒミュラー、ヴェイユ、グロタンディーク、アールフォルス、バース、マンフォード、ドリーニュ、サーストン、マクマレン、ウィッテン、ヤウ、コンツェヴィッチ、ミルザハニらをはじめとする多くの数学者による研究を生み出すこととなった。
+</span>
+</p><p>
+
+Regarding Riemann’s memoir on Abelian functions, let me quote Andr´e Weil, from a
+letter to his sister Simone Weil, dated March 26, 1940, published in his Collected Papers
+[41, Vol. 1, p. 244-255] and in his sister’s Collected Works [49, t. VII, vol. 1] He writes
+the following, talking about algebraic functions of one variable:
+
+<br><span style="color:blue;">
+リーマンによるアーベル関数に関する論文について、アンドレ・ヴェイユが妹のシモーヌ・ヴェイユに宛てた1940年3月26日付の書簡から引用したい。この書簡は、ヴェイユの『論文集』（Collected Papers）[41, Vol. 1, pp. 244-255] および妹の『著作集』（Collected Works）[49, t. VII, vol. 1] に収録されている。彼は、一変数の代数関数について論じる中で、次のように記している。
+</span>
+</p><p style="padding-left:4em;">
+
+It is generally believed that there is nothing left to do on algebraic functions of
+one variable, because Riemann, who discovered almost everything we know about
+these functions (I am excepting the works of Poincar´e and Klein on uniformization,
+and those of Hurwitz and Severi on correspondences) did not leave for us any
+statement of a big problem that concerns them. I am without doubt one of the most
+knowledgeable persons on this subject; certainly because I had the good fortune (in
+1923) to learn it directly from Riemann’s writings, whose memoir is of course one
+of the greatest things that a mathematician has ever written; there is not a single
+word there that is not of consequence. [. . . ] I am not, of course, foolish enough
+to compare myself to Riemann, but to add even the slightest thing to Riemann is
+already, as they would say in Greek, to accomplish something — even if, in doing
+so, one draws (whether explicitly or implicitly) on the work of Galois, Poincar´e, or
+Artin.
+
+<br><span style="color:blue;">
+一変数の代数関数に関しては、もはやなすべきことは何もないというのが一般的な見解である。というのも、これらの関数について我々が知っていることのほとんどすべてを見出したリーマンが、それらに関する大きな未解決問題について何ら言及を残さなかったからである（もっとも、ポアンカレやクラインによる一意化に関する研究、あるいはフルヴィッツやセヴェリによる対応に関する研究は例外とする）。私はこの分野において、間違いなく最も精通している人間の一人である。というのも、幸運にも（1923年に）リーマンの著作から直接学ぶ機会を得たからだ。彼の論文は、数学者が執筆したものの中でも最高傑作の一つであり、そこには意味のない言葉など一言も存在しない。〔……〕もちろん、自分をリーマンと比較するほど愚かではないが、リーマンの業績にほんのわずかでも何かを付け加えることができれば、それはギリシャ語で言うところの「何かを成し遂げた」ことになる――たとえその過程で（明示的か暗示的かを問わず）ガロア、ポアンカレ、あるいはアルティンの研究を援用することになったとしても。
+</span>
+</p><p>
+
+It would be unreasonable to try to develop all these topics (even one of them) in a
+short article. Let me only say a few more words on the concept of Riemann surface.
+
+<br><span style="color:blue;">
+これらすべてのトピックを（たとえそのうちの1つであっても）短い記事の中で展開しようとするのは無理があるだろう。ここでは、リーマン面という概念について、もう少しだけ触れておくことにする。
+</span>
+</p><p>
+
+Riemann viewed such a surface as a branched cover over the sphere, but above all, as
+a new space on which one can do function theory. From the beginning of his dissertation,
+we read:
+
+<br><span style="color:blue;">
+リーマンは、そのような曲面を球面上の分岐被覆と見なしたが、何よりも、関数論を展開しうる新たな空間として捉えていた。彼の学位論文の冒頭には、次のように記されている。
+</span>
+</p><p style="padding-left:4em;">
+
+We restrict the variables x, y to a finite domain by considering as the locus of the
+point O no longer the plane itself but a surface T spread over the plane. We admit
+the possibility . . . that the locus of the point O is covering the same part of the plane
+several times.
+
+<br><span style="color:blue;">
+我々は、点Oの軌跡を平面そのものではなく、その平面上に広がる曲面Tと見なすことによって、変数xおよびyを有限の領域に制限する。また、点Oの軌跡が平面上の同一部分を複数回にわたって覆うという可能性も許容する。
+</span>
+</p><p>
+
+This notion, as an abstract surface, remained misunderstood for decades, even among
+prominent mathematicians, who continued to think of surfaces embedded in the threedimensional Euclidean space with self-intersection, which is not the way Riemann conceived
+them; see, for example, Figure 4, taken from the famous treatise by Goursat and
+Appell, Th´eorie des fonctions alg´ebriques et de leurs int´egrales — Etude des fonctions ´
+analytiques sur une surface de Riemann (Theory of algebraic functions and their integrals:
+A study of analytic functions on a Riemann surface) [2] (1895).
+
+<br><span style="color:blue;">
+この概念は、抽象的な曲面として、数十年にわたって誤解されたままであった。著名な数学者たちの間でさえ、リーマンが意図したのとは異なり、自己交差を伴う、3次元ユークリッド空間に埋め込まれた曲面として捉えられ続けていたのである。例えば、グルサ（Goursat）とアペル（Appell）による著名な著作『代数関数とその積分論――リーマン面上の解析関数の研究』（Théorie des fonctions algébriques et de leurs int´egrales — Étude des fonctions analytiques sur une surface de Riemann）[2]（1895年）に掲載されている図4を参照されたい。
+</span>
+</p><p>
+
+Regarding the theory of functions of a complex variable, Klein, in his article Riemann
+und seine Bedeutung f¨ur die Entwicklung der modernen Mathematik (Riemann and his
+significance for the development of modern mathematics) (1895) [15], attributes the
+beginning of this theory to Cauchy. He writes:
+
+<br><span style="color:blue;">
+複素変数関数論に関して、クラインは自身の論文『リーマンと現代数学の発展における彼の意義』（1895年）[15] の中で、この理論の端緒をコーシーに帰している。彼は次のように記している。
+</span>
+</p><p style="padding-left:4em;">
+
+The founder of this theory is the great French mathematician Cauchy; but only later,
+in Germany, did this theory assume its modern aspect which has made it the central
+point of our present views of mathematics. This was the result of the simultaneous
+efforts of two mathematicians whom we shall have to name together repeatedly, –
+of Riemann and Weierstrass.
+
+<br><span style="color:blue;">
+この理論の創始者は、フランスの偉大な数学者コーシーである。しかし、この理論が現代的な様相を帯び、今日の数学観における中心的な位置を占めるに至ったのは、それより後のドイツにおいてであった。それは、リーマンとワイエルシュトラスという、今後繰り返し併記することになる二人の数学者による、共同の取り組みの成果であった。
+</span>
+</p><p>
+
+It is interesting to see that Klein writes after this, in a footnote: “In the text I refrained
+from mentioning Gauss, who being in advance of his time in this and in other fields,
+anticipated many discoveries without publishing what he had found. It is very remarkable
+that in the papers of Gauss we find occasional glimpses of methods in the theory
+of functions which are completely in line with the later methods of Riemann, as if
+unconsciously a transfer of leading ideas has taken place from the older to the younger
+mathematician”.
+
+<br><span style="color:blue;">
+興味深いことに、クラインはこの後、脚注で次のように記している。「本文中ではガウスについて言及することを控えた。彼はこの分野や他の分野において時代を先取りしており、多くの発見を成し遂げていながら、それを公表しなかったからである。ガウスの遺稿の中に、関数論における手法の断片が時折見受けられることは極めて注目に値する。それらの手法は、リーマンが後に用いた手法と完全に合致しており、まるで無意識のうちに、先達である数学者から後進の数学者へと主要な着想が受け継がれたかのようである。」
+</span>
+</p><p>
+
+In his work on Riemann surfaces, Riemann made the relation between Riemann
+surfaces and potential theory. Let me quote Klein about this, from the work we just
+mentioned [15]:
+
+<br><span style="color:blue;">
+リーマンはリーマン面に関する研究において、リーマン面とポテンシャル論との間の関係を明らかにした。これについて、先ほど言及した著作[15]からクラインの言葉を引用しよう。
+</span>
+</p><p style="padding-left:4em;">
+
+It should also be observed that potential theory, which in our day, owing to its
+importance in the theory of electricity and in other branches of physics, is quite
+universally known and used as an indispensable instrument of research, was at that
+time in its infancy. It is true that Green had written his fundamental memoir as
+early as 1828; but this paper remained for a long time almost unnoticed. In 1839,
+Gauss followed with his researches. As far as Germany is concerned, it is mainly
+due to the lectures of Dirichlet that the theory was farther developed and became
+known more generally; and this is where Riemann finds his base of operation.
+
+<br><span style="color:blue;">
+また、ポテンシャル論についても触れておく必要がある。今日では、電気理論やその他の物理学の諸分野における重要性から、極めて広く知られ、不可欠な研究手段として用いられているポテンシャル論であるが、当時はまだ揺籃期にあった。確かにグリーンは1828年という早い時期にその基礎的な論文を執筆していたが、この論文は長い間、ほとんど誰の目にも留まらないままであった。1839年にはガウスがこれに続く研究を発表した。ドイツにおいては、ディリクレの講義が主導的な役割を果たし、それによって理論はさらに発展し、より広く知られるようになった。リーマンは、まさにこの土台の上に自身の研究の拠点を築いたのである。
+</span>
+</p><p>
+
+Klein talks here about the importance of potential theory in electricity and in other
+branches of physics. Riemann never separated physics from mathematics, and in fact,
+he never separated mathematics from physics and philosophy. This is what I want to
+communicate in the next section. To end the present section, let me quote Klein again,
+from an address he delivered in Vienna on September 27, 1894: “Riemann was one of
+these out-of-the way scholars who let their profound thoughts ripen, silently, in their
+mind.”
+
+<br><span style="color:blue;">
+クラインはここで、電気学やその他の物理学の諸分野におけるポテンシャル論の重要性について論じている。リーマンは物理学を数学から切り離すことは決してなかった。それどころか、彼は数学を物理学や哲学から切り離すことさえなかったのである。このことを、私は次の節で伝えたいと考えている。本節の締めくくりとして、1894年9月27日にウィーンで行われた講演におけるクラインの言葉を再び引用しておこう。「リーマンは、自身の深い思索を心の中で静かに熟成させるような、世間から少し離れたところにいる学者のひとりであった。」
+</span>
+</p>
+
+<h2>5. Mathematics, physics, and philosophy <span style="color:blue;">数学、物理学、哲学</span></h2>
+
+<p>
+Riemann’s work had a profound and permanent impact, not only on mathematics,
+but also on mechanics, electromagnetism, the theory of heat, electricity, acoustics, and
+other fields of physics. There is also a collection of articles by Riemann on philosophy,
+psychology, metaphysics, and gnoseology (the philosophical study of the origin, nature,
+scope, and limits of human knowledge), edited by the mathematician Heinrich Weber
+(1842-1913) in Riemann’s Collected Works [32]. In this section, I will discuss briefly some
+ideas from physics and philosophy, and sometimes make relations with mathematics.
+
+<br><span style="color:blue;">
+リーマンの業績は、数学のみならず、力学、電磁気学、熱理論、電気、音響学、その他物理学の諸分野に、深く永続的な影響を及ぼした。また、数学者ハインリヒ・ヴェーバー（1842–1913）が編集した『リーマン全集』[32]には、哲学、心理学、形而上学、そして認識論（人間の知識の起源、本質、範囲、限界に関する哲学的研究）に関するリーマンの論考集も収められている。本節では、物理学や哲学におけるいくつかの概念について簡潔に論じ、必要に応じてそれらと数学との関連にも触れることにする。
+</span>
+</p><p>
+
+For Riemann, mathematics and physics cannot be separated. His mathematical
+papers contain ideas that stem from physics. Many of the problems he addressed
+were motivated by physics, and on several occasions he employed lines of reasoning
+derived from physics. His work had a definite impact on this field. Hermann Weyl and
+Albert Einstein, to mention only two names that are familiar to every mathematician,
+based their physical theories on Riemann’s mathematical work. Klein, in his address
+delivered at the 1894 general session of the Versammlung Deutscher Naturforscher und
+Artzte (Meeting of the German naturalists and physicians) which was held in Vienna, ¨
+on September 27, 1894, cf. [13], writes:
+
+<br><span style="color:blue;">
+リーマンにとって、数学と物理学は切り離せないものであった。彼の数学論文には、物理​​学に端を発する着想が含まれている。彼が取り組んだ問題の多くは物理学に動機づけられたものであり、また、物理学に由来する論法を用いた例も幾度か見られる。彼の業績は、この分野に決定的な影響を与えた。数学者であれば誰もが知るヘルマン・ワイルやアルベルト・アインシュタインといった人物も、自身の物理理論をリーマンの数学的業績のうえに構築している。クラインは、1894年9月27日にウィーンで開催された「ドイツ自然科学者・医師会議（Versammlung Deutscher Naturforscher und Ärzte）」の総会における講演（[13]参照）の中で、次のように述べている。
+</span>
+</p><p style="padding-left:4em;">
+
+I must mention, first of all, that Riemann devoted much time and thought to
+physical considerations. Grown up under the tradition which is represented by the
+combinations of the names of Gauss and Wilhelm Weber, influenced on the other
+hand by Herbart’s philosophy, he endeavored again and again to find a general
+mathematical formulation for the laws underlying all natural phenomena. [. . . ] The
+point to which I wish to call your attention is that these physical views are the
+mainspring of Riemann’s purely mathematical investigations.
+
+<br><span style="color:blue;">
+まず指摘しておかなければならないのは、リーマンが物理的な考察に多大な時間と思索を捧げたということである。ガウスとヴィルヘルム・ヴェーバーの名に象徴される伝統の中で育ち、他方ではヘルバルトの哲学から影響を受けた彼は、あらゆる自然現象の根底にある法則を記述する一般的な数学的定式化を見出そうと、繰り返し試みた。……ここで特に注目していただきたいのは、こうした物理的見解こそが、リーマンの純粋に数学的な探究の原動力となっているという点である。
+</span>
+</p><p>
+
+Besides physics, philosophy is always in the background of Riemann’s thought. For
+him, mathematics, physics, and philosophy constitute three facets of the same body
+of knowledge. His Habilitation lecture Uber die Hypothesen, welche der Geometrie zu ¨
+Grunde liegen (On the hypotheses that lie at the bases of geometry) [33] is a merging
+of philosophy, geometry and physics. The fundamental questions that he explicitly
+addresses there are concerned with space, form, dimension, magnitude, the infinite and
+the infinitesimal, the discrete and the continuous. These are precisely the questions that
+obsessed the ancient Greek philosophers, starting with the Milesians and the Pythagoreans,
+and passing through Plato, Aristotle, Archimedes and the other mathematicians-philosophers
+from Antiquity. Klein, in his Development of mathematics in the 19th century [14, p.
+235], reporting on some of Riemann’s ideas from what became known as his Nachlass,
+<sup>14</sup> writes:
+
+<br><span style="color:blue;">
+物理学に加え、哲学もまた、リーマンの思想の背後には常に存在している。彼にとって、数学、物理学、哲学は、同一の知の体系における三つの側面をなすものであった。彼の教授資格取得講義『幾何学の基礎をなす仮説について』（*Über die Hypothesen, welche der Geometrie zu Grunde liegen*）[33]は、哲学、幾何学、物理学が融合したものとなっている。彼がその中で明示的に取り上げている根本的な問いは、空間、形態、次元、大きさ、無限と無限小、離散と連続に関するものである。これらはまさに、ミレトス学派やピタゴラス学派を端緒とし、プラトン、アリストテレス、アルキメデス、さらには古代のその他の数学者兼哲学者たちに至るまで、古代ギリシャの哲学者たちを深く捉えて離さなかった問いそのものである。クラインは、その著書『19世紀における数学の発展』（*Development of mathematics in the 19th century*）[14, p. 235]において、リーマンの遺稿（*Nachlass*）として知られるものに含まれていたいくつかの思想に触れ、次のように記している。
+</span>
+</p><p style="padding-left:4em;">
+
+Riemann thinks of space as being filled with continuous matter [Stoff], which transmits
+the effect of gravity, light, and electricity. He has throughout the idea of a temporal
+extension of process. A remark on this topic is found in a personal letter from Gauss
+to Weber — with an express request for complete secrecy. And now I again ask, how
+did these things come to Riemann? It is just mystical influence, which cannot be
+defined and yet cannot be clearly grasped, of the general atmosphere of a receptive
+spirit.
+
+<br><span style="color:blue;">
+リーマンは、空間が連続的な物質（Stoff）で満たされており、それが重力、光、電気の作用を伝達すると考えていた。彼の考えの根底には、常に、過程が時間的に広がっていくという発想がある。この点に関する言及が、ガウスからウェーバーに宛てた私信の中に見られる――そこには、完全な秘密厳守を求める明示的な要請が添えられていた。では、こうした考えは一体どのようにしてリーマンにもたらされたのだろうか。それは、感受性の豊かな精神を取り巻く一般的な雰囲気による、神秘的な影響としか言いようがない。そのような影響は、定義することもできなければ、明確に捉えることもできないものなのである。
+</span>
+</p><p style="padding-left:4em;">
+
+<sup>14</sup> This is the collection of manuscripts, notes and correspondence that he left after his death in 1866.
+
+<br><span style="color:blue;">
+これは、1866年に彼が亡くなった後に残された、原稿、メモ、書簡のコレクションである。
+</span>
+</p><p>
+
+From a purely mathematical perspective, the question of whether space is continuous
+or discrete has had enormous consequences: it led, for instance, to the foundation of
+arithmetic geometry. We will return to this topic at the end of this section, where
+we discuss the work of Grothendieck, as well as in the final section of this article, in
+connection with the work of Andr´e Weil and, once again, that of Grothendieck. This
+“analogy” between, on the one hand, the continuous and the discrete, and on the other
+hand, analysis and arithmetic, is one of the fundamental ideas expressed by Andr´e Weil
+in his famous letter to his sister, dated March 26, written from prison [46, Item 1940a],
+which we mention without being able to say more about it due to lack of space.
+
+<br><span style="color:blue;">
+純粋に数学的な観点から見ると、空間が連続的であるか離散的であるかという問いは、極めて大きな影響をもたらしてきました。例えば、それは算術幾何学の創始につながったのです。このトピックについては、本節の最後でグロタンディークの業績を論じる際に再び触れるほか、本稿の最終節においても、アンドレ・ヴェイユや、同じくグロタンディークの業績に関連して取り上げる予定です。一方では「連続と離散」、他方では「解析学と算術」という、これら二つの間の「類推」は、アンドレ・ヴェイユが獄中から妹に宛てた有名な書簡（1940年3月26日付）[46, Item 1940a]の中で示した基本的な考え方の一つです。紙面の都合上、これ以上詳しく述べることはできませんが、ここに言及しておきます。
+</span>
+</p><p>
+
+It follows from Riemann’s correspondence that as a student, in G¨ottingen and Berlin,
+he attended more courses and seminars on (theoretical and experimental) physics than on
+mathematics, and this interest in physics remained constant during his lifetime. Since his
+early twenties, he tried to develop a theory that would unify electricity, magnetism, light
+and gravitation — the same quest that Poincar´e, Lorentz and Einstein addressed after
+him, culminating in the theory of general relativity. The content of one of his papers,
+Ein Beitrag zur Electrodynamik (A contribution to electrodynamics)[36], published
+posthumously, is part of his search for the unification of the various forces of nature. One
+may also mention in this respect his essay titled Gravitation und Licht (Gravitation and
+light) [32, p. 532-538], whose subject is the connection between gravitation and light. In
+his lectures Schwere, Electricit¨at und Magnetismus (Gravity, electricity and magnetism),
+edited by his student Karl Hattendorf in 1880 [28], he establishes necessary and sufficient
+conditions under which Hamilton’s principle is satisfied. This is the problem of motion
+of a free system subject to forces that depend on position and motion but that are timeindependent. Emile Picard, in Chapter VII of his famous ´ Trait´e d’analyse (Treatise on
+analysis) [21], has a chapter called Attraction and potential. He uses there (p. 167) a
+transformation from Riemann’s posthumous memoir Gravity, electricity and magnetism
+which we just mentioned. Let us also note that the physicist and mathematician James
+Clerk Maxwell discusses Riemann’s theory of electrodynamics in his Notiz ¨uber die
+elektromagnetische Theorie des Lichts (Note on the electromagnetic theory of light),
+an appendix to his paper [16]. In the paper Riemann on Geometry, Physics, and
+Philosophy: Some Remarks [10] Jeremy Gray, discusses the general question of the
+interaction between the mathematical ideas expressed in Riemann’s Habilitation lecture
+On the hypotheses that lie at the bases of geometry and physics and philosophy.
+
+<br><span style="color:blue;">
+リーマンの書簡などから、彼がゲッティンゲンやベルリンで学生時代を過ごした際、数学よりも物理学（理論物理学および実験物理学）の講義やセミナーを多く受講していたことがわかる。物理学に対するこの関心は、生涯を通じて変わることはなかった。20代前半の頃から、彼は電気、磁気、光、そして重力を統一する理論の構築を試みていた。これは、後にポアンカレ、ローレンツ、アインシュタインらが取り組んだ探求と同じであり、最終的には一般相対性理論へと結実するものである。死後に出版された論文『電気力学への寄与（Ein Beitrag zur Electrodynamik）』[36]の内容も、自然界の諸力を統一しようとする彼の探求の一端をなすものである。また、重力と光の関連を主題とした論考『重力と光（Gravitation und Licht）』[32, pp. 532-538]についても言及しておくべきだろう。1880年に弟子のカール・ハッテンドルフが編集した講義録『重力、電気、磁気（Schwere, Elektrizität und Magnetismus）』[28]の中で、リーマンはハミルトンの原理が成立するための必要十分条件を定式化している。これは、位置と運動に依存するものの、時間には依存しない力が作用する自由な系の運動に関する問題である。エミール・ピカールは、その著名な著書『解析学論考（Traité d’analyse）』[21]の第7章「引力とポテンシャル」において、前述したリーマンの遺稿『重力、電気、磁気』に見られる変換を用いている（同書167頁）。さらに付け加えると、物理学者であり数学者でもあったジェームズ・クラーク・マクスウェルも、自身の論文[16]の付録である「光の電磁気理論に関する覚書（Notiz über die elektromagnetische Theorie des Lichts）」の中で、リーマンの電気力学理論について論じている。ジェレミー・グレイは、論文『リーマン――幾何学、物理学、そして哲学：いくつかの考察』[10]において、リーマンの教授資格取得講義『幾何学の基礎をなす仮説について』で示された数学的諸概念と、幾何学、物理学、哲学との間の相互作用という一般的な問いについて論じている。
+</span>
+</p><p>
+
+In a note Riemann wrote about his own work [14, p. 233], we read:
+
+<br><span style="color:blue;">
+リーマンが自身の研究について記したメモ [14, p. 233] には、次のようにある。
+</span>
+</p><p style="padding-left:4em;">
+
+My main work concerns a new conception of the known works of nature, their
+expression by means of other basic concepts, whereby it became possible to use
+the experimental data on the reciprocal actions between heat, light, magnetism
+and electricity to investigate their connections with each other. I was led to this
+mainly through studying the works of Newton, Euler, and — from another aspect
+— Herbart.
+
+<br><span style="color:blue;">
+私の主要な研究は、自然界の既知の諸現象に対する新たな捉え方、すなわちそれらを他の基本的な概念を用いて表現するという試みに関するものである。このアプローチによって、熱、光、磁気、電気の相互作用に関する実験データを用い、それら相互の関連性を探究することが可能となった。私は主に、ニュートンやオイラーの著作を研究すること、そして別の側面からはヘルバルトの著作を研究することを通じて、この考えに至ったのである。
+</span>
+</p><p>
+
+The name of Johann Friedrich Herbart (1776–1841), which appears at the end of this
+quote, is poorly known to mathematicians, but is quoted several times by Riemann in
+his writings. A few words on Herbart are in order.
+
+<br><span style="color:blue;">
+この引用の末尾に記されているヨハン・フリードリヒ・ヘルバルト（1776–1841）という名は、数学者の間ではあまり知られていないが、リーマンの著作の中では何度か言及されている。ここで、ヘルバルトについて少し触れておこう。
+</span>
+</p><p>
+
+Herbart studied philosophy in Jena under Johann Gottlieb Fichte (1762-1814), one
+of the founders of the philosophical movement known as German idealism, which had
+its origins in the theoretical and ethical writings of Kant. Herbart studied in G¨ottingen
+where he received his doctorate and habilitation, and he later taught there pedagogy
+and philosophy, before he was offered the chair formerly held by Kant in K¨onigsberg.
+His philosophy relies on Leibniz’s theory of monads, another mathematician-philosopher.
+Herbart wrote in 1824 a treatise titled Psychologie als Wissenschaft, neu gegr¨undet auf
+Erfahrung, Metaphysik und Mathematik (Psychology as a science newly founded on
+experience, metaphysics and mathematics). He made use of infinitesimal calculus in
+his research on psychology, which he considered as a science based at the same time
+on experimentation, mathematics and metaphysics. He drew a parallel between this
+new field and physics, in the way Newton conceived it. Sigmund Freud was profoundly
+influenced by Herbart. There are several sets of notes written by Riemann and preserved
+in the Riemann archives in G¨ottingen, which concern the philosophy of Herbart. These
+notes show that Riemann was highly influenced by the philosopher, in respect of epistemology
+and the philosophy of science, and in particular for his ideas on space. Most of all,
+Herbart and Riemann addressed the same questions. For instance, both of them addressed
+the question of whether or not our knowledge of space, time, and motion is generated by
+experience. In a serious discussion of Riemann’s philosophy of space, one should mention
+Kant. But let me quote instead a passage from another mathematician-philosopher,
+Alexander Grothendieck, from his vast autobiographical, poetic, and philosophical narrative
+R´ecoltes et Semailles: R´eflexions et t´emoignage sur un pass´e de math´ematicien (Harvests
+and Sowings: Reflections and testimony about a past as a mathematician) [11]. The
+passage is worth quoting in its entirety because it contains a certain number of great
+ideas. Grothendieck writes [11]:<sup>15</sup>
+
+<br><span style="color:blue;">
+ヘルバルトはイェーナで、ヨハン・ゴットリープ・フィヒテ（1762-1814）のもとで哲学を学んだ。フィヒテは、カントの理論的・倫理的著作に端を発する「ドイツ観念論」という哲学的潮流の創始者の一人である。ヘルバルトはゲッティンゲンで学び、そこで博士号および教授資格（ハビリタツィオン）を取得した。その後、同地で教育学と哲学を講じたのち、ケーニヒスベルクにおいて、かつてカントが務めていた教授職に招かれた。彼の哲学は、同じく数学者であり哲学者でもあったライプニッツの「モナド論」に基づいている。1824年、ヘルバルトは『経験、形而上学、数学のうえに新たに基礎づけられた科学としての心理学』（*Psychologie als Wissenschaft, neu gegründet auf Erfahrung, Metaphysik und Mathematik*）と題する論文を執筆した。彼は心理学の研究において無限小解析の手法を取り入れた。彼にとって心理学とは、実験、数学、そして形而上学のすべてを基盤とする科学であった。彼はこの新しい学問分野を、ニュートンが構想した物理学になぞらえて捉えた。ジークムント・フロイトは、ヘルバルトから深い影響を受けている。ゲッティンゲンのリーマン・アーカイブには、リーマンが書き残したヘルバルトの哲学に関するメモがいくつか保存されている。これらのメモからは、リーマンが認識論や科学哲学、とりわけ空間に関する考え方において、ヘルバルトから多大な影響を受けていたことがうかがえる。何よりも、ヘルバルトとリーマンは同じ問いに向き合っていた。例えば、空間、時間、運動に関する我々の知識は経験によって生み出されるものなのか、という問いである。リーマンの空間哲学を真剣に論じる際には、カントに言及するのが妥当であろう。しかしここでは、別の数学者であり哲学者でもあるアレクサンドル・グロタンディークの著作から一節を引用することにしたい。それは、彼が自身の数学者としての過去を振り返り、詩的かつ哲学的に綴った膨大な自伝的叙述『収穫と種まき――数学者としての過去についての省察と証言』（*Récoltes et Semailles: Réflexions et témoignage sur un passé de mathématicien*）[11] からの一節である。この箇所は、いくつかの優れた考え方が含まれているため、全文を引用する価値がある。グロタンディークは次のように記している [11]：<sup>15</sup>
+</span>
+</p><p style="padding-left:4em;">
+
+It must have been fifteen or twenty years ago now, as I was leafing through the
+modest volume containing Riemann’s complete works, that I was struck by a remark
+he made “in passing.” In this remark, he observes that the ultimate structure of space
+might well be “discrete”, and that the “continuous” representations we form of it
+may constitute a simplification (perhaps excessive, in the long run, . . . ) of a more
+complex reality; that for the human mind, the “continuous” was easier to grasp than
+the “discontinuous,” and that it therefore serves as an “approximation” for us to
+comprehend the discontinuous. This is a remark of surprising insight coming from
+a mathematician, at a time when the Euclidean model of physical space had never
+yet been questioned; in a strictly logical sense, it is rather the discontinuous that
+has traditionally served as a technical approach to the continuous.<br>
+
+The developments in mathematics over the past few decades have, in fact, revealed
+a much closer symbiosis between continuous and discontinuous structures than was
+imagined in the first half of this century. Be that as it may, finding a “satisfactory”
+model (or, if necessary, a set of such models that “fit together” as satisfactorily as
+possible . . . ), whether “continuous”, “discrete,” or of a “mixed” nature — such work
+will surely require great conceptual imagination and a consummate flair for grasping
+and uncovering mathematical structures of a new kind. This kind of imagination or
+“flair” strikes me as rare, not only among physicists (where Einstein and Schr¨odinger
+seem to have been among the few exceptions), but even among mathematicians (and
+here I speak from firsthand experience). To sum up, I foresee that the expected
+renewal (if it is yet to come . . . ) will come more likely from a mathematician at
+heart, well-informed about the major problems of physics, than from a physicist.
+But above all, it will require a person with “philosophical openness” to grasp the
+crux of the problem. This problem is by no means technical in nature, but rather a
+fundamental problem of the “philosophy of nature.”
+
+<br><span style="color:blue;">
+もう15年か20年も前のことだろうか。リーマンの全集を収めたささやかな一冊をめくっていたとき、彼が「ついでに」書き留めていたある指摘に、私はハッとさせられた。その指摘の中で彼は、空間の究極的な構造は「離散的」である可能性があり、私たちが抱く「連続的」な空間のイメージは、より複雑な現実を（長い目で見れば、おそらく過度に）単純化したものに過ぎないかもしれない、と述べている。つまり、人間の精神にとっては「不連続」なものよりも「連続」的なものの方が捉えやすく、それゆえ「連続」的な概念は、不連続な現実を理解するための「近似」として機能しているというのである。物理空間のユークリッド的モデルがまだ何ら疑われていなかった時代に、数学者からこのような驚くべき洞察が示されたことは特筆に値する。厳密に論理的な観点から言えば、伝統的に「連続」的なものを扱うための技術的アプローチとして用いられてきたのは、むしろ「不連続」なものの方であったからだ。
+
+実際、ここ数十年の数学の発展は、連続的な構造と不連続な構造の間に、今世紀前半に想像されていたよりもはるかに密接な共生関係があることを明らかにしてきた。いずれにせよ、「連続的」であれ「離散的」であれ、あるいはその「混合」的な性質を持つものであれ、「満足のいく」モデル（あるいは、可能な限りうまく「整合」する一連のモデル群）を見つけ出すという作業には、極めて高度な概念的想像力と、新しい種類の数学的構造を捉え、解き明かすための卓越した才能が不可欠である。こうした想像力や「才能」は、物理学者の間においてさえ（アインシュタインやシュレーディンガーといった数少ない例外は別として）極めて稀であり、それは数学者の間においてさえ同様である（これについては、私自身の経験から言えることだ）。要するに、今後期待される変革（それがまだ到来していないとすればの話だが……）は、物理学者からというよりは、物理学の主要な諸問題に精通した、根っからの数学者によってもたらされる可能性が高いと私は見ている。だが何よりも、問題の核心を捉えるためには、「哲学的な開放性」を備えた人物が必要となるだろう。この問題は、決して技術的な性質のものではなく、むしろ「自然哲学」における根本的な問題である。
+</span>
+</p><p style="padding-left:4em">
+
+<sup>15</sup> The English translation is mine.
+
+<br><span style="color:blue;">
+この英訳は私がしたものです。
+</span>
+</p><p>
+
+Arkady Plotnitsky, in his recent paper Continuity and discontinuity in, and between,
+mathematics and physics [25], considers the question of discreteness and continuity
+in modern mathematics and in physics, including this question in the later problems
+addressed by quantum field theories and quantum mechanics. Among other things,
+he discusses there the idea advanced by Riemann, followed by Grothendieck, that the
+continuous may serve as an approximation of the discontinuous.
+
+<br><span style="color:blue;">
+アルカディ・プロトニツキーは、近年の論文『数学と物理学における、そしてそれらの間における連続性と不連続性』[25]において、現代数学および物理学における離散性と連続性という問題を考察している。これには、量子場理論や量子力学が扱う諸問題に関連する側面も含まれている。同論文の中で彼は、リーマンが提唱し、その後グロタンディークが継承した、「連続的なものは不連続なものの近似となり得る」という考え方について論じている。
+</span>
+</p><p>
+
+In the next section, and in guise of a conclusion to this paper, I would like to talk
+briefly about Riemann’s influence on some of the greatest mathematicians of the last
+century, and I chose Weyl, Weil, and Grothendieck, all three being, each one in his own
+way, a Riemann heir.
+
+<br><span style="color:blue;">
+続く節では、本稿の締めくくりとして、前世紀の最も偉大な数学者たちの何人かに対するリーマンの影響について、簡潔に触れておきたい。ここで取り上げるのはワイル、ヴェイユ、グロタンディークの3人であり、彼らはいずれも、それぞれ独自の形でリーマンの継承者といえる人物たちである。
+</span>
+</p>
+
+<h2>6. Weil, Weyl, Grothendieck and Riemann <br><span style="color:blue;">ヴェイユ、ワイル、グロタンディーク、そしてリーマン</span></h2>
+
+<p>
+I started this tribute to Riemann by mentioning his predecessors, and showing how he
+quoted them in his works. I can think of no better way to conclude the same tribute to
+Riemann than to quote some major twentieth-century mathematicians who were familiar
+with his work, who understood it deeply, who incorporated it into their own work, and
+showing the way they quoted him. I am going to take this opportunity to say a few
+words about each of these mathematicians. This will be also an occasion to talk about
+some of Riemann’s results that were not mentioned in the previous sections.
+
+<br><span style="color:blue;">
+私はリーマンへのこの賛辞を、彼の先人たちに言及し、彼が自身の著作の中でそれらの先人たちをどのように引用していたかを示すことから始めました。リーマンに捧げるこの賛辞を締めくくるにあたって、これ以上にふさわしい方法はないでしょう。それは、リーマンの業績を熟知し、深く理解した上で、自身の研究に取り入れた20世紀の主要な数学者たちを挙げ、彼らがリーマンをどのように引用していたかを示すことです。この機会に、そうした数学者たち一人ひとりについて、少しずつ触れておきたいと思います。また、これは、これまでの節では言及されなかったリーマンの業績のいくつかに触れる機会にもなるはずです。
+</span>
+</p><p>
+
+I start with Hermann Weyl (1885-1955), who is one of the most prominent theoretical
+physicists of the twentieth century. He was the first to realise a synthesis between
+general relativity and electromagnetism. He introduced the notion of gauge invariance
+and several other fundamental ideas in physics.
+
+
+<br><span style="color:blue;">
+まずは、20世紀の最も著名な理論物理学者の一人であるヘルマン・ワイル（1885-1955）を取り上げる。彼は、一般相対性理論と電磁気学を統合した最初の人物である。また、彼は「ゲージ不変性」という概念をはじめ、物理学におけるいくつかの重要な基本概念を導入した。
+</span>
+</p><p>
+
+Weyl was always engaged with Riemann’s mathematical, physical and philosophical
+legacy, frequently referring to him as a bridge between geometry and physics. His work
+Raum · Zeit · Materie: Vorlesungen ¨uber allgemeine Relativit¨atstheorie (Space - Time
+- Matter: Lectures on General Relativity) [51] shows that Riemannian geometry is the
+most natural, and often the necessary, framework for several branches of modern physics.
+To emphasize the naturalness of this field, Weyl makes a comparison between the fact
+of moving from the flat Euclidean geometry to the curved Riemannian and the fact of
+moving from the action-at-a-distance physics to field theory. He writes in the work we
+just mentioned that
+
+<br><span style="color:blue;">
+ワイルは終始、リーマンが残した数学的、物理学的、そして哲学的な遺産と向き合い、彼を幾何学と物理学の架け橋であると度々言及していた。彼の著書『空間・時間・物質――一般相対性理論に関する講義』（Raum · Zeit · Materie: Vorlesungen über allgemeine Relativitätstheorie）[51]は、リーマン幾何学が現代物理学の諸分野において、最も自然な――そして往々にして不可欠な――枠組みであることを示している。この分野の「自然さ」を強調するために、ワイルは、平坦なユークリッド幾何学から曲がったリーマン幾何学への移行と、遠隔作用に基づく物理学から場（フィールド）の理論への移行とを対比させている。彼は前述の著作の中で、次のように記している。
+</span>
+</p><p style="padding-left:4em;">
+
+the approach of understanding the world from its behavior in the infinitesimally
+small is the driving epistemological motive of near action physics and Riemannian
+geometry, but it is also the driving motive in the rest of Riemann’s magnificent life’s
+work, which is primarily directed towards complex function theory.
+
+<br><span style="color:blue;">
+極微の領域における振る舞いから世界を理解しようとするアプローチは、「近接作用」の物理学やリーマン幾何学の根底にある認識論的な原動力であるが、それはまた、リーマンの壮大な生涯の業績の残りの部分――主として複素関数論に向けられたもの――においても、同様に原動力となっている。
+</span>
+</p><p>
+
+In the same work, Weyl mentions the mathematicians and physicists who built on
+Riemann’s ideas. He writes:
+
+<br><span style="color:blue;">
+同著の中で、ワイルはリーマンの着想を基盤として発展させた数学者や物理学者たちに言及している。彼は次のように記している。
+</span>
+</p><p style="padding-left:4em;">
+
+After Riemann had made known his discoveries, mathematicians busied themselves
+with working out his system of geometrical ideas formally; chief among these were
+Christoffel, Ricci, and Levi-Civita. Riemann [. . . ] clearly left the real development
+of his ideas in the hands of some subsequent scientist whose genius as a physicist
+could rise to equal flights with his own as a mathematician. After a lapse of seventy
+years this mission has been fulfilled by Einstein.
+
+<br><span style="color:blue;">
+リーマンが自身の発見を公表すると、数学者たちは彼の幾何学的思想体系を厳密な形で構築することに注力した。その中心的な人物として、クリストッフェル、リッチ、レヴィ＝チヴィタらが挙げられる。リーマンは、自身の思想の真の展開を、数学者としての彼自身に匹敵するほどの天才的な物理学者に委ねたと言える。それから70年を経て、アインシュタインがこの使命を果たしたのである。
+</span>
+</p><p>
+
+In Section 4 of the present essay, we have discussed Riemann’s Complex function
+theory and his introduction of the concept of Riemann surface. It was Hermann Weyl,
+in his work Die Idee der Riemannschen Fl¨ache (the concept of Riemann surface) [50],
+who, relying on Riemann’s intuitive ideas, formulated a precise definition of a surface
+equipped with an atlas, that is, built from local coordinate systems, paving the way for
+the modern definition of a manifold.
+
+<br><span style="color:blue;">
+本稿の第4節では、リーマンの複素関数論と、彼による「リーマン面」という概念の導入について論じた。ヘルマン・ワイルは、その著書『リーマン面の概念（Die Idee der Riemannschen Fläche）』[50]において、リーマンの直感的な着想を拠り所としつつ、局所座標系から構成される「アトラス」を備えた曲面を厳密に定義した。これは、現代における「多様体」の定義へとつながる道を開くものであった。
+</span>
+</p><p>
+
+From Hermann Weyl, we pass to Andr´e Weil (1906-1998), the founder of modern
+algebraic geometry who is also closely associated in several respects with Riemann.
+
+<br><span style="color:blue;">
+ヘルマン・ワイルから、アンドレ・ヴェイユ（1906-1998）へと話を移そう。彼は現代代数幾何学の創始者であり、いくつかの点でリーマンとも深い関わりを持っている。
+</span>
+</p><p>
+
+Weil started reading Riemann’s works while he was a student at the Ecole Normale ´
+Sup´erieure, which he entered at the very precocious age 16. He writes in his autobiographical
+essay, Apprenticeship of a mathematician [48]:
+
+<br><span style="color:blue;">
+ヴェイユは、16歳という非常に若さで入学した高等師範学校（エコール・ノルマル・シュペリウール）の学生時代に、リーマンの著作を読み始めた。彼は自身の自伝的エッセイ『数学者としての修業時代』[48]の中で、次のように記している。
+</span>
+</p><p style="padding-left:4em;">
+
+That same year,16 I began to read Riemann. [. . . ] During my year of instruction
+16That is, the year he entered Ecole Normale. ´
+in philosophy,<sup>17</sup> I had also been struck by a phrase of Poincar´e’s which expresses
+no less an extreme position: “The value of civilizations lies only in their sciences
+and arts.” With such ideas in my mind I had no choice but to dive headlong into
+the works of the great mathematicians of the past, as soon as they were materially
+and intellectually within my grasp. Riemann was the first; I read his inaugural
+dissertation and his major work on Abelian functions. Starting out thus was a
+stroke of luck of which I have always been grateful. These are not hard to read as
+long as one realizes that every word is loaded with meaning: there is perhaps no
+other mathematician whose writing matches Riemann’s for density.
+
+<br><span style="color:blue;">
+同じ年、私はリーマンを読み始めた。〔……〕哲学を学んでいたその1年間、私はポアンカレのある言葉に強く心を打たれた。それは、極端とも言える次のような主張であった。「文明の価値は、その科学と芸術にのみ宿る」。こうした考えを抱いていた私には、過去の偉大な数学者たちの著作が、物理的にも知的にも手に届くものとなったとき、それらに没頭する以外に道はなかった。最初に手に取ったのはリーマンであり、私は彼の学位論文と、アーベル関数に関する主要な著作を読んだ。このようにして数学の探求を始めたことは、幸運な巡り合わせであり、今でもそのことに感謝している。リーマンの著作は、一つひとつの言葉に深い意味が込められていることを理解さえすれば、決して読み解くのが難しいものではない。実際、リーマンほど記述の密度が高い数学者は、他にいないかもしれない。
+</span>
+</p><p style="padding-left:4em;">
+
+<sup>17</sup> This was Andr´e Weil’s final year of high school, which he completed at age fourteen.
+
+<br><span style="color:blue;">
+これはアンドレ・ヴェイユの高校最終年にあたり、彼は14歳で高校を修了した。
+</span>
+</p><p>
+
+There is no doubt about the fact that if there is one open question that Andr´e Weil
+would have liked to settle, then this would be the Riemann hypothesis. This problem,
+formulated in 1859 by Bernhard Riemann in his eight-page article Uber die Anzahl der ¨
+Primzahlen unter einer gegebenen Gr¨osse (On the Number of Primes Less Than a Given
+Magnitude) [37] states that the infinite series \(ζ(s) = \sum_{n≥1} n^{−s}\) (known after him as the
+Riemann zeta function) has all its nontrivial zeros on the line Re(s) = 1/2.
+
+<br><span style="color:blue;">
+アンドレ・ヴェイユが解決を強く望んだ未解決問題が一つあるとすれば、それは間違いなくリーマン予想である。この問題は、1859年にベルンハルト・リーマンが8ページの論文『与えられた数より小さい素数の個数について（Über die Anzahl der Primzahlen unter einer gegebenen Größe）』[37]の中で定式化したものであり、無限級数 \(\zeta(s) = \sum_{n \ge 1} n^{-s}\)（リーマンのゼータ関数として知られる）の非自明な零点がすべて、直線 \(\text{Re}(s) = 1/2\) 上に存在するというものである。
+</span>
+</p><p>
+
+Weil spent a substantial part of his mathematical life in trying to prove the Riemann
+hypothesis. Because of the lack of space, it is not possible to enter here into more details
+about this statement, except for saying that the study of the properties of this function
+goes back to Euler, who was also the first to discover the relation between this function
+and the distribution of prime numbers. The reader interested in a discussion of and in
+references to Euler’s work on this function may consult [20, §6].
+
+<br><span style="color:blue;">
+ヴェイユは、自身の数学者としての生涯のかなりの部分を、リーマン予想の証明に費やした。紙面の都合上、この予想について詳細に立ち入ることはできないが、この関数の性質に関する研究はオイラーにまで遡るということだけは述べておこう。オイラーはまた、この関数と素数の分布との間に関連があることを初めて見出した人物でもある。この関数に関するオイラーの研究についての議論や参考文献に関心のある読者は、[20, §6]を参照されたい。
+</span>
+</p><p>
+
+Andr´e Weil formulated and proved an analogue of the Riemann hypothesis for
+algebraic curves over finite fields. Again, it is not possible to enter here in the details,
+but we can say it in a minimal amount of words. The statement is equivalent to showing
+that the number of rational points on a curve defined over a number field is closely
+related to the size of the field. Weil announced this result in two notes published in
+1940 and 1941, and he wrote the detailed proofs in papers and books he published in
+1942, 1946 and 1948, see [42, 43, 44, 45]. It is generally admitted that in so doing, Weil
+established the foundations of modern Algebraic Geometry.
+
+<br><span style="color:blue;">
+アンドレ・ヴェイユは、有限体上の代数曲線に対して、リーマン予想の類似物を定式化し、証明した。詳細に立ち入ることはできないが、ごく簡潔に述べれば、この主張は、ある体上で定義された曲線上の有理点の個数が、その体の大きさと密接に関連していることを示すものに相当する。ヴェイユはこの結果を1940年と1941年に発表した2本の小論文で公表し、その詳細な証明を1942年、1946年、1948年に出版した論文や著書に記した（[42, 43, 44, 45]を参照）。ヴェイユがこうした業績を通じて現代代数幾何学の基礎を築いたことは、広く認められている。
+</span>
+</p><p>
+
+In an interview of Andr´e Weil [47, p. 10], conducted in October 1991 (Weil was
+86 years old), in response to the question “Mathematically speaking, do you have any
+hopes or regrets?”, Weil replied: “When I was young, I hoped to prove the Riemann
+Hypothesis. When I got a little older, I still hoped to be able to read and understand
+a proof of the Riemann Hypothesis. Now, I would be quite content just to learn that a
+proof exists.”
+
+<br><span style="color:blue;">
+1991年10月に行われたアンドレ・ヴェイユへのインタビュー（当時86歳）[47, p. 10]において、「数学的な観点から、何か期待や後悔はありますか？」という問いに対し、ヴェイユは次のように答えた。「若い頃は、リーマン予想を証明したいと願っていました。もう少し年を重ねてからは、リーマン予想の証明を読んで理解できればと願うようになりました。今となっては、証明が存在するということを知るだけでも、十分に満足です。」
+</span>
+</p><p>
+
+A recent article by Alain Connes starts with the following [6]: “The Riemann
+Hypothesis stands as perhaps the most famous unsolved problem in mathematics, having
+resisted all attempts at proof since Bernhard Riemann casually remarked in his 1859
+memoir that ‘sehr wahrscheinlich’ (very probably) all nontrivial zeros of his zeta function
+lie on the critical line Re(s) = 1/2.”
+
+<br><span style="color:blue;">
+アラン・コンヌによる最近の論文は、次のような記述から始まっている[6]。「リーマン予想は、おそらく数学における最も有名な未解決問題である。1859年の論文の中で、ベルンハルト・リーマンが、自身のゼータ関数の非自明な零点はすべて、臨界線 Re(s) = 1/2 上にあることが『極めてもっともらしい（sehr wahrscheinlich）』と何気なく述べて以来、この予想を証明しようとするあらゆる試みは、ことごとく失敗に終わってきた。」
+</span>
+</p><p>
+
+Andr´e Weil’s work on the Riemann Hypothesis for curves over finite fields is an
+illustration of Bernhard Riemann’s original idea from a shift between the continuous
+geometric and analytical setting to the discrete algebraic setting. Another illustration
+of the same idea is the famous Riemann–Roch–Grothendieck theorem, which we briefly
+introduce below. But first, we say a few words on the classical Riemann–Roch theorem.
+
+<br><span style="color:blue;">
+有限体上の曲線に対するリーマン予想に関するアンドレ・ヴェイユの研究は、ベルンハルト・リーマンの本来の着想――すなわち、連続的な幾何学的・解析的な枠組みから、離散的な代数的な枠組みへと視点を移行させるという考え方――を体現する一例である。この同じ着想を示すもう一つの例が、有名な「リーマン・ロッホ・グロタンディークの定理」であり、これについては後ほど簡単に紹介する。その前に、まずは古典的な「リーマン・ロッホの定理」について少し触れておこう。
+</span>
+</p><p>
+
+The origin of the Riemann–Roch Theorem can be traced back to Riemann’s existence
+theorem, which asserts the existence of meromorphic functions on Riemann surfaces.
+Providing deeper insight, the classical version of the Riemann–Roch theorem focuses on
+the dimension of the space containing these functions on a compact Riemann surface,
+specifically, with poles of a certain order at some prescribed set of points. This theorem is
+stated as a formula that gives this dimension in terms of the surface’s genus and the total
+order at its ramified points. Thus, the theorem provides a connection between topological
+structures and analytical concepts. There are several versions and generalizations of
+this theorem, many developments and many applications, including the Hirzebruch–
+Riemann–Roch theorem which applies to higher-dimensional complex spaces, and the
+Grothendieck–Riemann–Roch theorem on which we shall say a few words. Atiyah–
+Singer’s index theorem, discovered in 1963, is also considered as a generalization of the
+Riemann–Roch theorem.
+
+<br><span style="color:blue;">
+リーマン・ロッホの定理の起源は、リーマン面上の有理型関数の存在を主張する「リーマンの存在定理」にまで遡ることができる。より深い洞察を与える古典的なリーマン・ロッホの定理は、コンパクト・リーマン面上における特定の関数空間の次元に焦点を当てている。具体的には、あらかじめ指定された点集合において、ある特定の位数の極を持つような関数からなる空間の次元を扱う。この定理は、リーマン面の種数と、指定された点における極の位数の総和を用いて、その次元を算出する公式として記述される。したがって、この定理は位相的な構造と解析的な概念を結びつけるものとなっている。この定理にはいくつかの変種や一般化が存在し、多くの発展や応用がなされてきた。その例として、高次元の複素空間に適用される「ヒルツェブルフ・リーマン・ロッホの定理」や、本稿でも触れることになる「グロタンディーク・リーマン・ロッホの定理」などが挙げられる。また、1963年に発見された「アティヤ＝シンガーの指数定理」も、リーマン・ロッホの定理の一般化の一つと見なされている。
+</span>
+</p><p>
+
+Speaking of Grothendieck, I cannot help but recall his involvement in a radical
+ecological movement, particularly through the environmental and political group Survivre
+et vivre, which he co-founded, his anti-war activism (this was at the time of the U.S.
+intervention in Vietnam), and his resignation from his professorship at IHES after
+discovering that the Institute was receiving funding from the Ministry of Defense.
+
+<br><span style="color:blue;">
+グロタンディークといえば、彼が急進的なエコロジー運動に関与していたことを想起せずにはいられない。とりわけ、彼が共同設立した環境・政治グループ「シュルヴィーヴル・エ・ヴィーヴル（Survivre et vivre）」を通じた活動や、反戦運動（当時は米国のベトナム介入の時期であった）、さらには、IHES（高等科学研究所）が国防省から資金提供を受けていることを知った際に、同研究所の教授職を辞任したという出来事が挙げられる。
+</span>
+</p><p>
+
+Grothendieck obtained a very general version of the Riemann–Roch theorem, formulated
+in the language of categories and functors, which generalizes the Riemann–Roch theorem
+for algebraic varieties of arbitrary dimension and defined over arbitrary ground fields.
+This was one of Grothendieck’s major discoveries. In his autobiographical work R´ecoltes
+et Semailles which we already mentioned [11], he writes: “The year 1957 is the one
+when I was led to extract the theme ‘Riemann–Roch’ (Grothendieck’s version) which
+overnight consecrated me as ‘great star’.” Grothendieck’s version of the Riemann–Roch
+theorem was the starting point of K-theory. In the section called La vision — ou douze
+th`emes pour une harmonie (The vision — or twelve themes for a harmony) of R´ecoltes et
+semailles, Grothendieck considers the theme he calls the Riemann–Roch–Grothendieck
+Yoga as one of the twelve themes which he describes as his “great ideas” (grandes id´ees).
+There is also a discrete Grothendieck–Riemann–Roch version, proved by Grothendieck
+and whose full version for general schemes remains an open research field rather than a
+theorem.
+
+<br><span style="color:blue;">
+グロタンディークは、圏と関手の言葉を用いて定式化される、極めて一般的な形のリーマン・ロッホの定理を導き出した。これは、任意の次元を持ち、任意の基礎体上で定義された代数多様体に対するリーマン・ロッホの定理を一般化するものである。これはグロタンディークの主要な発見の一つであった。すでに言及した自伝的著作『収穫と種まき』（Récoltes et Semailles）[11]の中で、彼は次のように記している。「1957年は、私が『リーマン・ロッホ』（グロタンディーク版）というテーマを抽出するに至った年であり、それによって私は一夜にして『偉大なスター』となったのである」。グロタンディーク版のリーマン・ロッホの定理は、K理論の出発点となった。『収穫と種まき』の「展望――あるいは調和のための12のテーマ（La vision — ou douze thèmes pour une harmonie）」と題された節において、グロタンディークは「リーマン・ロッホ・グロタンディーク・ヨガ（Riemann–Roch–Grothendieck Yoga）」と呼ぶテーマを、彼自身の「偉大なアイデア（grandes idées）」である12のテーマの一つとして挙げている。また、グロタンディークによって証明された「離散版グロタンディーク・リーマン・ロッホ」も存在するが、一般的なスキームに対するその完全な形については、定理として確立されているというよりは、むしろ現在も研究が続けられている分野である。
+</span>
+</p><p>
+
+I would like to conclude this article by quoting three passages from Grothendieck’s
+R´ecoltes et Semailles, <sup>18</sup> the work in which he presents his vision of what a mathematician
+is and what type of mathematician he himself belongs to. In doing so, he mentions at
+several places the name of Riemann, not only for his mathematical results, but also as
+the prototype of a mathematician, and for his way of understanding mathematics.
+
+<br><span style="color:blue;">
+本稿の締めくくりとして、グロタンディークの著作『収穫と種まき』（*Récoltes et Semailles*）<sup>18</sup>から3つの箇所を引用したい。この著作の中で、彼は数学者とはどのような存在か、そして自分自身はどのようなタイプの数学者に属するのかという、自身の見解を提示している。その中で彼は、リーマンの名を随所で挙げている。それは単にリーマンの数学的業績に言及するためだけでなく、数学者の原型として、また数学を捉える彼自身のあり方を示す存在として、リーマンに触れているのである。
+</span>
+</p><p style="padding-left:4em;">
+
+<sup>18</sup> The quotations from Grothendieck in this paragraph are taken from a text titled “A Stroll Through
+a Work, or The Child and the Mother,” which serves as an introductory essay to the entire R´ecoltes
+et Semailles, in which he reflects on his life and on his spiritual experience, sharing images of the
+landscapes of his internal world, of his vision of mathematics and of his ideas on the nature of discovery,
+and examining with a critical eye the scientific community of which he was part.
+
+<br><span style="color:blue;">
+本節で引用したグロタンディークの言葉は、『収穫と種まき（Récoltes et Semailles）』全編の序論的エッセイにあたる「ある著作をめぐる散策――あるいは子供と母」から採られたものである。この中で彼は、自身の人生や精神的体験を振り返り、内面世界の風景や数学に対する自身のヴィジョン、そして発見の本質に関する考えを披瀝するとともに、自身が身を置いていた科学界を批判的な眼差しで考察している。
+</span>
+</p><p>
+
+The first passage is extracted from §6.4 of this work, a section titled Dream and
+proof. Grothendieck describes there Riemann as the model of a young student who can
+understand what topology is. He writes:
+
+<br><span style="color:blue;">
+最初の箇所は、本書の第6.4節「夢と証明」から抜粋したものである。ここでグロタンディークは、トポロジーとは何かを理解しうる若い学生の模範として、リーマンを挙げている。彼は次のように記している。
+</span>
+</p><p style="padding-left:4em;">
+
+When I talk to students about the topology of a sphere, and the shapes that result
+from a sphere by adding handles, things that do not surprise young children but
+confuse them because they think they know what “math” is, the first spontaneous
+reaction I get is: “But that’s not math! Math, of course, is the Pythagorean theorem,
+the altitudes of a triangle, and quadratic polynomials . . . ” These students aren’t any
+dumber than you or me; they are reacting the same way that, from time immemorial
+right up to the present day, even all the mathematicians in the world have reacted,
+except for people like Pythagoras or Riemann and perhaps five or six others.
+
+<br><span style="color:blue;">
+私が学生たちに、球面のトポロジーや、球面に「取っ手」を付け加えることで生じる図形について話をすると――こうした話は幼い子供なら驚きもしないようなことだが、「数学とはこういうものだ」という思い込みがある学生たちを混乱させてしまう――、彼らから決まって返ってくる最初の反応は、「でも、それは数学じゃないですよ！数学といったら、ピタゴラスの定理とか、三角形の高さとか、二次多項式とか、そういうものでしょう……」というものだ。こうした学生たちが、私たちより劣っているわけではない。彼らの反応は、ピタゴラスやリーマン、それにあと数人（せいぜい5、6人といったところだろうか）の例外を除けば、太古の昔から今日に至るまで、世界中のあらゆる数学者が示してきた反応と、まったく同じものなのである。
+</span>
+</p><p>
+
+The second excerpt is taken from Section 2.5 of the same book, a section titled The
+heirs and the builder :
+
+<br><span style="color:blue;">
+2つ目の抜粋は、同書の第2.5節「相続人たちと建築者」から取られたものである。
+</span>
+</p><p style="padding-left:4em;">
+
+As for me, I feel I belong to the lineage of mathematicians whose spontaneous calling
+and joy is to constantly build new houses. Along the way, they cannot help but also
+invent and gradually shape all the tools, utensils, furniture, and instruments required
+— both to build the house from the foundation to the roofline, and to abundantly
+furnish the future kitchens and workshops, and to set up the house so that it is livable
+and comfortable. Yet, once everything is in place, down to the very last gutter and
+the very last stool, it is rare for the craftsman to linger long in these places, where
+every stone and every rafter bears the mark of the hand that worked and set it.
+His place is not in the tranquility of ready-made worlds, however welcoming and
+harmonious they may be, whether they were arranged by his own hands or by those
+of his predecessors. Other tasks are already calling him to new construction sites,
+driven by the imperious urge of needs that perhaps only he can clearly sense, or
+(even more often) by anticipating needs that only he can foresee. His place is out in
+the open air. He is a friend of the wind and does not fear working alone, for months
+and years — and, if necessary, for a lifetime — unless a welcome replacement comes
+to his aid. He has only two hands, like everyone else, of course, but two hands that
+at every moment instinctively know what they must do, that shrink from neither
+the heaviest tasks nor the most delicate ones, and that never tire of discovering and
+rediscovering those countless things that constantly call upon them to be known.
+Two hands are meagre, perhaps, for the world is infinite. They will never exhaust
+it! And yet, two hands are a great deal . . . I, who am not well-versed in history, if I
+were to name mathematicians in that tradition, the names that immediately come
+to mind are those of Galois and Riemann (in the last century) and that of Hilbert
+(at the beginning of the present century).
+
+<br><span style="color:blue;">
+私自身は、絶えず新しい「家」を建て続けることに天職を見出し、そこに喜びを感じる数学者たちの系譜に連なっているように思う。家を建てる過程で、彼らは必然的に、土台から屋根に至るまで家を築き上げるために必要なあらゆる道具や用具、家具、装置を発明し、それらを少しずつ形作っていくことになる。将来の台所や作業場を豊かに整え、その家が快適に暮らせる場所となるように設えるのである。しかし、雨どいの一つ、椅子の一つに至るまで、すべてが整ってしまうと、その職人がそこに長く留まることはまずない。そこには、石の一つひとつ、梁（はり）の一本一本に、それを作り、据え付けた者の手の跡が刻まれているというのに。彼が居るべき場所は、たとえそれがどれほど心地よく調和に満ちていようとも――それが自分自身の手によるものであれ、先人たちの手によるものであれ――すでに完成された世界の静寂の中ではない。彼を呼ぶのは、別の場所での新たな建設作業である。それは、彼にしか明確に感じ取れないような切実な必要性、あるいは（多くの場合そうであるように）彼にしか予見できないような必要性から生じる、抗いがたい衝動に駆られてのことだ。彼の居場所は、広々とした屋外にある。彼は風の友であり、たった一人で、数ヶ月、数年、あるいは必要とあらば生涯をかけて作業することをも恐れない（もちろん、誰か頼もしい後継者が現れて助けてくれるなら話は別だが）。彼の手は、他の誰とも同じく二本しかない。だが、その二本の手は、今何をすべきかを常に本能的に理解しており、どんなに重労働であれ、どんなに繊細な作業であれ、決して怯むことはない。そして、絶えず「知られること」を求めてくる無数の事象を発見し、再発見し続けることに、決して飽きることがないのだ。世界は無限であるから、二本の手など、あまりに心許ないものかもしれない。すべてを捉え尽くすことなど、到底できないだろう！ だがそれでも、二本の手というのは、実に大きなものなのだ……。歴史に詳しいわけではない私だが、この伝統に連なる数学者を挙げるとすれば、すぐに思い浮かぶのは、ガロアやリーマン（前世紀の人物）、そしてヒルベルト（今世紀初頭の人物）といった名前である。
+</span>
+</p><p>
+
+Finally, in Section 4.2.3 of the same book, in a paragraph titled The end of a secret,
+Grothendieck uses a poetic metaphor to describe the brilliance, purity, and immense
+creative potential he had discerned in one of his students, who immediately reminded
+him of Riemann.<sup>19</sup> He writes<sup>20</sup>:
+
+<br><span style="color:blue;">
+最後に、同書の4.2.3節、「秘密の終焉」と題された段落において、グロタンディークは詩的な比喩を用い、ある学生に見出した輝き、純粋さ、そして途方もない創造の可能性について描写している。その学生の姿に、彼は即座にリーマンを重ね合わせたのである。<sup>19</sup> 彼は次のように記している<sup>20</sup>。
+</span>
+</p><p style="padding-left:4em;">
+
+I had the privilege of witnessing the first blossoming of a child’s enthusiasm, carrying
+the promise of a vast unfolding. The blossoming I had in mind is the fruit of
+innocence, eager for knowledge and always ready to delight in the beauty of things
+both small and great in this inexhaustible world, or in a particular part of that
+world (such as the vast world of mathematics . . . ). He alone possesses the power
+of profound renewal, whether it be the renewal of the self or that of knowledge of
+the things of this world. It is this power that, it seems to me, found its fullest
+realization in the modest figure of Riemann. This true fulfillment is foreign to
+contempt: contempt for others (those we feel are far beneath us . . . ), or for things
+too “small” or too obvious for us to deign to take an interest in, or for those we
+deem to fall short of our legitimate expectations; or even contempt for a certain
+dream, perhaps, which speaks to us insistently of the things one professes to love.
+It is foreign to contempt, just as it is foreign to the concept that fuels it.
+
+<br><span style="color:blue;">
+私は、子供の熱意が初めて花開く瞬間を目撃するという幸運に恵まれた。それは、未来の大きな展開を予感させるものだった。ここで言う「花開く」とは、純真さから生まれる果実である。それは知識を渇望し、この尽きることのない世界――あるいは、その世界の中の特定の領域（例えば、数学という広大な世界など）――に存在する、大小さまざまな事物の美しさに、いつでも心から喜びを見出せるような純真さだ。こうした純真さだけが、自己の刷新であれ、世界に関する知識の刷新であれ、物事を根底から新しくする力を秘めている。リーマンという控えめな人物の姿の中にこそ、この力が最も十全に発揮されていたのではないだろうか。こうした真の充実したあり方には、「軽蔑」という感情は入り込む余地がない。他者に対する軽蔑（自分よりはるかに劣っていると感じる人々に対して……）、あるいは、あまりに「些細」すぎたり、あまりに当たり前すぎたりして関心を向ける価値すらないと思われる事柄に対する軽蔑、あるいは、自分たちが当然抱く期待に届かないと見なされる対象に対する軽蔑。さらには、自分が愛していると公言するものについて絶えず語りかけてくるような、ある種の「夢」に対する軽蔑でさえも、そこには存在しない。この真のあり方は、軽蔑とは無縁である。そして、軽蔑という感情をかき立てるような考え方とも、また無縁なのである。
+</span>
+</p><p style="padding-left:4em;">
+
+<sup>19</sup> Grothendieck is talking here about his student Pierre Deligne
+
+<br><span style="color:blue;">
+グロタンディークはここで、自身の教え子であるピエール・ドリーニュについて語っている。
+</span>
+</p><p style="padding-left:4em;">
+
+<sup>20</sup> Since there are several versions of R´ecoltes et Semailles on the internet, which are sometimes
+different in length, let me give the address of the link I am using here: https://webusers.imjprg.fr/ leila.schneps/grothendieckcircle/RetSbis.pdf
+
+<br><span style="color:blue;">
+インターネット上には『Récoltes et Semailles』の版がいくつか存在し、その長さも異なる場合があるため、ここで私が参照しているリンク先のアドレスを記しておく：https://webusers.imjprg.fr/leila.schneps/grothendieckcircle/RetSbis.pdf
+</span>
+</p>
+
+<h2>Acknowledgements. <span style="color:blue;">謝辞</span></h2>
+
+<p>
+I am thankful to S. G. Dani, Yi Huang, Ken’ichi Ohshika, Vijay
+Pathak and Martina Raffo for corrections and suggestions on a first version of this paper.
+Thanks are also due to S. G. Dani who asked me to write a paper on Riemann for the
+Bulletin of the Indian Mathematics Consortium.
+
+<br><span style="color:blue;">
+本稿の初稿に対し、訂正や助言をくださったS. G. Dani氏、Yi Huang氏、大鹿健一氏、Vijay Pathak氏、およびMartina Raffo氏に感謝いたします。また、インド数学コンソーシアム（Indian Mathematics Consortium）の会報（Bulletin）のためにリーマンに関する論文を執筆するよう私に依頼してくださったS. G. Dani氏にも、併せて感謝申し上げます。
+</span>
+</p>
+
+<h2>References <span style="color:blue;">参考文献</span></h2>
+
+<p>
+<div class="styleRef">
+<ul><li>
+[1] L. V. Ahlfors, Development of the theory of conformal mapping and Riemann
+surfaces through a century. Ann. Math. Stud. 30 (1953), p. 3-13.
+
+</li><br><li>
+
+[2] P. Appell and E. Goursat, Th´eorie des fonctions alg´ebriques et de leurs int´egrales : ´
+Etude des fonctions analytiques sur une surface de Riemann, Paris, Gauthier- ´
+Villars, 1895.
+
+</li><br><li>
+
+[3] L. Boi, Le concept de vari´et´e et la nouvelle g´eom´etrie de l’espace dans la pens´ee de
+Bernhard Riemann. L’´emergence d’une nouvelle vision des math´ematiques et de ses
+rapports avec les sciences fondamentales. Arch. Int. Hist. Sci. 45, No. 134, 82-128
+(1995).
+
+</li><br><li>
+
+[4] N. Bourbaki, El´ements d’histoire des math´ematiques, First edition 1960, reprint, ´
+1974, Hermann, Paris, Reprint, Masson, 1984, Paris, New edition, Springer, 2007.
+
+</li><br><li>
+
+[5] D. Christodoulou, The Mathematical Thought of Archimedes and Apollonius, In:
+Nisyros 2025: Essays in Geometry, History and Philosophy, ed. A. Papadopoulos
+and S. Yamada, World Scientific, to appear in 2027.
+
+</li><br><li>
+
+[6] A. Connes, The Riemann hypothesis: past, present and a letter through time,
+arXiv:2602.04022v1
+
+</li><br><li>
+
+[7] L. Euler, Introductio in analysin infinitorum. M.-M. Bousquet & Soc., Lausanne,
+1748. 2 vols. Euler’s Opera Omnia, Series 1, Volume 8, p.1-392, Vol. 9, p.1-402.
+English translation, Introduction to Analysis of the Infinite, transl. by John D.
+Blanton, Springer Verlag (1988).
+23
+
+</li><br><li>
+
+[8] J. Fourier, Th´eorie analytique de la chaleur, Firmin Didot, Paris, 1822, English
+translation by Alexander Freeman, The Analytical Theory of Heat, Cambridge
+University Press, 1878.
+
+</li><br><li>
+
+[9] C. F. Gauss, Allgemeine Aufl¨osung der Aufgabe: die Theile einer gegebnen
+Fl¨ache auf einer andern gegebnen Fl¨ache so abzubilden, daß die Abbildung dem
+Abgebildeten in den kleinsten Theilen ¨ahnlich wird, Astronom. Abh. (Schumacher
+ed.), 3 (1825), 1-30. Also in Gauss’s Werke, vol. IV, 189-216.
+
+</li><br><li>
+
+[10] J. Gray, Riemann on Geometry, Physics, and Philosophy: Some Remarks, In: From
+Riemann to differential geometry and relativity, L. Ji, A. Papadopoulos and S.
+Yamada, ed., Berlin: Springer, 2017, p. 97-110.
+
+</li><br><li>
+
+[11] A. Grothendieck, R´ecoltes et semailles: R´eflexions et t´emoignage sur un pass´e de
+math´ematicien, 2 volulmes, Gallimard, Paris, 2022,. Several other versions exist.
+
+</li><br><li>
+
+[12] L. Ji, A. Papadopoulos and S. Yamada (ed.) From Riemann to differential geometry
+and relativity, Berlin: Springer, 647 p., 2017.
+
+</li><br><li>
+
+[13] F. Klein, Riemann and his significance for the development of modern mathematics.
+Bull. Amer. Math. Soc. 1 (1895) No. 5, p. 165-180.
+
+</li><br><li>
+
+[14] F. Klein, Vorlesungen Uber die Entwicklung der Mathematik im19. Jahrhundert, ¨
+2 volumes, Julius Springer, Berlin, 1926. English translation by M. Ackermann:
+Development of mathematics in the 19th century, Math. Sci. Press, Brookline,
+Mass., 1979.
+
+</li><br><li>
+
+[15] F. Klein, Riemann und seine Bedeutung f¨ur die Entwicklung der modernen
+Mathematik, in F. Klein, Gesammelte mathematische Abhandlungen, Berlin:
+Springer-Verlag, 1923 (reprinted 1973), 3: 482-497. From an address delivered at the
+general session of the Versammlung Deutscher Naturforscher und Artzte (Vienna,
+September 27, 1894). English translation: Riemann and his significance for the
+development of modern mathematics. Bull. Amer. Math. Soc. 1 (1895) No. 5, 165-
+
+</li><br><li>
+.
+[16] J.C. Maxwell, On a method of making a direct comparison of electrostatic with
+electromagnetic force. Phil. Trans. 158 (1868), p. 643-657.
+
+</li><br><li>
+
+[17] E. Neuenschwander, Lettres de Bernhard Riemann `a sa famille, Cahiers du
+s´eminaire d’histoire des math´ematiques, 1re s´erie, t. (1981), p. 85-131
+
+</li><br><li>
+
+[18] K. Ohshika, The origin of the notion of manifold: Riemann’s Habilitations vortrag
+onward, In: From Riemann to differential geometry and relativity, L. Ji, A.
+Papadopoulos and S. Yamada, ed., Berlin: Springer, 2017, p. 295-308.
+
+</li><br><li>
+
+[19] A. Papadopoulos (ed.), Ren´e Thom, Portrait math´ematique et philosophique,
+CNRS Editions, 2018, 460 pages. ´
+
+</li><br><li>
+
+[20] A. Papadopoulos, Looking Backward: From Euler to Riemann, In: From Riemann
+to differential geometry and relativity, L. Ji, A. Papadopoulos and S. Yamada, ed.,
+Berlin: Springer, 2017, p. 1-93.
+
+</li><br><li>
+
+[21] E. Picard, G. Simart, Th´eorie des fonctions alg´ebriques de deux variables ´
+ind´ependantes, 2 vol. (Gauthier-Villars, Paris, 1897-1906) (Reprinted in one volume,
+Chelsea Publishing Co., Bronx, N.Y., 1971).
+
+</li><br><li>
+
+[22] A. Plotnitsky, Comprehending the connection of things: Bernhard Riemann and
+the architecture of mathematical concepts. In: In: From Riemann to differential
+geometry and relativity, L. Ji, A. Papadopoulos and S. Yamada, ed., Berlin:
+Springer, 2017, p. 329-363.
+
+</li><br><li>
+
+[23] A. Plotnitsky, “All the resources of pure mathematics”: Mathematical physics, and
+mathematics against physics, In: L. Funar and A. Papadopoulos (ed.), Essays on
+topology. Dedicated to Valentin Po´enaru. Springer Nature, Cham (2025), p. 505-
+576.
+
+</li><br><li>
+
+[24] A. Plotnitsky, “That which a minority construct”: Abelian mathematics in Abel,
+Galois, Noether, and Grothendieck, Handbook of the History and Philosophy of
+Mathematical Practice, ed. Bharath Sriraman, Springer, 2024, p 749-799,
+
+</li><br><li>
+
+[25] A. Plotnitsky, Continuity and discontinuity in, and between, mathematics and
+physics, In: A. Papadopoulos (ed.), Essays in geometry. Dedicated to Norbert
+A’Campo. Berlin: European Mathematical Society. IRMA Lect. Math. Theor. Phys.
+34 (2023), p. 883-948.
+
+</li><br><li>
+
+[26] A. Plotnitsky, Mathematical Practice as Philosophy, with Galois,Riemann,and
+Grothendieck, In: Handbook of the History and Philosophy of Mathematical
+Practice, ed. Bharath Sriraman, Springer Nature, Cham, p. 701-747 (2024).
+
+</li><br><li>
+
+[27] R. Rashed and A. Papadopoulos, Menelaus’ Spherics: Early Translation and alM¯ah¯an¯ı/al-Haraw¯ı’s Version: Critical edition of Menelaus’ Spherics from the Arabic
+manuscripts, with historical and mathematical commentaries, De Gruyter, Series:
+Scientia Graeco-Arabica, 21, 2017, 890 pages.
+
+</li><br><li>
+
+[28] B. Riemann, K. Hattendorff, Schwere, Elektrizit¨at und Magnetismus,
+Hannover,Carl R¨umpler, 1876 (Nachdruck VDM, M¨uller, Saarbr¨ucken, 2006)
+
+</li><br><li>
+
+[29] B. Riemann, Grundlagen f¨ur eine allgemeine Theorie der Functionen einer
+ver¨anderlichen complexen Gr¨osse, G¨ottingen, 1851.
+
+</li><br><li>
+
+[30] B. Riemann, Theorie der Abel’schen Functionen. J. f¨ur die Reine und Angew. Math.
+54, 115-155 (1857). Reprinted in his Gesammelte mathematische Werke [32] p. 88-
+144
+
+</li><br><li>
+
+[31] B. Riemann, Uber die Darstellbarkeit einer Function durch eine trigonometrische ¨
+Reihe. Aus dem dreizehnten Bande der Abhandlungen der K¨oniglichen Gesellschaft
+derWissenschaften zu G¨ottingen, 1867.
+
+</li><br><li>
+
+[32] B. Riemann, Gesammelte mathematische Werke, wissenschaftlicher Nachlass
+und Nachtr¨age. Nach derAusgabe vonHeinrichWeber und Richard Dedekind
+neu herausgegeben von Raghavan Narasimhan. (Collected mathematical works,
+scientific posthumous works and supplements. According to the edition by H. Weber
+and R. Dedekind newly edited by R. Narasimhan). Teubner Verlagsgesellschaft,
+Leipzig, 1862; Springer-Verlag, Berlin (1990)
+
+</li><br><li>
+
+[33] B. Riemann, Uber die Hypothesen, welche der Geometrie zu Grunde liegen, ¨
+published by R. Dedekind, after Riemann’s death, in Abhandlungen der K¨oniglichen
+Gesellschaft der Wissenschaften zu G¨ottingen, Vol. 13, 1867. English translation,
+On the Hypotheses which lie at the Bases of Geometry, by W. K. Clifford, in Nature
+vol. VIII (1873), No. 183-184, p. 14–17 and 36-37.
+
+</li><br><li>
+
+[34] B. Riemann, Anzeige: Beitr¨age zur Theorie der durch die Gauss’sche Reihe
+F(α, β, γ, x) darstellbaren Functionen, G¨ottinger Nachrichten, 1857, Nr. 1.
+
+</li><br><li>
+
+[35] B. Riemann, Beitr¨age zur Theorie der durch die Gauss’sche Reihe F(α, β, γ, x)
+darstellbaren Functionen. Aus dem siebenten Band der Abhandlungen der
+K¨oniglichen Gesellschaft der Wissenschaften zu G¨ottingen (1857), p. 3-32
+
+</li><br><li>
+
+[36] B. Riemann, Ein Beitrag zur Elektrodynamik, Ann. Phys. 131, 237-43 (1867).
+English translation: A contribution to electrodynamics, Phil. Mag., ser. 4, 35 (1867),
+p. 368-372.
+
+</li><br><li>
+
+[37] B. Riemann, Uber die Anzahl der Primzahlen unter einer gegebenen Gr¨osse, ¨
+Monatsberichte der Berliner Akademie, November 1859, p. 671-680, Gesammelte
+mathematische Werke, p. 145-153.
+
+</li><br><li>
+
+[38] B. Riemann: The Riemann letters at the Prussian cultural archive, translated by
+R. Gallagher and M. Weissbach, mimeographed notes, 1981
+
+</li><br><li>
+
+[39] D. E. Rowe, Did Gauss mentor Riemann? Notices of the AMS, Vol. 73, No. 2, 2026,
+p. 130-139.
+
+</li><br><li>
+
+[40] A. Weil, Riemann, Betti and the birth of topology, Archive for History of Exact
+Sciences, Vol. 20, issue 2, 1979, p. 91-96.
+
+</li><br><li>
+
+[41] A. Weil, Œuvres Scientifiques — Collected Papers, 3 volumes, Springer Collected
+Works in Mathematics, Springer-Verlag, Berlin, Heidelberg, 2009.
+
+</li><br><li>
+
+[42] A. Weil, Sur les fonctions ζ d’un corps de fonctions alg´ebriques. Comptes Rendus
+de l’Acad´emie des Sciences de Paris, vol. 210, 1940, p. 692-695.
+
+</li><br><li>
+
+[43] A. Weil, On the Riemann hypothesis in function fields, Proceedings of the National
+Academy of Sciences of the USA, vol. 27, no. 7, 1941, p. 345–347.
+
+</li><br><li>
+
+[44] A. Weil, Foundations of Algebraic Geometry. American Mathematical Society
+Colloquium Publications, vol. 29, 1946.
+
+</li><br><li>
+
+[45] A. Weil, Sur les courbes alg´ebriques et les vari´et´es qui s’en d´eduisent, Actualit´es
+Scientifiques et Industrielles, No. 1041, Publications de l’Institut de Math´ematiques
+de l’Universit´e de Strasbourg, VII. Paris, Hermann et Cie, 1948.
+
+</li><br><li>
+
+[46] A. Weil, Œuvres Scientifiques — Collected Papers, Volume I (1926-1951), SpringerVerlag, 1980 and later editions.
+
+</li><br><li>
+
+[47] A. Weil, Interview by Michel Demazure and Martin Andler, Gazette des
+math´ematiciens, no. 50, october 1991.
+
+</li><br><li>
+
+[48] A. Weil, Souvenirs d’apprentissage, 1991. English translation, The apprenticeship
+of a mathematician, Basel-Boston-Berlin: Birkh¨auser-Verlag, 1992.
+
+</li><br><li>
+
+[49] S. Weil, Complete works, Paris, Gallimard, 16 volumes, 1988-2019, further volumes
+to appear.
+
+</li><br><li>
+
+[50] H.Weyl, Die Idee der Riemannschen Fl¨ache. B.G. Teubner, Leipzig, 1913. English
+translation: by G.R. MacLane, The concept of a Riemann surface, Addison-Wesley,
+1955.
+
+</li><br><li>
+
+[51] H. Weyl, Raum · Zeit · Materie: Vorlesungen ¨uber allgemeine Relativit¨atstheorie,
+Springer, Berlin 1918, English translation: Space—Time—Matter, translated by
+Henry L. Brose, London, Methuen and Co., Ltd., 1922.
+</li></ul></div>
+<p>
+
+<h2>Authors’ address:</h2>
+
+<p>
+Athanase Papadopoulos, Institut de Recherche Math´ematique Avanc´ee (Universit´e de
+Strasbourg et CNRS), 7 rue Ren´e Descartes, 67084 Strasbourg Cedex France.
+email: papadop@math.unistra.fr
+
+</p>
+    </body>
+</html>
