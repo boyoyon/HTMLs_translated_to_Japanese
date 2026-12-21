@@ -1,0 +1,1461 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        <meta charset="utf-8" />
+        <title>生成AI</title>
+        <style type="text/css">
+            p
+            {
+                padding-left: 2em;
+            }
+           .margin-abstract {
+               margin-left: 60px; /* 左マージンを広くする */
+               margin-right: 60px; /* 右マージンを広くする */
+           }
+        </style>
+    <style>
+        .styleRef { 
+            text-indent: -40px; /* 最初の行の字下げを逆方向に */
+            margin-left: 10px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+    <style>
+        .styleBullet { 
+            text-indent: -20px; /* 最初の行の字下げを逆方向に */
+            margin-left: 30px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+<style>
+.container {
+  display: flex;
+  flex-wrap: wrap;
+}
+.column {
+  flex: 0.50%; /* 幅を50%に設定して2列に */
+  box-sizing: border-box;
+  padding: 10px;
+}
+</style>
+
+    </head>
+    <body>
+        <h1><center>Generative Artificial Intelligence<br><span style="color:blue;">生成AI</span></center></h1>
+
+<strong>Raphaël Millière</strong><br>
+University of Oxford<br>
+<br>
+<strong>Cameron Buckner</strong><br>
+University of Florida
+
+<h2>References　<span style="color:blue;">参考文献</span></h2>
+
+
+<p>
+<div class="styleRef">
+<ul><li>
+Adamczewski, T., Owen, D., Rein, D., Brand, F., Edkins, G., Hart, A., &
+O’Connell, D. (2026). MirrorCode: AI can rebuild entire programs from
+behavior alone. arXiv. (arXiv:2606.30182v2, July 17, 2026)
+doi: 10.48550/arXiv.2606.30182
+
+<br><span style="color:blue;">『MirrorCode：AIは、挙動のみからプログラム全体を再構築できる。』 (2026)</span>
+</li><br><li>
+
+Alain, G., & Bengio, Y. (2017). Understanding intermediate layers using
+linear classifier probes. In 5th International Conference on Learning
+Representations, ICLR 2017, Toulon, France, April 24–26, 2017, Workshop
+Track Proceedings. OpenReview.net.
+
+<br><span style="color:blue;">『線形分類器プローブを用いた中間層の理解』 (2017)</span>
+</li><br><li>
+
+Alpöge, L., & Furman, R. (2026). More than two thirds of the zeta zeros are
+simple and on the critical line. arXiv. (arXiv:2608.13637v2, August 19,
+2026; arXiv comment: “21 pages. Proof discovered autonomously by
+Claude (Anthropic); verified and communicated by the listed authors.
+See §1 for provenance. Lean formalization available”)
+doi: 10.48550/arXiv.2608.13637
+
+<br><span style="color:blue;">『ゼータ関数の零点の3分の2以上は単一零点であり、かつ臨界線上にある』 (2026)</span>
+</li><br><li>
+
+Andrews, K., Birch, J., & Sebo, J. (2025). Evaluating animal consciousness.
+Science, 387(6736), 822–824. doi: 10.1126/science.adp4990
+
+<br><span style="color:blue;">『動物の意識を評価する』 (2025)</span>
+</li><br><li>
+
+Ansuini, A., Laio, A., Macke, J. H., & Zoccolan, D. (2019). Intrinsic
+dimension of data representations in deep neural networks. In Advances
+in neural information processing systems (Vol. 32).
+
+<br><span style="color:blue;">『深層ニューラルネットワークにおけるデータ表現の固有次元』 (2019)</span>
+</li><br><li>
+
+Askell, A., Bai, Y., Chen, A., Drain, D., Ganguli, D., Henighan, T., ... Kaplan,
+J. (2021). A General Language Assistant as a Laboratory for Alignment
+(No. arXiv:2112.00861). arXiv. doi: 10.48550/arXiv.2112.00861
+
+<br><span style="color:blue;">『アライメントの実験場としての汎用言語アシスタント』 (2021)</span>
+</li><br><li>
+
+Baars, B. J. (1988). A Cognitive Theory of Consciousness. Cambridge
+University Press.
+
+<br><span style="color:blue;">『意識の認知理論』 (1988)</span>
+</li><br><li>
+
+Balestriero, R., Pesenti, J., & LeCun, Y. (2021). Learning in High Dimension
+Always Amounts to Extrapolation (No. arXiv:2110.09485). arXiv.
+doi: 10.48550/arXiv.2110.09485
+
+<br><span style="color:blue;">『高次元における学習は常に外挿に帰着する』 (2021)</span>
+</li><br><li>
+
+Beckers, S., & Halpern, J. Y. (2019). Abstracting causal models. In
+Proceedings of the AAAI conference on artificial intelligence (Vol. 33,
+pp. 2678–2685). doi: 10.1609/aaai.v33i01.33012678
+
+<br><span style="color:blue;">『因果モデルの抽象化』 (2019)</span>
+</li><br><li>
+
+Belinkov, Y. (2022). Probing Classifiers: Promises, Shortcomings, and
+Advances. Computational Linguistics, 48(1), 207–219.
+doi: 10.1162/coli_a_00422
+
+<br><span style="color:blue;">『プロービング分類器：可能性、欠点、そして進展』 (2022)</span>
+</li><br><li>
+
+Bender, E. M., Gebru, T., McMillan-Major, A., & Shmitchell, S. (2021). On
+the Dangers of Stochastic Parrots: Can Language Models Be Too Big?
+In Proceedings of the 2021 ACM Conference on Fairness, Accountability,
+and Transparency (pp. 610–623). New York, NY, USA: Association for
+Computing Machinery. doi: 10.1145/3442188.3445922
+
+<br><span style="color:blue;">『「確率的オウム」の危険性について：言語モデルは巨大化しすぎうるか？』 (2021)</span>
+</li><br><li>
+
+Bender, E. M., & Koller, A. (2020). Climbing towards NLU: On Meaning,
+Form, and Understanding in the Age of Data. In Proceedings of the
+58th Annual Meeting of the Association for Computational Linguistics
+(pp. 5185–5198). Online: Association for Computational Linguistics.
+doi: 10.18653/v1/2020.acl-main.463
+
+<br><span style="color:blue;">『NLU（自然言語理解）への歩み：データ時代における意味、形式、そして理解について』 (2020)</span>
+</li><br><li>
+
+Bengio, Y., Ducharme, R., Vincent, P., & Jauvin, C. (2003). A Neural
+Probabilistic Language Model. Journal of Machine Learning Research,
+3, 1137–1155.
+
+<br><span style="color:blue;">『ニューラル確率言語モデル』 (2003)</span>
+</li><br><li>
+
+Birch, J. (2024). The edge of sentience: Risk and precaution in humans, other
+animals, and AI. Oxford: Oxford University Press.
+doi: 10.1093/9780191966729.001.0001
+
+<br><span style="color:blue;">『感覚の境界：人間、他の動物、そしてAIにおけるリスクと予防原則』 (2024)</span>
+</li><br><li>
+
+Block, N. (1981). Psychologism and Behaviorism. The Philosophical Review,
+90(1), 5–43. doi: 10.2307/2184371
+
+<br><span style="color:blue;">『心理主義と行動主義』 (1981)</span>
+</li><br><li>
+
+Block, N. (1986). Advertisement for a Semantics for Psychology. Midwest
+Studies in Philosophy, 10, 615–678.
+doi: 10.1111/j.1475-4975.1987.tb00558.x
+
+<br><span style="color:blue;">『心理学のための意味論の提唱』 (1986)</span>
+</li><br><li>
+
+Block, N. (2026). Can only meat machines be conscious? Trends in Cognitive
+Sciences, 30(4), 298–308. doi: 10.1016/j.tics.2025.08.009
+
+<br><span style="color:blue;">『「肉体という機械」だけが意識を持ち得るのか？』 (2026)</span>
+</li><br><li>
+
+Boghossian, P. (2014). What is inference? Philosophical Studies, 169(1), 1–18.
+doi: 10.1007/s11098-012-9903-x
+
+<br><span style="color:blue;">『推論とは何か？』 (2014)</span>
+</li><br><li>
+
+Bonnasse-Gahot, L. (2022). Interpolation, extrapolation, and local
+generalization in common neural networks (No. arXiv:2207.08648). arXiv.
+doi: 10.48550/arXiv.2207.08648
+
+<br><span style="color:blue;">『一般的なニューラルネットワークにおける補間、外挿、および局所的な汎化』 (2022)</span>
+</li><br><li>
+
+Borg, E. (2026). LLMs, Turing tests and Chinese rooms: The prospects for
+meaning in large language models. Inquiry, 69(6), 2807–2837.
+doi: 10.1080/0020174X.2024.2446241
+
+<br><span style="color:blue;">『大規模言語モデル（LLM）、チューリング・テスト、そして「中国語の部屋」：大規模言語モデルにおける「意味」の展望』 (2026)</span>
+</li><br><li>
+
+Bricken, T., Templeton, A., Batson, J., Chen, B., Jermyn, A., Conerly,
+T., ... Olah, C. (2023). Towards monosemanticity: Decomposing
+language models with dictionary learning. Transformer Circuits
+Thread. Retrieved from https://transformer-circuits.pub/2023/
+monosemantic-features/index.html
+
+<br><span style="color:blue;">『単一意味性（Monosemanticity）の実現に向けて：辞書学習を用いた言語モデルの分解』 (2023)</span>
+</li><br><li>
+
+Brown, R., Lau, H., & LeDoux, J. E. (2019). Understanding the Higher-Order
+Approach to Consciousness. Trends in Cognitive Sciences, 23(9), 754–768.
+doi: 10.1016/j.tics.2019.06.009
+
+<br><span style="color:blue;">『意識に対する高次アプローチの理解』 (2019)</span>
+</li><br><li>
+
+Brown, T. B., Mann, B., Ryder, N., Subbiah, M., Kaplan, J., Dhariwal,
+P., ... Amodei, D. (2020). Language Models are Few-Shot Learners.
+In H. Larochelle, M. Ranzato, R. Hadsell, M. F. Balcan, & H. Lin
+(Eds.), Advances in Neural Information Processing Systems (Vol. 33,
+pp. 1877–1901). Curran Associates, Inc. Retrieved from
+https://proceedings.neurips.cc/paper_files/paper/2020/hash/
+1457c0d6bfcb4967418bfb8ac142f64a-Abstract.html
+
+<br><span style="color:blue;">『言語モデルは少数の例から学習する』 (2020)</span>
+</li><br><li>
+
+Buckner, C. (2019a). Deep learning: A philosophical introduction. Philosophy
+Compass, 14(10), e12625. doi: 10.1111/phc3.12625
+
+<br><span style="color:blue;">『ディープラーニング：哲学的な入門』 (2019)</span>
+</li><br><li>
+
+Buckner, C. (2019b). Rational Inference: The Lowest Bounds. Philosophy and
+Phenomenological Research, 98(3), 697–724. doi: 10.1111/phpr.12455
+
+<br><span style="color:blue;">『合理的推論：下限』 (2019)</span>
+</li><br><li>
+
+Buckner, C. (2022). A Forward-Looking Theory of Content. Ergo an Open
+Access Journal of Philosophy, 8, 37. doi: 10.3998/ergo.2238
+
+<br><span style="color:blue;">『未来を見据えた内容理論』 (2022)</span>
+</li><br><li>
+
+Buckner, C., & Kumar, A. K. (in press). Second Thoughts about
+Chains-of-Thought: Self-Talk, Transparency, and Artificial Reason.
+Philosophical Issues.
+
+<br><span style="color:blue;">『思考の連鎖（Chains-of-Thought）」に関する再考：自己対話、透明性、そして人工的な推論』 (出版予定)</span>
+</li><br><li>
+
+Butlin, P. (2023). Sharing Our Concepts with Machines. Erkenntnis, 88(7),
+3079–3095. doi: 10.1007/s10670-021-00491-w
+
+<br><span style="color:blue;">『機械と概念を共有する』 (2023)</span>
+</li><br><li>
+
+Butlin, P. (2026). The agency in language agents. Inquiry, 69(6), 2838–2858.
+doi: 10.1080/0020174X.2024.2439995
+
+<br><span style="color:blue;">『言語エージェントにおける主体性』 (2026)</span>
+</li><br><li>
+
+Butlin, P., Long, R., Bayne, T., Bengio, Y., Birch, J., Chalmers, D., ...
+VanRullen, R. (2026). Identifying indicators of consciousness in AI
+systems. Trends in Cognitive Sciences, 30(6), 488–501.
+doi: 10.1016/j.tics.2025.10.011
+
+<br><span style="color:blue;">『AIシステムにおける意識の指標の特定』 (2026)</span>
+</li><br><li>
+
+Butlin, P., Long, R., Elmoznino, E., Bengio, Y., Birch, J., Constant, A., ...
+VanRullen, R. (2023). Consciousness in Artificial Intelligence: Insights from
+the Science of Consciousness (No. arXiv:2308.08708). arXiv.
+doi: 10.48550/arXiv.2308.08708
+
+<br><span style="color:blue;">『人工知能における意識：意識の科学からの洞察』 (2023)
+</li><br><li>
+
+Cao, R. (2022). Multiple realizability and the spirit of functionalism.
+Synthese, 200(6), 506. doi: 10.1007/s11229-022-03524-1
+
+<br><span style="color:blue;">『多重実現可能性と機能主義の精神』 (2022)</span>
+</li><br><li>
+
+Carlini, N., Ippolito, D., Jagielski, M., Lee, K., Tramèr, F., & Zhang, C. (2023).
+Quantifying Memorization Across Neural Language Models. In The
+Eleventh International Conference on Learning Representations, ICLR 2023,
+Kigali, Rwanda, May 1–5, 2023. OpenReview.net.
+
+<br><span style="color:blue;">『ニューラル言語モデルにおける記憶の定量化』 (2023)</span>
+</li><br><li>
+
+Chalmers, D. J. (1995). Absent Qualia, Fading Qualia, Dancing Qualia. In
+T. Metzinger (Ed.), Conscious Experience (pp. 309–328). Paderborn:
+Ferdinand Schöningh.
+
+<br><span style="color:blue;">『不在クオリア、消失クオリア、舞い踊るクオリア』 (1995)</span>
+</li><br><li>
+
+Chalmers, D. J. (1996). Does a rock implement every finite-state automaton?
+Synthese, 108(3), 309–333. doi: 10.1007/bf00413692
+
+<br><span style="color:blue;">『岩はあらゆる有限状態オートマトンを実装できるか？』 (1996)</span>
+</li><br><li>
+
+Chalmers, D. J. (2023). Could a Large Language Model be Conscious? Boston
+Review. Retrieved from https://www.bostonreview.net/articles/
+could-a-large-language-model-be-conscious/ (arXiv:2303.07103)
+
+<br><span style="color:blue;">『大規模言語モデルは意識を持つことができるか？』 (2023)</span>
+</li><br><li>
+
+Chalmers, D. J. (2025). Propositional Interpretability in Artificial Intelligence
+(No. arXiv:2501.15740). arXiv. doi: 10.48550/arXiv.2501.15740
+
+<br><span style="color:blue;">『人工知能における命題解釈可能性』 (2025)</span>
+</li><br><li>
+
+Chalmers, D. J. (2026). Is the Jacobian space a global workspace? PhilArchive.
+Retrieved from https://philarchive.org/rec/CHAITJ-2 (Unpublished
+manuscript, version 1, 14 August 2026)
+
+<br><span style="color:blue;">『ヤコビ空間はグローバルワークスペースか？』 (2026)</span>
+</li><br><li>
+
+Chen, Y., Benton, J., Radhakrishnan, A., Uesato, J., Denison, C., Schulman,
+J., ... Perez, E. (2025). Reasoning models don’t always say what they
+think. arXiv. (arXiv:2505.05410) doi: 10.48550/arXiv.2505.05410
+
+<br><span style="color:blue;">『推論モデルは必ずしも自分の考えをそのまま表現するとは限らない』 (2025)</span>
+</li><br><li>
+
+Cho, K., van Merriënboer, B., Gulcehre, C., Bahdanau, D., Bougares, F.,
+Schwenk, H., & Bengio, Y. (2014). Learning Phrase Representations
+using RNN Encoder–Decoder for Statistical Machine Translation. In
+A. Moschitti, B. Pang, & W. Daelemans (Eds.), Proceedings of the 2014
+Conference on Empirical Methods in Natural Language Processing (EMNLP)
+(pp. 1724–1734). Doha, Qatar: Association for Computational Linguistics.
+doi: 10.3115/v1/D14-1179
+
+<br><span style="color:blue;">『統計的機械翻訳のためのRNNエンコーダー・デコーダーを用いたフレーズ表現の学習』 (2014)</span>
+</li><br><li>
+
+Chollet, F. (2019). On the Measure of Intelligence (No. arXiv:1911.01547).
+arXiv. doi: 10.48550/arXiv.1911.01547
+
+<br><span style="color:blue;">『知能の尺度について』 (2019)</span>
+</li><br><li>
+
+Chomsky, N. (1965). Aspects of the Theory of Syntax. Cambridge, MA: MIT
+Press.
+
+<br><span style="color:blue;">『統辞理論の諸相』 (1965)</span>
+</li><br><li>
+
+Christiano, P. F., Leike, J., Brown, T. B., Martic, M., Legg, S., & Amodei,
+D. (2017). Deep Reinforcement Learning from Human Preferences. In
+Advances in Neural Information Processing Systems (Vol. 30). Curran
+Associates, Inc.
+
+<br><span style="color:blue;">『人間の選好に基づく深層強化学習』 (2017)</span>
+</li><br><li>
+
+Coelho Mollo, D., & Millière, R. (2026). The Vector Grounding Problem.
+Philosophy and the Mind Sciences, 7(1).
+doi: 10.33735/phimisci.2026.12307
+
+<br><span style="color:blue;">『ベクトル接地問題』 (2026)</span>
+</li><br><li>
+
+Colombatto, C., & Fleming, S. M. (2024). Folk psychological attributions of
+consciousness to large language models. Neuroscience of Consciousness,
+2024(1), niae013. doi: 10.1093/nc/niae013
+
+<br><span style="color:blue;">『大規模言語モデルに対する素朴心理学的な意識の帰属』 (2024)</span>
+</li><br><li>
+
+Creel, K. A. (2020). Transparency in Complex Computational Systems.
+Philosophy of Science, 87(4), 568–589. doi: 10.1086/709729
+
+<br><span style="color:blue;">『複雑な計算システムにおける透明性』 (2020)</span>
+</li><br><li>
+
+Dretske, F. (1981). Knowledge and the Flow of Information. MIT Press.
+
+<br><span style="color:blue;">『知識と情報の流れ』 (1981)</span>
+</li><br><li>
+
+Dretske, F. (1986). Misrepresentation. In R. J. Bogdan (Ed.), Belief: Form,
+Content, and Function (pp. 17–36). New York: Oxford University Press.
+
+<br><span style="color:blue;">『誤解』 (1986)</span>
+</li><br><li>
+
+Duede, E. (2023). Deep Learning Opacity in Scientific Discovery. Philosophy
+of Science, 90(5), 1089–1099. doi: 10.1017/psa.2023.8
+
+<br><span style="color:blue;">『深層学習における科学的発見の不透明性』 (2023)</span>
+</li><br><li>
+
+Dung, L. (2025). Understanding Artificial Agency. The Philosophical
+Quarterly, 75(2), 450–472. doi: 10.1093/pq/pqae010
+
+<br><span style="color:blue;">『人工エージェンシーの理解』 (2025)</span>
+</li><br><li>
+
+Elhage, N., Hume, T., Olsson, C., Schiefer, N., Henighan, T., Kravec, S.,
+... Olah, C. (2022). Toy models of superposition. Transformer Circuits
+Thread. Retrieved from
+https://transformer-circuits.pub/2022/toy_model/index.html
+
+<br><span style="color:blue;">『重ね合わせの玩具モデル』 (2022)</span>
+</li><br><li>
+
+Elhage, N., Nanda, N., Olsson, C., Henighan, T., Joseph, N., Mann, B., ...
+Olah, C. (2021). A mathematical framework for transformer circuits.
+Transformer Circuits Thread. Retrieved from
+https://transformer-circuits.pub/2021/framework/index.html
+
+<br><span style="color:blue;">『トランスフォーマー回路のための数学的枠組み』 (2021)</span>
+</li><br><li>
+
+Evans, J. St. B. T., Barston, J. L., & Pollard, P. (1983). On the conflict
+between logic and belief in syllogistic reasoning. Memory & Cognition,
+11(3), 295–306. doi: 10.3758/BF03196976
+
+<br><span style="color:blue;">『三段論法における論理と信念の矛盾について』 (1983)</span>
+</li><br><li>
+
+Evans, J. St. B. T., & Stanovich, K. E. (2013). Dual-process theories of higher
+cognition: Advancing the debate. Perspectives on Psychological Science,
+8(3), 223–241. doi: 10.1177/1745691612460685
+
+<br><span style="color:blue;">『高次認知の二重過程理論：議論の進展』 (2013)</span>
+</li><br><li>
+
+Farrell, H., Gopnik, A., Shalizi, C., & Evans, J. (2025). Large AI models are
+cultural and social technologies. Science, 387(6739), 1153–1156.
+doi: 10.1126/science.adt9819
+
+<br><span style="color:blue;">『大規模AIモデルは文化的・社会的技術である』 (2025)</span>
+</li><br><li>
+
+Firestone, C. (2020). Performance vs. competence in human–machine
+comparisons. Proceedings of the National Academy of Sciences, 117(43),
+26562–26571. doi: 10.1073/pnas.1905334117
+
+<br><span style="color:blue;">『人間と機械の比較におけるパフォーマンスと能力』 (2020)</span>
+</li><br><li>
+
+Firth, J. R. (1957). A synopsis of linguistic theory, 1930–1955. In Studies in
+linguistic analysis (pp. 1–32). Oxford: Basil Blackwell.
+
+<br><span style="color:blue;">『言語理論の概要』 (1957)</span>
+</li><br><li>
+
+Fodor, J. A., & Pylyshyn, Z. W. (1988). Connectionism and cognitive
+architecture: A critical analysis. Cognition, 28(1–2), 3–71.
+doi: 10.1016/0010-0277(88)90031-5
+
+<br><span style="color:blue;">『コネクショニズムと認知アーキテクチャ：批判的分析』 (1988)</span>
+</li><br><li>
+
+Geiger, A., Harding, J., & Icard, T. (2026). How Causal Abstraction
+Underpins Computational Explanation. Philosophy and the Mind Sciences,
+7(1). doi: 10.33735/phimisci.2026.12325
+
+<br><span style="color:blue;">『因果的抽象化はいかに計算論的説明を支えるか』 (2026)</span>
+</li><br><li>
+
+Geiger, A., Ibeling, D., Zur, A., Chaudhary, M., Chauhan, S., Huang, J.,
+... Icard, T. (2025). Causal Abstraction: A Theoretical Foundation for
+Mechanistic Interpretability. Journal of Machine Learning Research,
+26(83), 1–64.
+
+<br><span style="color:blue;">『因果的抽象化：理論的基礎』 (2025)</span>
+</li><br><li>
+
+Geiger, A., Lu, H., Icard, T., & Potts, C. (2021). Causal Abstractions of Neural
+Networks. In Advances in Neural Information Processing Systems (Vol. 34,
+pp. 9574–9586). Curran Associates, Inc.
+
+<br><span style="color:blue;">『ニューラルネットワークの因果的抽象化』 (2021)</span>
+</li><br><li>
+
+Gema, A. P., Hägele, A., Chen, R., Arditi, A., Goldman-Wetzler, J.,
+Fraser-Taliente, K., ... Perez, E. (2025). Inverse scaling in test-time
+compute. Transactions on Machine Learning Research.
+Retrieved from https://openreview.net/forum?id=NXgyHW1c7M
+
+<br><span style="color:blue;">『推論時計算量における逆スケーリング』 (2025)</span>
+</li><br><li>
+
+Giannou, A., Rajput, S., Sohn, J.-Y., Lee, K., Lee, J. D., & Papailiopoulos, D.
+(2023). Looped Transformers as Programmable Computers. In A. Krause,
+E. Brunskill, K. Cho, B. Engelhardt, S. Sabato, & J. Scarlett (Eds.),
+Proceedings of the 40th International Conference on Machine Learning
+(Vol. 202, pp. 11398–11442). PMLR.
+Retrieved from https://proceedings.mlr.press/v202/giannou23a.html
+
+<br><span style="color:blue;">『プログラム可能なコンピュータとしてのループ型Transformer』 (2023)</span>
+</li><br><li>
+
+Godfrey-Smith, P. (2016). Mind, Matter, and Metabolism. The Journal of
+Philosophy, 113(10), 481–506. doi: 10.5840/jphil20161131034
+
+<br><span style="color:blue;">『心、物質、そして代謝』 (2016)</span>
+</li><br><li>
+
+Goldstein, S., & Kirk-Giannini, C. D. (2026). A case for AI consciousness:
+Language agents and global workspace theory. Journal of Consciousness
+Studies, 33(7–8), 61–96. doi: 10.53765/20512201.33.7.061
+
+<br><span style="color:blue;">『AIの意識に関する論考：
+言語エージェントとグローバル・ワークスペース理論』 (2026)</span>
+</li><br><li>
+
+Goodale, M., & Mascarenhas, S. (2026). Fodor and Pylyshyn’s systematicity
+challenge still stands. Transactions of the Association for Computational
+Linguistics, 14, 1619–1632. doi: 10.1162/tacl.a.743
+
+<br><span style="color:blue;">『フォドールとピリシンによる「体系性」の課題は依然として残っている』 (2026)</span>
+</li><br><li>
+
+Goodhart, C. A. E. (1984). Problems of monetary management: The
+UK experience. In Monetary theory and practice: The UK experience
+(pp. 91–121). London: Macmillan. (Reprint of the 1975 paper in Papers in
+Monetary Economics, vol. 1, Reserve Bank of Australia)
+doi: 10.1007/978-1-349-17295-5_4
+
+<br><span style="color:blue;">『金融管理の諸問題：英国の経験』 (1984)</span>
+</li><br><li>
+
+Griggs, R. A., & Cox, J. R. (1982). The elusive thematic-materials effect in
+Wason’s selection task. British Journal of Psychology, 73(3), 407–420.
+doi: 10.1111/j.2044-8295.1982.tb01823.x
+
+<br><span style="color:blue;">『ウェイソンの選択課題における、捉えどころのない「主題的素材効果」』 (1982)</span>
+</li><br><li>
+
+Grindrod, J. (2024). Large language models and linguistic intentionality.
+Synthese, 204(2), 71. doi: 10.1007/s11229-024-04723-8
+
+<br><span style="color:blue;">『大規模言語モデルと言語意図性』 (2024)</span>
+</li><br><li>
+
+Grindrod, J., Porter, J. D., & Hansen, N. (2026). Distributional Semantics,
+Holism, and the Instability of Meaning. In H. Cappelen & R. Sterken
+(Eds.), Communicating with AI: Philosophical Perspectives (pp. 50–77).
+Oxford: Oxford University Press. doi: 10.1093/9780191998317.003.0004
+
+<br><span style="color:blue;">『分布意味論、
+全体論、そして意味の不安定性』 (2026)</span>
+</li><br><li>
+
+Guo, D., Yang, D., Zhang, H., Song, J., Wang, P., Zhu, Q., ... Zhang,
+Z. (2025). DeepSeek-R1 incentivizes reasoning in LLMs through
+reinforcement learning. Nature, 645(8081), 633–638.
+doi: 10.1038/s41586-025-09422-z
+
+<br><span style="color:blue;">『DeepSeek-R1は強化学習を通してLLMにおける推論を促進する』 (2025)</span>
+</li><br><li>
+
+Gurnee, W., Sofroniew, N., Pearce, A., Piotrowski, M., Kauvar, I., Chen, R., . . .
+Lindsey, J. (2026). Verbalizable representations form a global workspace in
+language models (No. arXiv:2607.15495). arXiv.
+doi: 10.48550/arXiv.2607.15495
+
+<br><span style="color:blue;">『言語モデルにおける言語化可能な表現が形成するグローバル・ワークスペース』 (2026)</span>
+</li><br><li>
+
+Harding, J. (2023). Operationalising Representation in Natural Language
+Processing. The British Journal for the Philosophy of Science.
+doi: 10.1086/728685
+
+<br><span style="color:blue;">『自然言語処理における「表現」の操作的定義』 (2023)</span>
+</li><br><li>
+
+Harnad, S. (1990). The symbol grounding problem. Physica D: Nonlinear
+Phenomena, 42(1–3), 335–346. doi: 10.1016/0167-2789(90)90087-6
+
+<br><span style="color:blue;">『記号接地問題』 (1990)</span>
+</li><br><li>
+
+Harris, Z. S. (1954). Distributional Structure. Word, 10(2–3), 146–162.
+doi: 10.1080/00437956.1954.11659520
+
+<br><span style="color:blue;">『分布構造』 (1954)</span>
+</li><br><li>
+
+Hattiangadi, A., & Schoubye, A. J. (2026). The Outputs of Large Language
+Models Are Meaningless. In H. Cappelen & R. Sterken (Eds.),
+Communicating with AI: Philosophical Perspectives (pp. 78–106). Oxford:
+Oxford University Press. doi: 10.1093/9780191998317.003.0005
+
+<br><span style="color:blue;">『大規模言語モデルの出力は無意味である』 (2026)</span>
+</li><br><li>
+
+Ho, J., Jain, A., & Abbeel, P. (2020). Denoising diffusion probabilistic
+models. In Advances in Neural Information Processing Systems (Vol. 33,
+pp. 6840–6851). Curran Associates, Inc.
+
+<br><span style="color:blue;">『拡散確率モデルのノイズ除去』 (2020)</span>
+</li><br><li>
+
+Hochreiter, S., & Schmidhuber, J. (1997). Long Short-Term Memory. Neural
+Computation, 9(8), 1735–1780. doi: 10.1162/neco.1997.9.8.1735
+
+<br><span style="color:blue;">『長短期記憶』 (1997)</span>
+</li><br><li>
+
+Hu, J., & Frank, M. C. (2024). Auxiliary task demands mask the capabilities
+of smaller language models. In First conference on language modeling.
+
+<br><span style="color:blue;">『補助タスクの要求が、より小さな言語モデルの能力を覆い隠す』 (2024)</span>
+</li><br><li>
+
+Hu, J., Sosa, F., & Ullman, T. (2025). Re-evaluating Theory of Mind
+evaluation in large language models. Philosophical Transactions of the
+Royal Society B: Biological Sciences, 380(1932), 20230499.
+doi: 10.1098/rstb.2023.0499
+
+<br><span style="color:blue;">『大規模言語モデルにおける心の理論の評価の再評価』 (2025)</span>
+</li><br><li>
+
+Hutchins, D., Schlag, I., Wu, Y., Dyer, E., & Neyshabur, B. (2022).
+Block-Recurrent Transformers. Advances in Neural Information Processing
+Systems, 35, 33248–33261. doi: 10.52202/068431-2409
+
+<br><span style="color:blue;">『ブロック再帰(循環)トランスフォーマー』 (2022)</span>
+</li><br><li>
+
+Icard, T. F. (2017). From programs to causal models. In A. Cremers,
+T. van Gessel, & F. Roelofsen (Eds.), Proceedings of the 21st Amsterdam
+Colloquium (pp. 35–44). doi: 10.53437/p5v76567
+
+<br><span style="color:blue;">『プログラムから因果モデルへ』 (2017)</span>
+</li><br><li>
+
+Jelinek, F. (1997). Statistical methods for speech recognition. Cambridge, MA,
+USA: MIT Press.
+
+<br><span style="color:blue;">『音声認識のための統計的手法』 (1997)</span>
+</li><br><li>
+
+Jenner, E., Kapur, S., Georgiev, V., Allen, C., Emmons, S., & Russell, S.
+(2024). Evidence of Learned Look-Ahead in a Chess-Playing Neural
+Network. Advances in Neural Information Processing Systems, 37,
+31410–31437. doi: 10.52202/079017-0987
+
+<br><span style="color:blue;">『チェスをプレイするニューラルネットワークにおける学習された先読みの証拠』 (2024)</span>
+</li><br><li>
+
+Jonas, E., & Kording, K. P. (2017). Could a Neuroscientist Understand a
+Microprocessor? PLOS Computational Biology, 13(1), e1005268.
+doi: 10.1371/journal.pcbi.1005268
+
+<br><span style="color:blue;">『神経科学者はマイクロプロセッサを理解できるのか？』 (2017)</span>
+</li><br><li>
+
+Jurafsky, D., & Martin, J. H. (2026). Speech and language processing: An
+introduction to natural language processing, computational linguistics, and
+speech recognition with language models (3rd ed.).
+Retrieved from https://web.stanford.edu/~jurafsky/slp3/ (Online
+manuscript released August 19, 2026)
+
+<br><span style="color:blue;">『音声・言語処理:自然言語処理、計算言語学、および言語モデルを用いた音声認識の入門書』 (2026)</span>
+</li><br><li>
+
+Kahneman, D. (2011). Thinking, fast and slow. New York: Farrar, Straus and
+Giroux.
+
+<br><span style="color:blue;">『ファスト＆スロー――あなたの意思はどのように決まるか？』 (2011)</span>
+</li><br><li>
+
+Kambhampati, S. (2024). Can Large Language Models Reason and Plan?
+Annals of the New York Academy of Sciences, 1534(1), 15–18.
+doi: 10.1111/nyas.15125
+
+<br><span style="color:blue;">『大規模言語モデルは推論や計画立案ができるか？』 (2024)</span>
+</li><br><li>
+
+Kambhampati, S., Stechly, K., & Valmeekam, K. (2025). (How) Do reasoning
+models reason? Annals of the New York Academy of Sciences, 1547(1),
+33–40. doi: 10.1111/nyas.15339
+
+<br><span style="color:blue;">『推論モデルはどのように推論するのか？』 (2025)</span>
+</li><br><li>
+
+Kambhampati, S., Valmeekam, K., Bhambri, S., Palod, V., Saldyt, L. P.,
+Stechly, K., ... Biswas, U. (2026). Position: Stop Anthropomorphizing
+Intermediate Tokens as Reasoning/Thinking Traces! In T. Zhang et al.
+(Eds.), Proceedings of the 43rd International Conference on Machine
+Learning (Vol. 306, pp. 170819–170835). PMLR. Retrieved from
+https://proceedings.mlr.press/v306/kambhampati26a.html
+
+<br><span style="color:blue;">『提言：中間トークンを推論や思考の痕跡として擬人化するのをやめよう！』 (2026)</span>
+</li><br><li>
+
+Kim, G., Valentino, M., & Freitas, A. (2025). Reasoning circuits in language
+models: A mechanistic interpretation of syllogistic inference. In
+W. Che, J. Nabende, E. Shutova, & M. T. Pilehvar (Eds.), Findings of the
+Association for Computational Linguistics: ACL 2025 (pp. 10074–10095).
+Vienna, Austria: Association for Computational Linguistics.
+doi: 10.18653/v1/2025.findings-acl.525
+
+<br><span style="color:blue;">『言語モデルにおける推論回路：三段論法的推論のメカニズム的解釈』 (2025)</span>
+</li><br><li>
+
+Kojima, T., Gu, S. S., Reid, M., Matsuo, Y., & Iwasawa, Y. (2022). Large
+Language Models are Zero-Shot Reasoners. In S. Koyejo, S. Mohamed,
+A. Agarwal, D. Belgrave, K. Cho, & A. Oh (Eds.), Advances in Neural
+Information Processing Systems (Vol. 35, pp. 22199–22213). Curran
+Associates, Inc. doi: 10.52202/068431-1613
+
+<br><span style="color:blue;">『大規模言語モデルはゼロショット推論者である』 (2022)</span>
+</li><br><li>
+
+Kosinski, M. (2023). Theory of Mind May Have Spontaneously Emerged in
+Large Language Models (No. arXiv:2302.02083v1). arXiv.
+doi: 10.48550/arXiv.2302.02083
+
+<br><span style="color:blue;">『大規模言語モデルにおいて「心の理論」が自発的に出現した可能性』 (2023)</span>
+</li><br><li>
+
+Krakauer, J. W. (2025). Where did real representations go? Commentary on:
+The concept of representation in the brain sciences: The current status
+and ways forward by Favela and Machery. Mind & Language, 40(2),
+239–242. doi: 10.1111/mila.12534
+
+<br><span style="color:blue;">『「真の」表象はどこへ消えたのか？――FavelaおよびMacheryによる論文「脳科学における表象の概念：現状と今後の展望」への論評』 (2025)</span>
+</li><br><li>
+
+Kripke, S. A. (1980). Naming and Necessity. Cambridge, MA: Harvard
+University Press.
+
+<br><span style="color:blue;">『名指しと必然性』 (1980)</span>
+</li><br><li>
+
+Lake, B. M., & Baroni, M. (2018). Generalization without Systematicity: On
+the Compositional Skills of Sequence-to-Sequence Recurrent Networks.
+In Proceedings of the 35th International Conference on Machine Learning
+(Vol. 80, pp. 2873–2882). PMLR.
+
+<br><span style="color:blue;">『体系性を伴わない汎化：系列変換（sequence-to-sequence）型再帰ニューラルネットワークの構成的能力について』 (2018)</span>
+</li><br><li>
+
+Lake, B. M., & Baroni, M. (2023). Human-like systematic generalization
+through a meta-learning neural network. Nature, 623(7985), 115–121.
+doi: 10.1038/s41586-023-06668-3
+
+<br><span style="color:blue;">『メタ学習ニューラルネットワークを通じた、人間のような体系的汎化』 (2023)</span>
+</li><br><li>
+
+Lamme, V. A. F. (2006). Towards a true neural stance on consciousness.
+Trends in Cognitive Sciences, 10(11), 494–501.
+doi: 10.1016/j.tics.2006.09.001
+
+<br><span style="color:blue;">『意識に関する真の神経科学的立場に向けて』 (2006)</span>
+</li><br><li>
+
+Lampinen, A. K., Dasgupta, I., Chan, S. C. Y., Sheahan, H. R., Creswell, A.,
+Kumaran, D., ... Hill, F. (2024). Language models, like humans, show
+content effects on reasoning tasks. PNAS Nexus, 3(7), pgae233.
+doi: 10.1093/pnasnexus/pgae233
+
+<br><span style="color:blue;">『言語モデルは人間と同様に、推論課題において内容による影響を示す』 (2024)</span>
+</li><br><li>
+
+Lanham, T., Chen, A., Radhakrishnan, A., Steiner, B., Denison, C.,
+Hernandez, D., ... Perez, E. (2023). Measuring faithfulness in
+chain-of-thought reasoning. arXiv. (arXiv:2307.13702)
+doi: 10.48550/arXiv.2307.13702
+
+<br><span style="color:blue;">『思考の連鎖（Chain-of-Thought）」推論における忠実性の測定』 (2023)</span>
+</li><br><li>
+
+Lederman, H., & Mahowald, K. (2024). Are Language Models More Like
+Libraries or Like Librarians? Bibliotechnism, the Novel Reference
+Problem, and the Attitudes of LLMs. Transactions of the Association for
+Computational Linguistics, 12, 1087–1103. doi: 10.1162/tacl_a_00690
+
+<br><span style="color:blue;">『言語モデルは「図書館」に近いのか、それとも「司書」に近いのか？――「ビブリオテクニズム（Bibliotechnism）」、新たな参照問題、そして大規模言語モデル（LLM）の態度』 (2024)</span>
+</li><br><li>
+
+Lewis, M., & Mitchell, M. (2024). Using Counterfactual Tasks to Evaluate
+the Generality of Analogical Reasoning in Large Language Models.
+In L. K. Samuelson, S. L. Frank, M. Toneva, A. Mackey, & E. Hazeltine
+(Eds.), Proceedings of the 46th Annual Conference of the Cognitive Science
+Society (pp. 5259–5265).
+Retrieved from https://escholarship.org/uc/item/58d9s666
+
+<br><span style="color:blue;">『反事実的タスクを用いた、大規模言語モデルにおける類推推論の汎用性の評価』 (2024)</span>
+</li><br><li>
+
+Li, K., Hopkins, A. K., Bau, D., Viégas, F., Pfister, H., & Wattenberg, M.
+(2023). Emergent World Representations: Exploring a Sequence Model
+Trained on a Synthetic Task. In The Eleventh International Conference
+on Learning Representations, ICLR 2023, Kigali, Rwanda, May 1–5, 2023.
+OpenReview.net.
+
+<br><span style="color:blue;">『創発的な世界表現：合成タスクで訓練された系列モデルの探究』 (2023)</span>
+</li><br><li>
+
+Lin, J., Schonbrun, J., Karvonen, A., & Rager, C. (2024, July 2). OthelloGPT
+learned a bag of heuristics. LessWrong. Retrieved from
+https://www.lesswrong.com/posts/gcpNuEZnxAPayaKBY/
+othellogpt-learned-a-bag-of-heuristics-1
+
+<br><span style="color:blue;">『OthelloGPTは一連のヒューリスティクスを学習した』 (2024)</span>
+</li><br><li>
+
+Lindsey, J., Gurnee, W., Ameisen, E., Chen, B., Pearce, A., Turner, N. L., ...
+Batson, J. (2025). On the biology of a large language model. Transformer
+Circuits Thread. Retrieved from
+https://transformer-circuits.pub/2025/attribution-graphs/biology.html
+
+<br><span style="color:blue;">『大規模言語モデルの「生物学」について』 (2025)</span>
+</li><br><li>
+
+Luong, T., Hwang, D., Nguyen, H. H., Ghiasi, G., Chervonyi, Y., Seo,
+I., ... Jung, J. (2025). Towards robust mathematical reasoning. In
+C. Christodoulopoulos, T. Chakraborty, C. Rose, & V. Peng (Eds.),
+Proceedings of the 2025 Conference on Empirical Methods in Natural
+Language Processing (pp. 35418–35442). Suzhou, China: Association
+for Computational Linguistics. doi: 10.18653/v1/2025.emnlp-main.1794
+
+<br><span style="color:blue;">『堅牢な数学的推論に向けて』 (2025)</span>
+</li><br><li>
+
+Lyu, Q., Apidianaki, M., & Callison-Burch, C. (2024). Towards faithful model
+explanation in NLP: A survey. Computational Linguistics, 50(2), 657–723.
+doi: 10.1162/coli_a_00511
+
+<br><span style="color:blue;">『自然言語処理（NLP）における忠実なモデル説明に向けて：調査研究』 (2024)</span>
+</li><br><li>
+
+Machamer, P., Darden, L., & Craver, C. F. (2000). Thinking about
+Mechanisms. Philosophy of Science, 67(1), 1–25. doi: 10.1086/392759
+
+<br><span style="color:blue;">『メカニズムについて考える』 (2000)</span>
+</li><br><li>
+
+Malek, A., Ge, J., Lazic, N., Jin, C., György, A., & Szepesvári, C. (2025).
+Frontier LLMs still struggle with simple reasoning tasks. arXiv.
+(arXiv:2507.07313v1, July 9, 2025) doi: 10.48550/arXiv.2507.07313
+
+<br><span style="color:blue;">『最先端のLLMは依然として単純な推論タスクに苦戦している』 (2025)</span>
+</li><br><li>
+
+Mallory, F. (2023). Fictionalism about Chatbots. Ergo an Open Access Journal
+of Philosophy, 10, 38. doi: 10.3998/ergo.4668
+
+<br><span style="color:blue;">『チャットボットに関するフィクショナリズム（虚構主義）』 (2023)</span>
+</li><br><li>
+
+Mallory, F. (2026). Teleosemantics for neural word embeddings. Mind &
+Language. doi: 10.1111/mila.70037
+
+<br><span style="color:blue;">『ニューラル単語埋め込みのためのテレオセマンティクス（目的論的意味論）』 (2026)</span>
+</li><br><li>
+
+Mandelkern, M., & Linzen, T. (2024). Do Language Models’ Words Refer?
+Computational Linguistics, 50(3), 1191–1200. doi: 10.1162/coli_a_00522
+
+<br><span style="color:blue;">『言語モデルの単語は指示するのか？』 (2024)</span>
+</li><br><li>
+
+Marr, D. (1982). Vision: A Computational Investigation into the Human
+Representation and Processing of Visual Information. San Francisco, CA:
+W. H. Freeman.
+
+<br><span style="color:blue;">『ビジョン――視覚情報の人間による表現と処理に関する計算論的研究』 (1982)</span>
+</li><br><li>
+
+McCarthy, J., Minsky, M. L., Rochester, N., & Shannon, C. E. (2006). A
+proposal for the Dartmouth summer research project on Artificial
+Intelligence, August 31, 1955. AI Magazine, 27(4), 12–14. (Winter 2006.
+Abridged reprint of the August 31, 1955 proposal.)
+doi: 10.1609/aimag.v27i4.1904
+
+<br><span style="color:blue;">『人工知能に関するダートマス夏季研究プロジェクトへの提案書』 (1955)</span>
+</li><br><li>
+
+McClelland, T. (2026). Agnosticism about artificial consciousness. Mind &
+Language, 41(4), 482–502. doi: 10.1111/mila.70010
+
+<br><span style="color:blue;">『人工意識に関する不可知論』 (2026)</span>
+</li><br><li>
+
+McCoy, R. T., Pavlick, E., & Linzen, T. (2019). Right for the Wrong Reasons:
+Diagnosing Syntactic Heuristics in Natural Language Inference. In
+A. Korhonen, D. Traum, & L. Màrquez (Eds.), Proceedings of the
+57th Annual Meeting of the Association for Computational Linguistics
+(pp. 3428–3448). Florence, Italy: Association for Computational
+Linguistics. doi: 10.18653/v1/P19-1334
+
+<br><span style="color:blue;">『正しい結論だが理由は誤り ― 自然言語推論における統語的ヒューリスティクスの診断』 (2019)</span>
+</li><br><li>
+
+McCoy, R. T., Yao, S., Friedman, D., Hardy, M. D., & Griffiths, T. L. (2024a).
+Embers of autoregression show how large language models are shaped
+by the problem they are trained to solve. Proceedings of the National
+Academy of Sciences, 121(41), e2322420121. doi: 10.1073/pnas.2322420121
+
+<br><span style="color:blue;">『自己回帰の残滓――大規模言語モデルがいかにして、学習時に解くよう課された問題によって形作られるか』 (2024)</span>
+</li><br><li>
+
+McCoy, R. T., Yao, S., Friedman, D., Hardy, M. D., & Griffiths, T. L.
+(2024b). When a language model is optimized for reasoning, does it
+still show embers of autoregression? An analysis of OpenAI o1. arXiv.
+(arXiv:2410.01792) doi: 10.48550/arXiv.2410.01792
+
+<br><span style="color:blue;">『推論のために最適化された言語モデルは、自己回帰の痕跡を依然として残しているのか？』 (2024)</span>
+</li><br><li>
+
+Merrill, W., & Sabharwal, A. (2024). The Expressive Power of Transformers
+with Chain of Thought. In The Twelfth International Conference on
+Learning Representations, ICLR 2024, Vienna, Austria, May 7–11, 2024
+(pp. 7690–7706). OpenReview.net. Retrieved from
+https://proceedings.iclr.cc/paper_files/paper/2024/hash/
+1f59721c106ea80f613299039112f651-Abstract-Conference.html
+
+<br><span style="color:blue;">『思考の連鎖（Chain of Thought）」を備えたTransformerの表現力』 (2024)</span>
+</li><br><li>
+
+Michel, M. (2026). On cheap artificial consciousness. PhilArchive.
+Retrieved from https://philarchive.org/rec/MICOCA-3 (Unpublished
+manuscript, version 2, 12 August 2026)
+
+<br><span style="color:blue;">『安価な人工意識について』 (2026)</span>
+</li><br><li>
+
+Mikolov, T., Chen, K., Corrado, G., & Dean, J. (2013). Efficient Estimation of
+Word Representations in Vector Space (No. arXiv:1301.3781). arXiv.
+doi: 10.48550/arXiv.1301.3781
+
+<br><span style="color:blue;">『ベクトル空間における単語表現の効率的な推定』 (2013)</span>
+</li><br><li>
+
+Mikolov, T., Yih, W.-t., & Zweig, G. (2013). Linguistic Regularities
+in Continuous Space Word Representations. In L. Vanderwende,
+H. Daumé III, & K. Kirchhoff (Eds.), Proceedings of the 2013 Conference
+of the North American Chapter of the Association for Computational
+Linguistics: Human Language Technologies (pp. 746–751). Atlanta,
+Georgia: Association for Computational Linguistics.
+
+<br><span style="color:blue;">『連続空間における単語表現の言語的規則性』 (2013)</span>
+</li><br><li>
+
+Millière, R. (2026). Language Models as Models of Language. In R. M. Nefdt,
+G. Dupre, & K. H. Stanton (Eds.), The Oxford Handbook of Philosophy of
+Linguistics (pp. 496–544). Oxford: Oxford University Press.
+doi: 10.1093/oso/9780198879640.003.0025
+
+<br><span style="color:blue;">『言語モデルとしての言語モデル』 (2026)</span>
+</li><br><li>
+
+Millière, R., & Buckner, C. (2024a). A Philosophical Introduction to Language
+Models – Part I: Continuity With Classic Debates (No. arXiv:2401.03910).
+arXiv. doi: 10.48550/arXiv.2401.03910
+
+<br><span style="color:blue;">『言語モデルに関する哲学的入門 ― 第I部：古典的な議論との連続性』 (2024)</span>
+</li><br><li>
+
+Millière, R., & Buckner, C. (2024b). A Philosophical Introduction to Language
+Models – Part II: The Way Forward (No. arXiv:2405.03207). arXiv.
+doi: 10.48550/arXiv.2405.03207
+
+<br><span style="color:blue;">『言語モデルに関する哲学的入門 ― 第II部：今後の展望』 (2024)</span>
+</li><br><li>
+
+Millière, R., & Buckner, C. (2026). The Philosophy of Language Models.
+Philosophy Compass, 21(3), e70095. doi: 10.1111/phc3.70095
+
+<br><span style="color:blue;">『言語モデルの哲学』 (2026)</span>
+</li><br><li>
+
+Millière, R., & Rathkopf, C. (2026). Anthropocentric bias in language model
+evaluation. Computational Linguistics, 52(1), 379–388.
+doi: 10.1162/coli.a.582
+
+<br><span style="color:blue;">『言語モデル評価における人間中心主義的バイアス』 (2026)</span>
+</li><br><li>
+
+Millikan, R. G. (1984). Language, Thought, and Other Biological Categories:
+New Foundations for Realism. MIT Press.
+
+<br><span style="color:blue;">『言語、思考、およびその他の生物学的カテゴリー：実在論の新たな基礎』 (1984)</span>
+</li><br><li>
+
+Nanay, B. (2014). Teleosemantics without etiology. Philosophy of Science,
+81(5), 798–810. doi: 10.1086/677684
+
+<br><span style="color:blue;">『起源論（エティオロジー）を伴わない目的論的意味論』 (2014)</span>
+</li><br><li>
+
+Nanda, N., Lee, A., & Wattenberg, M. (2023). Emergent Linear
+Representations in World Models of Self-Supervised Sequence Models.
+In Y. Belinkov, S. Hao, J. Jumelet, N. Kim, A. McCarthy, & H. Mohebbi
+(Eds.), Proceedings of the 6th BlackboxNLP Workshop: Analyzing and
+Interpreting Neural Networks for NLP, BlackboxNLP@EMNLP 2023,
+Singapore, December 7, 2023 (pp. 16–30). Association for Computational
+Linguistics. doi: 10.18653/v1/2023.blackboxnlp-1.2
+
+<br><span style="color:blue;">『自己教師あり系列モデルの世界モデルにおける創発的な線形表現』 (2023)</span>
+</li><br><li>
+
+Neander, K. (2017). A Mark of the Mental: In Defense of Informational
+Teleosemantics. MIT Press.
+
+<br><span style="color:blue;">『精神の徴（しるし）――情報的目的論意味論の擁護』 (2017)</span>
+</li><br><li>
+
+Nye, M., Andreassen, A. J., Gur-Ari, G., Michalewski, H., Austin, J., Bieber,
+D., ... Odena, A. (2021). Show your work: Scratchpads for intermediate
+computation with language models. arXiv. (arXiv:2112.00114)
+doi: 10.48550/arXiv.2112.00114
+
+<br><span style="color:blue;">『過程を明示せよ：言語モデルにおける中間計算のためのスクラッチパッド』 (2021)</span>
+</li><br><li>
+
+Olah, C., Cammarata, N., Schubert, L., Goh, G., Petrov, M., & Carter, S.
+(2020). Zoom in: An introduction to circuits. Distill, 5(3), e00024.001.
+doi: 10.23915/distill.00024.001
+
+<br><span style="color:blue;">『詳細に迫る：回路入門』 (2020)</span>
+</li><br><li>
+
+OpenAI, Jaech, A., Kalai, A., Lerer, A., Richardson, A., El-Kishky, A., ... Li, Z.
+(2024). OpenAI o1 System Card (No. arXiv:2412.16720). arXiv.
+doi: 10.48550/arXiv.2412.16720
+
+<br><span style="color:blue;">『OpenAI o1システムカード』 (2024)</span>
+</li><br><li>
+
+Ostertag, G. (2025). Language Models and Externalism: A Reply to
+Mandelkern and Linzen. Computational Linguistics, 51(2), 651–659.
+doi: 10.1162/coli_a_00551
+
+<br><span style="color:blue;">『言語モデルと外在主義：マンデルカーン（Mandelkern）およびリンゼン（Linzen）への応答』 (2025)</span>
+</li><br><li>
+
+Park, K., Choe, Y. J., & Veitch, V. (2024). The Linear Representation
+Hypothesis and the Geometry of Large Language Models. In Proceedings
+of the 41st International Conference on Machine Learning (Vol. 235,
+pp. 39643–39666). PMLR.
+
+<br><span style="color:blue;">『線形表現仮説と大規模言語モデルの幾何学』 (2024)</span>
+</li><br><li>
+
+Partee, B. H. (1984). Compositionality. In F. Landman & F. Veltman (Eds.),
+Varieties of formal semantics (pp. 281–311). Foris.
+
+<br><span style="color:blue;">『合成性（Compositionality）』 (1984)</span>
+</li><br><li>
+
+Patel, D. (2024, June 11). Francois Chollet – Why the biggest AI models can’t
+solve simple puzzles [Podcast episode]. Dwarkesh Podcast.
+Retrieved from https://www.dwarkesh.com/p/francois-chollet
+
+<br><span style="color:blue;">『なぜ最大規模のAIモデルは単純なパズルを解けないのか』 (2024)</span>
+</li><br><li>
+
+Pearl, J. (2009). Causality: Models, Reasoning, and Inference (2nd ed.).
+Cambridge: Cambridge University Press. doi: 10.1017/CBO9780511803161
+
+<br><span style="color:blue;">『因果性：モデル、推論、推断』 (2009)</span>
+</li><br><li>
+
+Pepp, J. (2026). Reference without intentions in large language models.
+Inquiry, 69(6), 2945–2963. doi: 10.1080/0020174X.2024.2448482
+
+<br><span style="color:blue;">『大規模言語モデルにおける意図を伴わない指示』 (2026)</span>
+</li><br><li>
+
+Piantadosi, S. T., & Hill, F. (2022). Meaning without reference in large
+language models (No. arXiv:2208.02957). arXiv.
+doi: 10.48550/arXiv.2208.02957
+
+<br><span style="color:blue;">『大規模言語モデルにおける指示を伴わない意味』 (2022)</span>
+</li><br><li>
+
+Piccinini, G. (2015). Physical computation: A mechanistic account. Oxford:
+Oxford University Press.
+doi: 10.1093/acprof:oso/9780199658855.001.0001
+
+<br><span style="color:blue;">『物理的計算：機械論的説明』 (2015)</span>
+</li><br><li>
+
+Piccinini, G., & Craver, C. (2011). Integrating psychology and neuroscience:
+Functional analyses as mechanism sketches. Synthese, 183(3), 283–311.
+doi: 10.1007/s11229-011-9898-4
+
+<br><span style="color:blue;">『心理学と神経科学の統合：メカニズムのスケッチとしての機能分析』 (2011)</span>
+</li><br><li>
+
+Putnam, H. (1975). The Meaning of “Meaning”. Minnesota Studies in the
+Philosophy of Science, 7, 131–193.
+
+<br><span style="color:blue;">『「意味」の意味』 (1975)</span>
+</li><br><li>
+
+Putnam, H. (1988). Representation and reality. MIT Press.
+
+<br><span style="color:blue;">『表現と現実』 (1988)</span>
+</li><br><li>
+
+Quilty-Dunn, J., & Mandelbaum, E. (2018). Inferential Transitions.
+Australasian Journal of Philosophy, 96(3), 532–547.
+doi: 10.1080/00048402.2017.1358754
+
+<br><span style="color:blue;">『推論的移行』 (2018)</span>
+</li><br><li>
+
+Radford, A., Kim, J. W., Hallacy, C., Ramesh, A., Goh, G., Agarwal, S., ...
+Sutskever, I. (2021). Learning Transferable Visual Models From Natural
+Language Supervision. In Proceedings of the 38th International Conference
+on Machine Learning (Vol. 139, pp. 8748–8763). PMLR.
+
+<br><span style="color:blue;">『自然言語による教師付けを用いた、転移可能な視覚モデルの学習』 (2021)</span>
+</li><br><li>
+
+Ravichander, A., Belinkov, Y., & Hovy, E. (2021). Probing the probing
+paradigm: Does probing accuracy entail task relevance? In P. Merlo,
+J. Tiedemann, & R. Tsarfaty (Eds.), Proceedings of the 16th Conference
+of the European Chapter of the Association for Computational Linguistics:
+Main Volume (pp. 3363–3377). Online: Association for Computational
+Linguistics. doi: 10.18653/v1/2021.eacl-main.295
+
+<br><span style="color:blue;">『プロービング（探査）パラダイムの検証：プロービングの精度はタスクとの関連性を示すのか？』 (2021)</span>
+</li><br><li>
+
+Roberts, M., Thakur, H., Herlihy, C., White, C., & Dooley, S. (2024).
+To the Cutoff... and Beyond? A Longitudinal Perspective on LLM
+Data Contamination. In The Twelfth International Conference on
+Learning Representations, ICLR 2024, Vienna, Austria, May 7–11, 2024
+(pp. 10795–10862). OpenReview.net. Retrieved from
+https://proceedings.iclr.cc/paper_files/paper/2024/hash/
+2d04d97593c8c33d415337f408ed0e1b-Abstract-Conference.html
+
+<br><span style="color:blue;">『データカットオフ時点……そしてその先へ？ LLMにおけるデータ汚染（コンタミネーション）に関する長期的視点』 (2024)</span>
+</li><br><li>
+
+Rubenstein, P. K., Weichwald, S., Bongers, S., Mooij, J. M., Janzing, D.,
+Grosse-Wentrup, M., & Schölkopf, B. (2017). Causal consistency of
+structural equation models. In Proceedings of the 33rd conference on
+uncertainty in artificial intelligence (UAI). AUAI Press.
+
+<br><span style="color:blue;">『構造方程式モデルの因果的一貫性』 (2017)</span>
+</li><br><li>
+
+Rumelhart, D. E., McClelland, J. L., & the PDP Research Group.
+(1986). Parallel Distributed Processing, Volume 1: Explorations in the
+Microstructure of Cognition: Foundations. Cambridge, MA: MIT Press.
+doi: 10.7551/mitpress/5236.001.0001
+
+<br><span style="color:blue;">『PDP: 並列分散処理』 (1986)</span>
+</li><br><li>
+
+Schug, S., & Lake, B. M. (2026). Thought without systematicity? Evaluating
+reasoning models on rule induction tasks. arXiv. (arXiv:2609.13948v1,
+September 12, 2026) doi: 10.48550/arXiv.2609.13948
+
+<br><span style="color:blue;">『体系性なき思考？――規則帰納課題における推論モデルの評価』 (2026)</span>
+</li><br><li>
+
+Schwitzgebel, E. (2026). AI and consciousness: A skeptical overview.
+Cambridge: Cambridge University Press. doi: 10.1017/9781009694285
+
+<br><span style="color:blue;">『AIと意識：懐疑的な概観』 (2026)</span>
+</li><br><li>
+
+Seth, A. K. (2026). Conscious artificial intelligence and biological naturalism.
+Behavioral and Brain Sciences, 49, e315. doi: 10.1017/S0140525X25000032
+
+<br><span style="color:blue;">『意識を持つ人工知能と生物学的自然主義』 (2026)</span>
+</li><br><li>
+
+Shannon, C. E. (1948). A mathematical theory of communication. The Bell
+System Technical Journal, 27(3), 379–423.
+doi: 10.1002/j.1538-7305.1948.tb01338.x
+
+<br><span style="color:blue;">『通信の数学的理論』 (1948)</span>
+</li><br><li>
+
+Shea, N. (2018). Representation in Cognitive Science. Oxford: Oxford
+University Press. doi: 10.1093/oso/9780198812883.001.0001
+
+<br><span style="color:blue;">『認知科学における表象』 (2018)</span>
+</li><br><li>
+
+Shea, N. (2023). Moving beyond content-specific computation in artificial
+neural networks. Mind & Language, 38(1), 156–177.
+doi: 10.1111/mila.12387
+
+<br><span style="color:blue;">『人工ニューラルネットワークにおけるコンテンツ固有計算の超越』 (2023)</span>
+</li><br><li>
+
+Smolensky, P. (1988). On the proper treatment of connectionism. Behavioral
+and Brain Sciences, 11(1), 1–23. doi: 10.1017/S0140525X00052432
+
+<br><span style="color:blue;">『コネクショニズムの適切な扱いについて』 (1988)</span>
+</li><br><li>
+
+Stojnić, U. (2022). Just Words: Intentions, Tolerance and Lexical Selection.
+Philosophy and Phenomenological Research, 105(1), 3–17.
+doi: 10.1111/phpr.12781
+
+<br><span style="color:blue;">『単なる言葉――意図、寛容さ、そして語彙の選択』 (2022)</span>
+</li><br><li>
+
+Stoljar, D., & Zhang, Z. V. (2026). Why ChatGPT doesn’t think: An argument
+from rationality. Inquiry, 69(6), 3011–3039.
+doi: 10.1080/0020174X.2024.2427061
+
+<br><span style="color:blue;">『なぜChatGPTは思考しないのか――合理性に基づく議論』 (2026)</span>
+</li><br><li>
+
+Sullivan, E. (2022). Understanding from Machine Learning Models. The
+British Journal for the Philosophy of Science, 73(1), 109–133.
+doi: 10.1093/bjps/axz035
+
+<br><span style="color:blue;">『機械学習モデルによる理解』 (2022)</span>
+</li><br><li>
+
+Sutter, D., Minder, J., Hofmann, T., & Pimentel, T. (2025). The non-linear
+representation dilemma: Is causal abstraction enough for mechanistic
+interpretability? In Advances in neural information processing systems
+(Vol. 38, pp. 166009–166057). doi: 10.52202/085713-5000
+
+<br><span style="color:blue;">『非線形表現のジレンマ――因果的抽象化はメカニズム的解釈可能性にとって十分か？』 (2025)</span>
+</li><br><li>
+
+Tao, T., & Sothanaphan, N. (2026). AI contributions to Erdős problems. Wiki
+page, erdosproblems repository (GitHub). Retrieved October 7, 2026,
+from https://github.com/teorth/erdosproblems/wiki/
+AI-contributions-to-Erd%C5%91s-problems (No longer updated; data as
+of June 30, 2026)
+
+<br><span style="color:blue;">『エルデシュ問題に対するAIの貢献』 (2026)</span>
+</li><br><li>
+
+Taylor, A. H., Bastos, A. P. M., Brown, R. L., & Allen, C. (2022). The
+signature-testing approach to mapping biological and artificial
+intelligences. Trends in Cognitive Sciences, 26(9), 738–750.
+doi: 10.1016/j.tics.2022.06.002
+
+<br><span style="color:blue;">『生物学的知能と人工知能をマッピングするためのシグネチャ・テスティング・アプローチ』 (2022)</span>
+</li><br><li>
+
+Templeton, A., Conerly, T., Marcus, J., Lindsey, J., Bricken, T., Chen,
+B., ... Henighan, T. (2024). Scaling monosemanticity: Extracting
+interpretable features from Claude 3 Sonnet. Transformer Circuits
+Thread. Retrieved from https://transformer-circuits.pub/2024/
+scaling-monosemanticity/index.html
+
+<br><span style="color:blue;">『単一意味性のスケーリング：Claude 3 Sonnetから解釈可能な特徴を抽出する』 (2024)</span>
+</li><br><li>
+
+Theakston, A. L., Lieven, E. V. M., Pine, J. M., & Rowland, C. F. (2001). The
+role of performance limitations in the acquisition of verb-argument
+structure: An alternative account. Journal of Child Language, 28(1),
+127–152. doi: 10.1017/S0305000900004608
+
+<br><span style="color:blue;">『動詞の項構造の習得におけるパフォーマンス上の制約の役割：代替的な説明』 (2001)</span>
+</li><br><li>
+
+Tomasello, M. (2003). Constructing a Language: A Usage-Based Theory of
+Language Acquisition. Cambridge, MA: Harvard University Press.
+
+<br><span style="color:blue;">『言語の構築：言語習得の用法基盤理論』 (2003)</span>
+</li><br><li>
+
+Turing, A. M. (1950). Computing Machinery and Intelligence. Mind, 59(236),
+433–460. doi: 10.1093/mind/LIX.236.433
+
+<br><span style="color:blue;">『計算機械と知能』 (1950)</span>
+</li><br><li>
+
+Turpin, M., Michael, J., Perez, E., & Bowman, S. R. (2023). Language
+models don’t always say what they think: Unfaithful explanations in
+chain-of-thought prompting. In A. Oh, T. Naumann, A. Globerson,
+K. Saenko, M. Hardt, & S. Levine (Eds.), Advances in Neural Information
+Processing Systems (Vol. 36, pp. 74952–74965). Curran Associates, Inc.
+doi: 10.52202/075280-3275
+
+<br><span style="color:blue;">『言語モデルは必ずしも自身の思考内容を語るとは限らない：思考の連鎖（Chain-of-Thought）プロンプティングにおける不誠実な説明』 (2023)</span>
+</li><br><li>
+
+Ullman, T. (2023). Large Language Models Fail on Trivial Alterations to
+Theory-of-Mind Tasks (No. arXiv:2302.08399). arXiv.
+doi: 10.48550/arXiv.2302.08399
+
+<br><span style="color:blue;">『大規模言語モデルは「心の理論」課題に対する些細な変更に対応できない』 (2023)</span>
+</li><br><li>
+
+Valmeekam, K., Palod, V., Stechly, K., Gundawar, A., & Kambhampati, S.
+(2026). Beyond Semantics: The Unreasonable Effectiveness of Reasonless
+Intermediate Tokens. Transactions on Machine Learning Research.
+Retrieved from https://openreview.net/forum?id=gDE7YcRC3F
+
+<br><span style="color:blue;">『意味論を超えて：推論を伴わない中間トークンの不合理なまでの有効性』 (2026)</span>
+</li><br><li>
+
+Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N.,
+... Polosukhin, I. (2017). Attention is All you Need. In I. Guyon et al.
+(Eds.), Advances in Neural Information Processing Systems (Vol. 30,
+pp. 5998–6008). Curran Associates, Inc. Retrieved from
+https://proceedings.neurips.cc/paper_files/paper/2017/hash/
+3f5ee243547dee91fbd053c1c4a845aa-Abstract.html
+
+<br><span style="color:blue;">『Attentionが必要なすべて』 (2017)</span>
+</li><br><li>
+
+Wang, K. R., Variengien, A., Conmy, A., Shlegeris, B., & Steinhardt, J.
+(2023). Interpretability in the Wild: A Circuit for Indirect Object
+Identification in GPT-2 small. In The Eleventh International Conference
+on Learning Representations, ICLR 2023, Kigali, Rwanda, May 1–5, 2023.
+OpenReview.net.
+
+<br><span style="color:blue;">『実環境における解釈可能性：GPT-2 smallにおける間接目的語識別のための回路』 (2023)</span>
+</li><br><li>
+
+Wang, X., Antoniades, A., Elazar, Y., Amayuelas, A., Albalak, A., Zhang,
+K., & Wang, W. Y. (2025). Generalization v.s. Memorization: Tracing
+Language Models’ Capabilities Back to Pretraining Data. In The
+Thirteenth International Conference on Learning Representations,
+ICLR 2025, Singapore, April 24–28, 2025 (pp. 49948–49968).
+OpenReview.net. Retrieved from
+https://proceedings.iclr.cc/paper_files/paper/2025/hash/
+7cdf000d22c6cda21f3cbd7467aaf26f-Abstract-Conference.html
+
+<br><span style="color:blue;">『汎化対記憶：言語モデルの能力を事前学習データに遡って追跡する』 (2025)</span>
+</li><br><li>
+
+Williams, D. J. (2025). Two senses of medium independence. Mind &
+Language, 40(4), 437–447. doi: 10.1111/mila.12542
+
+<br><span style="color:blue;">『「メディア独立性」の二つの意味』 (2025)</span>
+</li><br><li>
+
+Williams, I. (2026). Can structural correspondences ground real-world
+representational content in large language models? Mind & Language.
+doi: 10.1111/mila.70018
+
+<br><span style="color:blue;">『大規模言語モデルにおいて、構造的対応関係は現実世界に関する表象的内容の根拠となり得るか？』 (2026)</span>
+</li><br><li>
+
+Wong, L., Grand, G., Lew, A. K., Goodman, N. D., Mansinghka, V. K.,
+Andreas, J., & Tenenbaum, J. B. (2023). From Word Models to World
+Models: Translating from Natural Language to the Probabilistic Language
+of Thought (No. arXiv:2306.12672). arXiv.
+doi: 10.48550/arXiv.2306.12672
+
+<br><span style="color:blue;">『「単語モデル」から「世界モデル」へ：自然言語から確率的思考言語』 (2023)</span>
+</li><br><li>
+
+Woodward, J. (2003). Making Things Happen: A Theory of Causal
+Explanation. Oxford University Press.
+
+<br><span style="color:blue;">『物事を生じさせること――因果的説明の理論』 (2003)</span>
+</li><br><li>
+
+Woydt, T., Willig, M., Wüst, A., Helff, L., Stammer, W., Rothkopf, C. A., &
+Kersting, K. (2025). Fodor and Pylyshyn’s Legacy – Still No Human-like
+Systematic Compositionality in Neural Networks (No. arXiv:2506.01820).
+arXiv. doi: 10.48550/arXiv.2506.01820
+
+<br><span style="color:blue;">『フォドールとピリシンが残したもの――ニューラルネットワークには依然として人間のような体系的合成性（systematic compositionality）は存在しない』 (2025)</span>
+</li><br><li>
+
+Wu, Y., Geiger, A., & Millière, R. (2025). How Do Transformers Learn
+Variable Binding in Symbolic Programs? In A. Singh et al. (Eds.),
+Proceedings of the 42nd International Conference on Machine Learning
+(Vol. 267, pp. 67284–67299). PMLR.
+Retrieved from https://proceedings.mlr.press/v267/wu25j.html
+
+<br><span style="color:blue;">『Transformerは、記号プログラムにおける変数束縛（variable binding）をどのように学習するのか？』 (2025)</span>
+</li><br><li>
+
+Wu, Z., Manning, C. D., & Potts, C. (2023). ReCOGS: How Incidental Details
+of a Logical Form Overshadow an Evaluation of Semantic Interpretation.
+Transactions of the Association for Computational Linguistics, 11,
+1719–1733. doi: 10.1162/tacl_a_00623
+
+<br><span style="color:blue;">『ReCOGS: 論理形式の付随的な詳細が、意味解釈の評価をいかに覆い隠してしまうか』 (2023)</span>
+</li><br><li>
+
+Wu, Z., Qiu, L., Ross, A., Akyürek, E., Chen, B., Wang, B., ... Kim, Y. (2024).
+Reasoning or Reciting? Exploring the Capabilities and Limitations of
+Language Models Through Counterfactual Tasks. In K. Duh, H. Gomez,
+& S. Bethard (Eds.), Proceedings of the 2024 Conference of the North
+American Chapter of the Association for Computational Linguistics: Human
+Language Technologies (Volume 1: Long Papers) (pp. 1819–1862). Mexico
+City, Mexico: Association for Computational Linguistics.
+doi: 10.18653/v1/2024.naacl-long.102
+
+<br><span style="color:blue;">『推論か、それとも暗唱か？ 反事実的タスクを通じた言語モデルの能力と限界の探求』 (2024)</span>
+</li><br><li>
+
+Yang, S., Chiang, W.-L., Zheng, L., Gonzalez, J. E., & Stoica, I. (2023).
+Rethinking Benchmark and Contamination for Language Models with
+Rephrased Samples (No. arXiv:2311.04850). arXiv.
+doi: 10.48550/arXiv.2311.04850
+
+<br><span style="color:blue;">『言い換えられたサンプルを用いた言語モデルのベンチマークとデータ汚染の再考』 (2023)</span>
+</li><br><li>
+
+Yang, Y., Campbell, D. I., Huang, K., Wang, M., Cohen, J. D., & Webb, T. W.
+(2025). Emergent Symbolic Mechanisms Support Abstract Reasoning
+in Large Language Models. In A. Singh et al. (Eds.), Proceedings of
+the 42nd International Conference on Machine Learning (Vol. 267,
+pp. 70515–70549). PMLR.
+Retrieved from https://proceedings.mlr.press/v267/yang25c.html
+
+<br><span style="color:blue;">『大規模言語モデルにおける抽象的推論を支える創発的な記号的メカニズム』 (2025)</span>
+</li><br><li>
+
+Yao, Y., & Koller, A. (2022). Structural generalization is hard for
+sequence-to-sequence models. In Proceedings of the 2022 Conference on
+Empirical Methods in Natural Language Processing (pp. 5048–5062). Abu
+Dhabi, United Arab Emirates: Association for Computational Linguistics.
+doi: 10.18653/v1/2022.emnlp-main.337
+
+<br><span style="color:blue;">『系列変換（sequence-to-sequence）モデルにとって構造的汎化は困難である』 (2022)</span>
+</li><br><li>
+
+Yildirim, I., & Paul, L. A. (2024). From task structures to world models: What
+do LLMs know? Trends in Cognitive Sciences, 28(5), 404–415.
+doi: 10.1016/j.tics.2024.02.008
+
+<br><span style="color:blue;">『タスク構造から世界モデルへ：大規模言語モデル（LLM）は何を知っているのか？』 (2024)</span>
+</li><br><li>
+
+Zhang, C., Ippolito, D., Lee, K., Jagielski, M., Tramèr, F., & Carlini, N.
+(2023). Counterfactual Memorization in Neural Language Models. In
+A. Oh, T. Naumann, A. Globerson, K. Saenko, M. Hardt, & S. Levine
+(Eds.), Advances in Neural Information Processing Systems (Vol. 36,
+pp. 39321–39362). Curran Associates, Inc. doi: 10.52202/075280-1708
+
+<br><span style="color:blue;">『ニューラル言語モデルにおける反事実的記憶』 (2023)</span>
+</li></ul></div>
+</p>
+    </body>
+</html>

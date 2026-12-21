@@ -1,0 +1,1196 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        <meta charset="utf-8" />
+        <title>生成AI</title>
+        <style type="text/css">
+            p
+            {
+                padding-left: 2em;
+            }
+           .margin-abstract {
+               margin-left: 60px; /* 左マージンを広くする */
+               margin-right: 60px; /* 右マージンを広くする */
+           }
+        </style>
+    <style>
+        .styleRef { 
+            text-indent: -40px; /* 最初の行の字下げを逆方向に */
+            margin-left: 10px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+    <style>
+        .styleBullet { 
+            text-indent: -20px; /* 最初の行の字下げを逆方向に */
+            margin-left: 30px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+<style>
+.container {
+  display: flex;
+  flex-wrap: wrap;
+}
+.column {
+  flex: 0.50%; /* 幅を50%に設定して2列に */
+  box-sizing: border-box;
+  padding: 10px;
+}
+</style>
+
+    </head>
+    <body>
+        <h1><center>Generative Artificial Intelligence<br><span style="color:blue;">生成AI</span></center></h1>
+
+<strong>Raphaël Millière</strong><br>
+University of Oxford<br>
+<br>
+<strong>Cameron Buckner</strong><br>
+University of Florida
+
+<h2>4 Implications and Future Directions<span style="color:blue;">示唆と今後の方向性</span></h2>
+
+<p>
+So far we have been concerned mainly with empirical and methodological questions: how generative AI models work, how their capacities
+can be tested behaviorally, and how we can investigate the computations and representations that underlie them. This evidence bears on
+philosophical questions, old and new, about the nature of AI systems
+and how they compare to human cognition. This closing section takes
+up three of them: whether systems trained primarily on text represent
+the world beyond text, whether they reason, and whether they can be
+ascribed agency or consciousness.
+
+<br><span style="color:blue;">
+これまで私たちは、主に経験的かつ方法論的な問い――生成AIモデルはどのように機能するのか、その能力を行動レベルでどのように検証できるのか、そして、それらの根底にある計算や表現をどのように探究できるのか――に焦点を当ててきました。こうした知見は、AIシステムの性質や、それが人間の認知とどのように比較されるのかといった、古くからの、あるいは新たな哲学的問いと深く関わっています。本稿の締めくくりとして、そうした問いの中から3つを取り上げます。すなわち、主にテキストで学習されたシステムは、テキストの枠を超えた世界を表現しているのか、それらは推論を行っているのか、そして、それらに主体性や意識を帰属させることができるのか、という点です。
+</span>
+</p>
+
+<h3>4.1 Representing the External World <span style="color:blue;">外部世界を表現すること</span></h3>
+
+<p>
+Generative AI models are mostly trained on pre-existing datasets, without direct interaction with the world. LLMs in particular are trained
+primarily on text scraped from the internet. Yet they generate sentences
+that seem meaningful to us and appear to be about the world we inhabit.
+This raises deep philosophical questions about whether they can refer
+to the external world and whether they possess internal representations
+with extralinguistic content.
+
+<br><span style="color:blue;">
+生成AIモデルの多くは、現実世界と直接関わることなく、既存のデータセットを用いて学習されている。特に大規模言語モデル（LLM）は、主にインターネットから収集されたテキストデータで学習される。それにもかかわらず、これらのモデルは、私たちにとって意味があるように思われ、私たちが生きる世界について語っているかのような文章を生成する。このことは、それらが果たして外部世界を指し示すことができるのか、また、言語以外の内容を含む内部表現を備えているのかという、深遠な哲学的問いを投げかけている。
+</span>
+</p>
+
+<h4>4.1.1 Meaning and Reference <span style="color:blue;">意味と指示</span></h4>
+
+<p>
+Language models appear to face a version of the grounding problem
+posed by Harnad (1990): how can a system’s internal states and outputs
+be about things in the world, rather than merely related to other states
+and outputs? Suppose, as Harnad suggests, that you tried to learn a
+new language from scratch by studying a monolingual dictionary. Each definition introduces further undefined words, such that you would be
+stuck in “a merry-go-round, passing endlessly from one meaningless
+symbol or symbol-string (the definiens) to another (the definiendum),
+never coming to a halt on what anything meant” (p. 339). A language
+model trained exclusively on a text corpus seems to be in an analogous predicament. It can learn the statistical patterns of co-occurrence
+between words, but modeling such patterns does not by itself seem
+sufficient to connect its tokens to their nonlinguistic referents, independently of how human readers interpret its outputs (Coelho Mollo
+& Millière, 2026). This motivates the critical view that LLMs are constitutively unable to learn the meanings of linguistic terms (Bender &
+Koller, 2020), and indeed that their outputs are intrinsically meaningless (Hattiangadi & Schoubye, 2026) even if they might be fictionally
+meaningful via a form of make-believe (Mallory, 2023).
+
+<br><span style="color:blue;">
+言語モデルは、ハーナッド（Harnad, 1990）が提起した「意味の根拠付け問題（grounding problem）」の一種に直面しているように思われる。すなわち、あるシステムの内部状態や出力が、単に他の状態や出力と関連しているというだけでなく、いかにして「世界の事物」を指し示す（それらに関するものとなる）ことができるのか、という問いである。ハーナッドが指摘するように、もし単一言語の辞書だけを頼りにゼロから新しい言語を学ぼうとしたらどうなるだろうか。辞書の各定義には、さらに定義されていない別の語が含まれているため、人は「無意味な記号や記号列（定義項）から別の記号や記号列（被定義項）へと際限なくたらい回しにされる『メリーゴーラウンド』」に陥り、結局、何が何を意味するのかという地点にたどり着くことはできない（p. 339）。テキストコーパスのみを用いて学習された言語モデルも、これと似たような窮状にあると考えられる。言語モデルは単語間の共起に関する統計的パターンを学習することはできるが、そうしたパターンをモデル化するだけでは、トークンを言語外の指示対象と結びつけるには不十分であるように思われる。これは、人間がその出力をどう解釈するかとは独立した話である（Coelho Mollo & Millière, 2026）。このことから、「大規模言語モデル（LLM）は、その構成上、言語的用語の意味を学習することができない」という批判的な見解が導かれる（Bender & Koller, 2020）。実際、LLMの出力は本質的に無意味であるという主張もある（Hattiangadi & Schoubye, 2026）。もっとも、「見立て（make-believe）」のような形を通じて、フィクションとして意味を持つ可能性はあるかもしれない（Mallory, 2023）。
+</span>
+</p><p>
+
+This debate depends on substantive metasemantic commitments.<sup>8</sup>
+A first line of response to the critical view draws on the externalist
+theories of reference of Kripke (1980) and Putnam (1975). According to
+these theories, linguistic expressions can refer to objects in the world
+not through speakers’ descriptive knowledge or direct experience, but
+through causal-historical chains connecting current usage to an initial
+“baptism,” and through deference to other speakers in a division of
+linguistic labor. If the training data contains referential terms embedded in such chains, LLMs may inherit these referential connections
+(Mandelkern & Linzen, 2024). Kripke’s arguments from ignorance and
+error show that speakers can refer successfully with minimal or even
+incorrect beliefs about referents. By the same token, words generated
+by LLMs could refer to extralinguistic entities and properties, provided
+LLMs belong to a linguistic community with the right causal-historical
+connections between words and referents.<sup>9</sup>
+
+
+<br><span style="color:blue;">
+この議論は、実質的なメタ意味論的立場に依拠している。<sup>8</sup> この批判的見解に対する一つの応答として、クリプキ（1980）やパトナム（1975）による指示の外在主義理論を援用するアプローチがある。これらの理論によれば、言語表現が世界の対象を指示するのは、話し手による記述的な知識や直接的な経験を通じてではなく、現在の使用と最初の「命名（洗礼）」とを結びつける因果的・歴史的な連鎖、あるいは「言語的労働の分業」において他の話し手に依拠することを通じてである。もし学習データに、そのような連鎖に組み込まれた指示的語彙が含まれていれば、大規模言語モデル（LLM）もまた、こうした指示的つながりを継承しうる（Mandelkern & Linzen, 2024）。クリプキが「無知」や「誤り」に関する議論を通じて示したように、話し手は、指示対象について最小限の信念しか持っていない場合や、さらには誤った信念を持っている場合であっても、対象を正しく指示することができる。同様に、LLMが生成する語彙も、もしLLMが、語と指示対象との間に適切な因果的・歴史的つながりを持つ言語共同体の一部であるならば、言語外の対象や性質を指示しうるのである。<sup>9</sup>
+</span>
+</p><p style="padding-left:4em;">
+
+<sup>8</sup> A semantic theory specifies what the meanings of expressions are, whereas a metasemantic theory explains the facts about language users and the world in virtue of
+which those expressions have those meanings.
+
+<br><span style="color:blue;">
+意味論的理論は、表現の意味がどのようなものかを規定する。それに対してメタ意味論的理論は、言語使用者や世界に関する事実を説明するものであり、それらの事実によって、各表現がそうした意味を持つことになるのである。
+</span>
+</p><p style="padding-left:4em;">
+
+<sup>9</sup> This presupposes that LLMs’ outputs token the same word types as the outputs of
+the community whose causal-historical connections they inherit. Since LLMs process
+and generate tokenized text in which individual tokens often correspond to subword
+units rather than complete words, this is not a trivial assumption: which word an
+utterance tokens plausibly depends on how it was produced (Stojnić, 2022).
+
+<br><span style="color:blue;">
+これは、LLMの出力が、それらが因果的・歴史的なつながりを継承しているコミュニティの出力と、同じ単語タイプをトークンとして構成しているという前提に基づいている。しかし、LLMはテキストをトークン化して処理・生成する際、個々のトークンが完全な単語ではなくサブワード単位に対応していることが多いため、この前提は自明なものではない。ある発話がどの単語をトークンとして構成するかは、その発話がどのように生成されたかによって変わり得るからである（Stojnić, 2022）。
+</span>
+</p><p>
+
+The externalist strategy faces a challenge about the role of intentions in reference transmission (Ostertag, 2025): on Kripke’s account,
+a speaker must intend to use a name with the same reference as the
+person from whom they learned it, and it is unclear whether LLMs can
+form such intentions. One way to rescue the claim that LLMs’ outputs
+refer is to embrace a more “austere” account of reference borrowing
+that simply involves mechanical repetition instead of requiring intentions (Pepp, 2026). A similarly minimalist view, which Lederman and
+Mahowald (2024) call bibliotechnism, holds that LLMs are just cultural
+technologies like books and libraries (Farrell, Gopnik, Shalizi, & Evans,
+2025). On this view, their outputs are derivatively meaningful because
+they causally inherit meaning from the human-produced text in their
+training data. For Borg (2026), such inherited, derived meaning is
+sufficient for the outputs of LLMs to have type-level semantic content,
+through semantic deference to the linguistic community, even though
+LLMs lack the “original intentionality” required for agency or conscious
+understanding (see also Grindrod, 2024, who argues that LLM outputs
+can have linguistic intentionality without mental intentionality).
+
+<br><span style="color:blue;">
+外在主義的なアプローチは、指示の伝達における「意図」の役割をめぐる課題に直面している（Ostertag, 2025）。クリプキ（Kripke）の説によれば、話し手は、ある名前を用いる際、その名前を学んだ相手と同じ対象を指示する意図を持たなければならない。しかし、大規模言語モデル（LLM）がそのような意図を形成できるかどうかは不明確である。LLMの出力が指示を行うという主張を救う一つの方法は、指示の継承（reference borrowing）について、意図を必要とせず、単なる機械的な反復を伴うような、より「簡素な」説明を採用することである（Pepp, 2026）。これと似たミニマリスト的な見解として、LedermanとMahowald（2024）が「ビブリオテクニズム（bibliotechnism）」と呼ぶものがある。これは、LLMを、書籍や図書館のような文化的な技術に過ぎないとみなす立場である（Farrell, Gopnik, Shalizi, & Evans, 2025）。この見解によれば、LLMの出力が意味を持つのは派生的な形においてであり、それは学習データに含まれる人間が作成したテキストから、因果的なプロセスを通じて意味を継承しているからである。Borg（2026）によれば、こうした継承され派生した意味があれば、LLMの出力は（言語共同体に対する意味的な依存を通じて）タイプ・レベルの意味論的内容を持つには十分である。たとえLLMが、主体性や意識的な理解に必要な「本来的な意図性（original intentionality）」を欠いていたとしても、そう言えるのである（Grindrod, 2024も参照。同氏は、LLMの出力は、心的意図性を伴わなくとも、言語的意図性を持ちうると論じている）。
+</span>
+</p><p>
+
+A further challenge for these intention-free views is what Lederman
+and Mahowald (2024) call the “novel reference problem.” LLMs appear
+able to introduce new names for entities, including entities they create (such as components of ASCII art drawn via text). Novel reference
+seems to require some form of referential intention, which mechanical transmission from the training data presumably cannot provide.
+Lederman and Mahowald therefore argue that interpretationism offers
+an alternative to bibliotechnism. If attributing beliefs and intentions
+to LLMs explains their behavior well (that is, accurately, across many
+circumstances, and tractably), then they can be said to have such attitudes, understood in this deflationary way, including the referential
+intentions needed to introduce new names.
+
+<br><span style="color:blue;">
+こうした「意図を前提としない」見解に対するさらなる課題として、レダーマンとマホワルド（2024）が「新たな指示の問題（novel reference problem）」と呼ぶものがある。大規模言語モデル（LLM）は、対象物に対して新たな名称を導入できるかのように見える。これには、LLM自身が作り出した対象物（例えば、テキストで描かれたアスキーアートの構成要素など）も含まれる。新たな名称を導入する行為には、何らかの「指示的意図」が必要であるように思われるが、学習データから機械的に伝達される情報だけでは、そのような意図を供給することはできないはずである。そこでレダーマンとマホワルドは、「解釈主義（interpretationism）」が「書物主義（bibliotechnism）」に代わる選択肢になると論じている。もしLLMに信念や意図を帰属させることで、その振る舞いをうまく（すなわち、多くの状況下で正確かつ扱いやすく）説明できるのであれば、LLMは（この「縮減的」な意味において）そうした態度を備えていると言える。これには、新たな名称を導入するために必要な「指示的意図」も含まれる。
+</span>
+</p><p>
+
+An alternative metasemantic strategy sidesteps the challenges to externalism by drawing instead on conceptual role semantics. On this view,
+meaning arises from the network of inferential roles a concept plays
+within a wider system (Block, 1986). For Piantadosi and Hill (2022), the
+performance of LLMs suggests that they are learning these conceptual
+roles. Many meaningful concepts, like “justice” or “perpetual motion
+machine,” lack clear real-world referents and derive their meaning from
+their position within a web of related concepts. Text is a rich source of
+evidence for these relationships, since it is produced by humans who
+use the concepts; so, on their view, LLMs can learn important aspects
+of the relevant conceptual roles without direct interaction with the
+world. Block himself, however, held that conceptual role fixes only the
+narrow aspect of meaning (what’s “in the head”), not reference or truth
+conditions, which his two-factor theory assigns to a second, external
+factor. The view also faces familiar objections, such as radical meaning
+holism: any revision to one part of the conceptual network threatens
+to change all meanings within the system (but see Grindrod, Porter, &
+Hansen, 2026). There is also a problem specific to LLMs. For Block, a
+conceptual role is a causal role that mediates between sensory inputs
+and behavioral outputs, neither of which an LLM has in any straightforward sense, so it is an open question whether the statistical correlations
+LLMs learn from text instantiate such roles or merely simulate them
+(see Section 4.1.3 for a discussion of multimodal models).
+
+<br><span style="color:blue;">
+メタ意味論における代替的なアプローチとして、「概念役割意味論（conceptual role semantics）」に依拠することで、外在主義が直面する課題を回避しようとするものがある。この見解によれば、
+意味とは、ある概念がより広範なシステムの中で果たす推論的役割のネットワークから生じるものである（Block, 1986）。
+PiantadosiとHill（2022）は、大規模言語モデル（LLM）の性能から、それらがこうした概念的役割を学習していることが示唆されると論じている。「正義」や「永久機関」のように、現実世界に明確な指示対象を持たない概念は多く、それらの意味は、関連する概念の網の目の中での位置づけから導き出される。テキストは、それらの概念を用いる人間によって生成されるものであるため、こうした関係性を示す豊富な証拠源となる。したがって、この見解に立てば、LLMは現実世界と直接やり取りすることなく、関連する概念的役割の重要な側面を学習できることになる。ただし、ブロック（Block）自身は、概念的役割が決定するのは意味の「狭義の側面」（すなわち「頭の中」にあるもの）に過ぎず、指示対象や真理条件は決定しないと考えていた。彼の二要因説（two-factor theory）では、指示対象や真理条件は、第二の「外的」要因に帰属させられている。また、この見解は「急進的な意味全体論（radical meaning holism）」といった、よく知られた反論にも直面する。すなわち、概念ネットワークの一部が修正されると、システム内のすべての意味が変化してしまう恐れがあるという問題である（ただし、Grindrod, Porter, & Hansen, 2026を参照）。さらに、LLM特有の問題も存在する。ブロックにとって概念的役割とは、感覚入力と行動出力とを媒介する因果的役割のことであるが、LLMは（単純な意味では）そのどちらも持っていない。そのため、LLMがテキストから学習する統計的相関関係が、そうした役割を実際に実現しているのか、それとも単にシミュレートしているに過ぎないのかは、未解決の問題である（マルチモーダルモデルに関する議論については、4.1.3節を参照）。
+</span>
+</p>
+
+<h4>4.1.2 From Meaning to World Models <span style="color:blue;">意味から世界モデルへ</span></h4>
+<p>
+Debates about semantic content in LLMs extend beyond their outputs to
+questions about their internal representations. Machine learning practitioners often use the term “representation” loosely for any activation
+pattern that correlates with an input feature or mediates between layers.1<sup>10</sup> However, many philosophers of cognitive science demand a more
+substantial notion that captures the explanatory role of representations.
+Many theories of representational content, especially those rooted in
+naturalistic traditions, agree on two main conditions for content determination, which underlie the first two of Harding’s conditions in
+Section 3.2.1:<sup>11</sup>
+
+
+<br><span style="color:blue;">
+大規模言語モデル（LLM）における意味的内容をめぐる議論は、その出力にとどまらず、内部表現に関する問いにまで及んでいる。機械学習の実践者たちは、「表現」という用語を、入力特徴量と相関する活性化パターンや、層の間を媒介する活性化パターン全般を指すものとして、しばしば緩やかに用いている。しかし、認知科学の哲学者の多くは、表現が果たす説明的な役割を捉えるような、より実質的な概念を求めている。
+表象的内容に関する理論の多く、とりわけ自然主義的な伝統に根ざした理論では、内容を決定するための主要な条件として2つの点が共通して挙げられる。これらは、3.2.1節で示されたハーディング（Harding）の条件のうち、最初の2つの条件の根底にあるものである。
+</span>
+</p><p style="padding-left:4em;">
+
+<sup>10</sup> At the opposite end, some authors contend that representation is a demanding,
+personal-level psychological capacity, manifested in behaviors such as drawing a
+map from memory, and that representational vocabulary should not be applied to
+the neural mechanisms underlying such behaviors (Krakauer, 2025). On this view,
+applying the term to the internal states of generative AI models would likewise be a
+nonstarter. By contrast, mainstream naturalistic accounts of representation treat the
+question whether artificial neural networks have representational content (and, if so,
+what content) as an empirical one.
+
+<br><span style="color:blue;">
+対極的な見解として、一部の著者は、表象（representation）とは高度な個人的レベルの心理的能力であり、記憶を頼りに地図を描くといった行動に現れるものであると主張している。彼らによれば、こうした行動の根底にある神経メカニズムに対して「表象」という用語を用いるべきではない（Krakauer, 2025）。この考え方に従えば、生成AIモデルの内部状態に対してこの用語を適用することも、そもそも成立しないということになる。これに対し、表象に関する主流の自然主義的な説明では、人工ニューラルネットワークが表象的内容を持つかどうか（持つとすれば、どのような内容か）という問いを、経験的な問題として扱う。
+</span>
+</p><p style="padding-left:4em;">
+
+<sup>11</sup> As with linguistic expressions, some theories specify what the contents of mental
+representations are, while others, usually called psychosemantic theories, explain
+the facts about a system and its environment in virtue of which the representations
+have those contents. For major statements of naturalistic theories of representation,
+see Millikan (1984), Neander (2017), and Shea (2018).
+
+<br><span style="color:blue;">
+言語表現の場合と同様に、心的表象の内容が何であるかを特定する理論もあれば、システムとその環境との間のどのような事実によって表象がそうした内容を持つことになるのかを説明する理論（一般に「心理意味論的理論」と呼ばれる）もある。表象に関する自然主義的理論の主要な論述については、Millikan (1984)、Neander (2017)、および Shea (2018) を参照のこと。
+</span>
+</p><p>
+
+<strong>Tracking Condition.</strong>　For a pattern of activation \(𝑅\) in a neural network
+to represent a feature \(𝑍\) in the context of a given task, it must track \(𝑍\),
+in the simplest case by bearing correlational information about \(𝑍\) such
+that instantiations of \(𝑍\) reliably cause \(𝑅\) (Dretske, 1981).
+
+<br><span style="color:blue;">
+<strong>追跡条件。</strong>ニューラルネットワークにおける活性化パターン \(R\) が、特定のタスクの文脈において特徴 \(Z\) を表現するためには、\(R\) が \(Z\) を「追跡」していなければならない。最も単純なケースでは、これは \(R\) が \(Z\) に関する相関的な情報を保持していることを意味し、具体的には、\(Z\) が生起した際に確実に \(R\) が引き起こされるような状態を指す（Dretske, 1981）。
+</span>
+</p><p>
+
+<strong>Use Condition.</strong>　It must also be the case that the system uses that
+information to succeed at the task: \(𝑅\) represents \(𝑍\) because it drives
+computations and outputs appropriate for dealing with \(𝑍\) (Shea, 2018).
+If \(𝑅\) were altered, the system’s behavior should change in a way that
+makes sense given the putative content of \(𝑅\).
+
+<br><span style="color:blue;">
+<strong>使用条件。</strong>　さらに、システムがその情報を用いて課題を遂行しているということも条件となる。すなわち、\(R\) が \(Z\) を表しているのは、それが \(Z\) に対処するのに適した計算や出力を生み出すからである（Shea, 2018）。もし \(R\) が変更されたならば、システムの振る舞いは、\(R\) が持つとされる内容に照らして理にかなった形で変化するはずである。
+</span>
+</p><p>
+
+However, these two conditions do not provide a standard of correctness for representation on their own. To take a now classic example,
+consider a frog that snaps at flies. The neural state that triggers the
+snapping behavior is typically caused by a real fly; but a small dark pellet
+flicked across the frog’s field of view might cause the same state. If a state
+represents whatever reliably causes it, then we would have to say that
+the state does not represent fly but something like fly-or-pellet,
+and that the frog snapping at a pellet did not in fact misrepresent it
+(this is known as the disjunction problem). Any adequate theory of
+representation must therefore say what makes a representation correct
+rather than incorrect (Dretske, 1986). Many naturalistic theories appeal
+to the state’s function to flesh out that normative constraint. Teleosemantic theories, in particular, hold that states acquire functions they are
+supposed to perform through selection or learning (Millikan, 1984; Shea,
+2018). Frogs whose state responded to flies ate better, so detecting flies
+is what the state was selected for by evolution; it therefore represents
+fly (or, on some versions, frog food), and it misrepresents when a
+pellet sets it off. AI systems like LLMs have no such evolutionary history,
+but their internal states do undergo a selection process via training,
+which arguably supplies them with normative functions (Mallory, 2026;
+Shea, 2018).<sup>12</sup>
+
+
+<br><span style="color:blue;">
+しかし、これら二つの条件だけでは、表象の正しさを判断する基準にはならない。よく知られた例を挙げよう。
+ハエに飛びつくカエルの場合を考えてみてほしい。この飛びつく行動を引き起こす神経状態は、通常、本物のハエによって生じるものだが、カエルの視野を横切る小さな黒い粒（ペレット）によっても、同じ状態が引き起こされる可能性がある。もしある状態が、それを確実に引き起こす対象を表象しているのだとすれば、その状態は「ハエ」を表象しているのではなく、「ハエ、あるいは小さな粒」といったものを表象していることになってしまう。そうなると、カエルが小さな粒に向かって飛びついたとしても、それは実際には「誤った表象」ではないということになる（これは「選言問題」として知られている）。したがって、妥当な表象理論であれば、何が表象を「誤り」ではなく「正しい」ものにするのかを説明できなければならない（Dretske, 1986）。多くの自然主義的な理論では、こうした規範的な制約を具体化するために、その状態が持つ「機能」に注目する。特に「目的論的意味論（teleosemantic theories）」と呼ばれる理論群では、ある状態が果たすべき機能は、選択や学習を通じて獲得されるものだと考えられている（Millikan, 1984; Shea, 2018）。ハエに反応する状態を持つカエルはよりうまく餌を食べることができたため、進化の過程で、ハエを検知するという機能のためにその状態が選択されたのである。したがって、その状態は「ハエ」（あるいは、見解によっては「カエルの餌」）を表象しており、小さな粒に反応してその状態が生じた場合には、それは「誤った表象」となる。LLM（大規模言語モデル）のようなAIシステムには、こうした進化の歴史は存在しない。しかし、その内部状態は学習を通じて選択のプロセスを経ており、このプロセスが、それらの状態に規範的な機能を与えていると考えられる（Mallory, 2026; Shea, 2018）。<sup>12</sup>
+</span>
+</p><p style="padding-left:4em;">
+
+<sup>12</sup> Not all naturalistic theories hold that a state’s function must be fixed by its history. For
+example, Nanay (2014) grounds it in what a state would now contribute to the system,
+and Buckner (2022) proposes a “forward-looking” theory on which a representation’s
+content is what the agent’s own error-correction mechanisms are disposed to make it
+a better indicator of over time. It is not entirely clear how the second theory might
+apply to systems like LLMs, whose parameters no longer undergo updates after
+training.
+
+<br><span style="color:blue;">
+自然主義的な理論のすべてが、ある状態の機能はその歴史によって決定されなければならないと主張しているわけではない。例えば、ナナイ（Nanay, 2014）はその機能を、ある状態が現在システムに対してどのような寄与をもたらすかという点に求めている。またバックナー（Buckner, 2022）は、「未来志向的」な理論を提唱しており、それによれば、ある表象の内容とは、エージェント自身の誤り訂正メカニズムが、時間をかけてその表象をより優れた指標へと改善していくようなもの、ということになる。もっとも、この後者の理論が、学習終了後にパラメータが更新されなくなるLLM（大規模言語モデル）のようなシステムにどのように適用され得るのかは、必ずしも明らかではない。
+</span>
+</p><p>
+
+As Harding (2023) argues, these conditions can be operationalized
+so that representational claims about LLMs become empirically testable.
+For an activation pattern hypothesized to represent the grammatical
+number of a sentence’s subject, the Tracking Condition is tested by
+whether a probe decodes the subject’s number from held-out sentences
+(Section 3.2.1), and the Use Condition by whether removing that information degrades the model’s subject-verb agreement (Section 3.2.2).
+
+<br><span style="color:blue;">
+Harding (2023) が論じているように、これらの条件を操作的に定義することで、大規模言語モデル（LLM）に関する「表現」の主張を実証的に検証可能なものにすることができる。文の主語の「数（文法的な数）」を表現していると仮定される活性化パターンについて、「追跡条件（Tracking Condition）」は、プローブ（探査器）を用いて、学習に使用されなかった文から主語の数を復号できるかどうかによって検証される（3.2.1節）。一方、「使用条件（Use Condition）」は、その情報を除去した際に、モデルにおける主語と動詞の一致（主語・動詞の呼応）の精度が低下するかどうかによって検証される（3.2.2節）。
+</span>
+</p><p>
+
+These two tests show that an activation pattern carries decodable
+information about a feature and that the model’s behavior causally
+depends on it. They do not show that the pattern can be correct or
+incorrect about the feature; as we have seen, for that we need a standard
+of correctness. Given such a standard, misrepresentation too can be
+tested (Harding, 2023).<sup>13</sup> In our example, the model might wrongly
+predict a plural verb for a sentence with a singular subject; in this
+case, the probe might read the activation pattern as plural. If intervening to shift the activation pattern toward what the probe decodes
+as singular restores the prediction of a singular verb, this provides
+defeasible evidence that the error was an instance of misrepresentation.
+The intervention is designed to change only what the activation pattern
+encodes about the subject’s number, and it leaves the computations
+downstream of the activation pattern as they were. Had a correct representation been misused downstream, the probe should have read
+singular to begin with, and there would have been nothing in the
+activation pattern to correct.
+
+<br><span style="color:blue;">
+これら二つのテストは、活性化パターンが特定の属性に関する解読可能な情報を保持しており、モデルの挙動がその情報に因果的に依存していることを示している。ただし、これらのテストは、そのパターンが当該属性に関して「正しい」か「誤っている」かを示すものではない。前述の通り、それを判断するには正しさの基準が必要となるからである。そのような基準があれば、「誤った表現（misrepresentation）」についても検証が可能である（Harding, 2023）<sup>13</sup>。例えば、単数主語の文に対してモデルが誤って複数形の動詞を予測してしまう場合、プローブ（解析ツール）は活性化パターンを「複数」として読み取るかもしれない。ここで、活性化パターンをプローブが「単数」と解読するような状態へと変化させる介入を行い、それによって単数形の動詞の予測が回復するならば、その誤りは「誤った表現」の一例であったという、反証可能な証拠が得られたことになる。この介入は、活性化パターンが主語の数に関して符号化している情報のみを変化させるよう設計されており、活性化パターンより後段の計算過程には手を加えない。もし後段の処理において正しい表現が誤用されていたのだとすれば、プローブは最初から「単数」と読み取っていたはずであり、活性化パターンの中に修正すべき箇所は存在しなかったことになる。
+</span>
+</p><p style="padding-left:4em;">
+
+<sup>13</sup> This diagnostic is Harding’s operationalization of her “Misrepresentation” criterion. As
+Chalmers (2025) remarks, the possibility of misrepresentation seems less a principle
+for determining mental content than a condition of adequacy on a theory of content
+determination; this is why the test holds only relative to such a theory.
+
+<br><span style="color:blue;">
+この診断手法は、ハーディング（Harding）が自身の「誤表象（misrepresentation）」基準を操作的に定式化したものである。チャーマーズ（Chalmers, 2025）が指摘するように、「誤表象」の可能性というものは、心的内容を決定するための原理というよりは、むしろ内容決定理論が満たすべき妥当性の条件に近い。このため、このテストは、そうした理論との関連においてのみ成立するものとなる。
+</span>
+</p><p>
+
+Empirical research using probes and causal interventions provides
+converging evidence that LLMs represent syntactic features (see Millière,
+2026 for a review). This is consistent with the hypothesis that nexttoken prediction puts strong selection pressure on the internal states
+of LLMs to track the syntactic roles of tokens. But that is a narrowly
+intra-linguistic function, which shapes internal states for minimizing
+prediction error over text rather than for tracking extra-linguistic properties. A further question is whether LLMs can acquire representations
+about the world, that is, about extra-linguistic entities, properties, and
+events. On the naturalistic picture just sketched, they would need both
+appropriate causal-informational relations to the world and a learning
+history that has given them the function of carrying this information.
+The causal-informational link, though indirect, plausibly runs through
+the training corpus, which is itself causally shaped by human interaction
+with the world (Section 4.1.1). Next-token prediction by itself may not
+be an objective that endows internal states with the requisite worldinvolving function (Butlin, 2023), though successful prediction arguably
+already selects for some sensitivity to worldly structure. Coelho Mollo
+and Millière (2026) suggest that the requisite selection history can be
+found in the post-training of LLMs, particularly in fine-tuning on human
+preferences, where internal states are selected for their contribution to
+outputs that satisfy world-involving norms such as factual accuracy. If
+this is right, systems trained entirely on text can acquire representations
+about extra-linguistic reality.
+
+<br><span style="color:blue;">
+プローブや因果的介入を用いた実証研究は、LLM（大規模言語モデル）が統語的特徴を表現していることを示す収束的な証拠を提供している（レビューについてはMillière, 2026を参照）。これは、「次トークン予測」という課題が、LLMの内部状態に対して、トークンの統語的役割を追跡するよう強い選択圧をかけるという仮説と整合的である。しかし、これはあくまで言語内部に閉じた機能であり、その内部状態は、言語外の特性を追跡するためではなく、テキスト上の予測誤差を最小化するために形成されるものである。ここでさらなる問いが生じる。LLMは、世界に関する表現、すなわち言語外の対象、特性、出来事に関する表現を獲得できるのだろうか。前述の自然主義的な見方に従えば、そのためには、世界との適切な「因果的・情報的関係」と、そうした情報を保持する機能をモデルに与えるような「学習履歴」の両方が必要となる。この因果的・情報的なつながりは間接的ではあるが、おそらくは学習コーパスを介して成立していると考えられる。なぜなら、そのコーパス自体が、人間が世界と関わることによって因果的に形成されたものだからである（4.1.1節）。次トークン予測という目的だけでは、内部状態に、世界と関わるために必要な機能を持たせるには不十分かもしれない（Butlin, 2023）。とはいえ、予測を成功させるためには、世界の構造に対するある種の感度が選択されるはずである。Coelho MolloとMillière（2026）は、このために必要な選択履歴は、LLMの学習後のプロセス、特に人間の好みに合わせたファインチューニング（微調整）に見出せるのではないかと示唆している。このプロセスにおいて、内部状態は、事実の正確さといった「世界に関わる規範」を満たす出力を生み出すことに貢献するものとして選択されるからである。もしこれが正しいとすれば、テキストのみを用いて学習されたシステムであっても、言語外の現実に関する表現を獲得しうるということになる。
+</span>
+</p><p>
+
+A related, if more nebulous, question is whether generative AI models
+learn “world models.” Building on Yildirim and Paul (2024), we can
+define a world model as a structure-preserving, behaviorally efficacious
+representation (or set of representations) of the entities, relations, or
+processes in a system’s environment. “Structure-preserving” is best read
+through structural correspondence theories of representation, on which
+the relation the Tracking Condition requires can be structural rather
+than causal (Shea, 2018; I. Williams, 2026). A set of internal states
+represents a domain by instantiating relations (for example, geometric
+relations in an activation space) that mirror the relations among entities
+in the domain. Structural similarity alone cannot ground content, since
+such correspondences are ubiquitous. In line with the Use Condition,
+the system must also exploit the correspondence, so that its success at
+its task depends on it.
+
+<br><span style="color:blue;">
+これに関連する、より曖昧な問いとして、生成AIモデルが「世界モデル」を学習しているのかという問題がある。YildirimとPaul（2024）の議論を足がかりにすれば、世界モデルとは、あるシステムを取り巻く環境内の実体、関係、あるいはプロセスについて、その構造を保持し、かつ行動上の有効性を持つような表現（あるいは表現の集合）であると定義できる。「構造を保持する（structure-preserving）」という概念は、表現に関する「構造的対応理論」の枠組みで解釈するのが妥当である。この理論によれば、「追跡条件（Tracking Condition）」が要求する関係性は、因果的なものだけでなく、構造的なものであり得る（Shea, 2018; I. Williams, 2026）。内部状態の集合が特定の領域を表現するとは、その領域内の実体間に存在する関係を（例えば活性化空間における幾何学的な関係として）内部で再現することを意味する。しかし、単なる構造的類似性だけでは、表現の「内容」を根拠づけることはできない。なぜなら、そのような対応関係は至る所に遍在しているからである。したがって、「使用条件（Use Condition）」に従い、システムはその対応関係を実際に活用し、それによって課題遂行の成否が決まるような状態になっていなければならない。
+</span>
+</p><p>
+
+The most compelling evidence that transformers, and so possibly
+LLMs, can meet this minimal definition comes from models trained in
+formally constrained domains. Othello-GPT is a small language-modellike system that Li et al. (2023) trained on sequences of moves from
+games of the board game Othello instead of natural language. After
+training, it predicts legal moves with almost perfect accuracy. Nanda,
+Lee, and Wattenberg (2023) found that a linear probe could decode the
+occupancy of each square of the board (whether it is occupied by the current player, or by the opponent, or empty) from the model’s activations (Figure 11a). Furthermore, intervening to “flip” the representation
+of a board square changed the model’s next-move prediction in a way
+that was legal on the counterfactual board (Figure 11b). Othello-GPT
+thus appears to be an interesting case of a system that has acquired a
+world model in this minimal sense: its success at making legal moves
+depends on the integrity of its internal map of the board. Whether LLMs
+can exploit structural correspondences to real-world structures is more
+controversial (Coelho Mollo & Millière, 2026; I. Williams, 2026).
+
+<br><span style="color:blue;">
+Transformer（ひいてはLLM）がこの最小限の定義を満たし得ることを示す最も説得力のある証拠は、厳密な制約のある領域で学習されたモデルから得られる。「Othello-GPT」は、Liら（2023）が自然言語の代わりにボードゲーム「オセロ」の着手手順（棋譜）を用いて学習させた、小規模な言語モデルのようなシステムである。学習後、このモデルはルール上許容される着手をほぼ完璧な精度で予測するようになった。Nanda, Lee, and Wattenberg（2023）は、モデルの活性化状態から、盤上の各マスがどのような状態にあるか（現在のプレイヤーの石があるか、相手の石があるか、あるいは空いているか）を、線形プローブを用いて読み取れることを明らかにした（図11a）。さらに、盤上の特定のマスに対応する内部表現を「反転」させる介入を行ったところ、モデルによる次の一手の予測が変化し、その結果は、仮想的に変更された盤面においてもルール上妥当なものとなっていた（図11b）。したがってOthello-GPTは、この最小限の意味における「世界モデル」を獲得したシステムの一例として興味深い。なぜなら、このモデルがルールに沿った着手を行えるかどうかは、その内部に保持された盤面の地図が正確であるかどうかに依存しているからである。一方、LLMが現実世界の構造との構造的な対応関係を活用できるかどうかについては、議論が分かれている（Coelho Mollo & Millière, 2026; I. Williams, 2026）。
+</span>
+</p><p>
+
+Figure 11. Othello-GPT’s internal board (adapted from Nanda et al., 2023). (a) The
+model receives only a sequence of six move tokens as input; a linear probe on its
+activations recovers the state of the board, classifying each square relative to the
+player to move as player, opponent, or empty. (b) Pushing the representation of
+D4 toward “player” makes the model predict two moves (B4, G4) that are legal only
+on that counterfactual board.
+
+<br><span style="color:blue;">
+図11. Othello-GPTの内部盤面（Nanda et al., 2023より改変）。(a) モデルは6つの着手トークンの系列のみを入力として受け取る。その活性化に対して線形プローブを適用することで、盤面の状態を復元できる。具体的には、各マスが「手番のプレイヤーから見て」自分、相手、あるいは空のいずれであるかを分類する。(b) D4マスの表現を「自分」の状態へと寄せるように操作すると、モデルは、その反事実的な盤面においてのみ合法となる2つの着手（B4、G4）を予測するようになる。
+</span>
+</p><p>
+
+The definition leaves open two questions about how stringent the
+criteria should be. First, must the representations that make up the
+world model be globally coherent? A globally coherent model would
+not just represent individual states or relations but would capture the
+underlying structure of the domain, respecting its global constraints and
+equivalences. Since the “world” of Othello is a closed formal system with
+deterministic rules, Othello-GPT might seem a prime candidate. Yet later
+interpretability work by Lin, Schonbrun, Karvonen, and Rager (2024)
+found evidence that Othello-GPT learns to compute the board state
+using many local decision rules that sometimes conflict but jointly yield
+a statistically reliable prediction. Their best guess is that it learned a
+“bag of independent heuristics” rather than a single, succinct algorithm.
+
+<br><span style="color:blue;">
+この定義は、基準をどの程度厳格にすべきかという点について、2つの疑問を未解決のまま残している。第一に、世界モデルを構成する表現は、全体として整合的（グローバルに整合的）でなければならないのだろうか。全体として整合的なモデルであれば、単に個々の状態や関係を表現するだけでなく、対象領域の根底にある構造を捉え、その領域における全体的な制約や等価性を尊重しているはずである。オセロの「世界」は決定論的な規則を持つ閉じた形式体系であるため、Othello-GPTはその好例のように思えるかもしれない。しかし、Lin、Schonbrun、Karvonen、およびRager（2024）によるその後の解釈可能性に関する研究では、Othello-GPTが盤面状態を計算する際、互いに矛盾することもある多数の局所的な決定規則を用いているという証拠が見つかった。これらの規則は、全体として統計的に信頼できる予測をもたらしている。彼らの推測によれば、Othello-GPTは単一の簡潔なアルゴリズムを学習したのではなく、「独立したヒューリスティクスの集合」を学習したと考えられる。
+</span>
+</p><p>
+
+Second, what kind of behavioral efficacy is required? A stronger
+condition, often implicit in cognitive science, is that the representations
+must support model-based reasoning and planning (Wong et al., 2023).
+A world model in this stronger sense is more than a static map that
+guides immediate responses to inputs or stimuli. It can in principle
+be used “offline” to simulate possible future states, infer unobserved
+causes, and evaluate counterfactual scenarios. A system like OthelloGPT is unlikely to meet this standard. Its board representations guide
+its next-move predictions, but a sophisticated learned policy (a learned
+mapping from board positions straight to moves) would do that too, and
+there is no evidence that the model simulates future move sequences
+(it was trained only to predict legal moves in randomly played games,
+not to win).<sup>14</sup>
+
+
+<br><span style="color:blue;">
+第二に、どのような行動上の有効性が求められるのだろうか。認知科学においてしばしば暗黙の前提とされる、より強力な条件がある。それは、内部表現が「モデルに基づく推論」や「計画立案」を支えるものでなければならない、というものだ（Wong et al., 2023）。この、より強力な意味での「世界モデル」は、入力や刺激に対する即時的な反応を導く単なる静的な地図にとどまらない。原理的には、このモデルを「オフライン」で用いて、起こりうる将来の状態をシミュレートしたり、観察されていない原因を推論したり、あるいは反事実的なシナリオを評価したりすることが可能である。OthelloGPTのようなシステムがこの基準を満たしている可能性は低い。その盤面表現は次の一手の予測を導くものだが、盤面配置から直接「次の一手」へと写像するよう学習された高度な方策（ポリシー）であっても、同様の予測は可能だからだ。また、このモデルが将来の手順をシミュレートしているという証拠も存在しない（そもそもこのモデルは、勝利を目指すためではなく、ランダムに行われた対局において「合法手」を予測することだけを目的として学習されたものである）。<sup>14</sup>
+</span>
+</p><p style="padding-left:4em;">
+
+<sup>14</sup> Though see Jenner et al. (2024) for causal evidence that a chess-playing transformer
+represents its own next move, two plies (half-moves) ahead, in some positions, and
+uses that representation to choose its current move. Lindsey et al. (2025) also report
+causal evidence that an LLM plans ahead, selecting candidate rhyming words before
+writing a line of poetry and using them to shape the line.
+
+<br><span style="color:blue;">
+ただし、チェスを指すTransformerが、特定の局面において2手先（半手2回分）の自らの次の一手を内部表現として保持し、その表現を用いて現在の一手を決定していることを示す因果的証拠については、Jennerら（2024）を参照のこと。また、Lindseyら（2025）も、大規模言語モデル（LLM）が先読みを行っていることを示す因果的証拠を報告している。それによると、LLMは詩の一行を書き出す前に、韻を踏む単語の候補を選択し、それらを用いてその一行を構成しているという。
+</span>
+</p>
+
+<h4>4.1.3 Multimodality and Grounding <span style="color:blue;">マルチモーダリティとグラウンディング</span></h4>
+
+<p>
+As we discussed in Section 1.4, many prominent generative AI systems
+now integrate several input and output modalities. Since these systems
+are trained on more than text alone, one might wonder whether they
+are any more likely than pure language models to represent the external
+world.
+
+
+<br><span style="color:blue;">
+第1.4節で論じたように、現在、多くの主要な生成AIシステムは、複数の入力・出力モダリティを統合している。こうしたシステムはテキスト以外のデータも用いて学習されているため、純粋な言語モデルと比べて、外部世界をより適切に表現できる可能性が高いのではないか、という疑問が生じるかもしれない。
+</span>
+</p><p>
+
+One common strategy for building multimodal systems is to train
+distinct encoders for text and other modalities (e.g., images) that map
+their inputs into a shared embedding space. CLIP, for example, consists
+of a text encoder and an image encoder trained on hundreds of millions
+of image–caption pairs (Radford et al., 2021). It uses a contrastive objective that rewards the model for placing matching images and captions
+close together in the embedding space and mismatched pairs farther
+apart. Other models can then use such representations to generate new
+outputs. Many image generation models based on diffusion, for example, use a model like CLIP to encode a text prompt into vectors that
+guide each denoising step toward producing an image that matches the
+prompt.
+
+<br><span style="color:blue;">
+マルチモーダルシステムを構築するための一般的な戦略の一つに、テキストやその他のモダリティ（画像など）に対してそれぞれ個別のエンコーダーを学習させ、それらの入力を共通の埋め込み空間へと写像するという手法がある。例えばCLIPは、数億組もの「画像とキャプション」のペアを用いて学習された、テキストエンコーダーと画像エンコーダーから構成されている（Radford et al., 2021）。このモデルでは、対応する画像とキャプションのペアが埋め込み空間内で近くに配置されるように、また対応しないペアは遠くに配置されるように促す「対照学習（コントラスティブ学習）」の目的関数が用いられている。こうして得られた表現は、他のモデルにおいて新たな出力を生成するために利用できる。例えば、拡散モデルに基づく多くの画像生成モデルでは、CLIPのようなモデルを用いてテキストプロンプトをベクトルに変換し、そのベクトルをガイドとしてノイズ除去の各ステップを制御することで、プロンプトに合致した画像を生成している。
+</span>
+</p><p>
+
+Multimodal embedding spaces are philosophically interesting because they resemble Harnad’s (1990) own proposed solution to the
+grounding problem. In his own words, “symbolic representations must
+be grounded bottom-up in nonsymbolic representations of two kinds:
+(1) iconic representations, which are analogs of the proximal sensory
+projections of distal objects and events, and (2) categorical representations, which are learned and innate feature detectors that pick out
+the invariant features of object and event categories from their sensory
+projections” (p. 335). Many multimodal models appear, at first blush,
+to implement something like this. In CLIP’s joint embedding space, the
+embedding for the word cat sits closer to the embeddings for images of
+cats than to those for images of other things, and likewise for captions.
+After training, CLIP can identify objects in new images based on the
+learned associations between images and text.
+
+<br><span style="color:blue;">
+マルチモーダルな埋め込み空間は、ハーナッド（Harnad, 1990）が「意味接地問題（grounding problem）」の解決策として提示したものと類似しているという点で、哲学的に興味深い。ハーナッド自身の言葉を借りれば、「記号的表現は、非記号的な二種類の表現に基づいて、ボトムアップ方式で接地（grounding）されなければならない。すなわち、（1）遠隔の対象や出来事が近接感覚器に投影されたものと対応関係にある『図像的表現（iconic representations）』と、（2）対象や出来事のカテゴリーにおける不変的な特徴を、それらの感覚的投影から抽出する（学習的あるいは生得的な）『カテゴリー的表現（categorical representations）』である」（p. 335）。一見したところ、多くのマルチモーダルモデルは、こうした仕組みを実装しているように思われる。例えばCLIPの結合埋め込み空間（joint embedding space）では、「猫」という単語の埋め込みは、他の対象の画像に対応する埋め込みよりも、猫の画像に対応する埋め込みの近くに位置する。キャプションについても同様である。学習を終えたCLIPは、画像とテキストの間に形成された関連付けに基づき、未知の画像に含まれる対象を識別することができるようになる。
+</span>
+</p><p>
+
+Whether multimodality solves the grounding problem is in fact contested. On the one hand, the training data of many multimodal models
+includes nonlinguistic signals like pixel arrays that arguably provide
+more direct causal links to the external world than text-only models
+have. But consider CLIP again. Since both images and their captions
+are shaped by human interactions with the world, CLIP should stand
+in complex, mediated causal-informational relations to the world, so
+the Tracking Condition is plausibly met. On a teleosemantic account,
+however, it is the selection history that fixes the function of the internal
+states, and CLIP’s contrastive learning objective optimizes for matching
+images with their captions. There is no obvious selection pressure for
+internal states that track features of the world beyond what is necessary
+for the matching task, and no clear normative standard for success
+beyond the matching task itself (Coelho Mollo & Millière, 2026). The
+function of these representations is therefore arguably to track correlations between modalities; for example, matching the visual pattern of a
+cat to the word cat. If this is right, then multimodality may enrich the
+information available to the system, but contrastive pre-training alone
+may not provide its representations with the world-involving functions
+required by referential grounding.
+
+<br><span style="color:blue;">
+マルチモーダリティが「グラウンディング問題（意味の根拠付け問題）」を解決するかどうかについては、実際、議論が分かれている。一方では、多くのマルチモーダルモデルの学習データには、画素配列のような非言語的シグナルが含まれている。これらは、テキストのみを用いるモデルと比べて、外部世界とのより直接的な因果的つながりを提供していると言えるかもしれない。しかし、CLIPの例を考えてみよう。画像もそれに対応するキャプションも、人間が世界と関わる中で形成されたものである以上、CLIPは世界に対して、複雑かつ媒介された因果的・情報的な関係にあるはずであり、したがって「追跡条件（Tracking Condition）」は満たされていると考えられる。しかし、テレオセマンティクス（目的論的意味論）の観点から見ると、内部状態の機能を決定するのは「選択の歴史」である。CLIPの対照学習（contrastive learning）の目的は、画像とキャプションを対応させることにある。この対応付けという課題に必要な範囲を超えて、世界の諸特徴を追跡するような内部状態が形成されるための選択圧は存在しないし、対応付けそのもの以外に、成功を判断するための明確な規範的基準も存在しない（Coelho Mollo & Millière, 2026）。したがって、こうした表現の機能は、モダリティ間の相関関係を追跡することにあると考えられる。例えば、「猫」の視覚的パターンと「猫」という単語を対応付けるといったことである。もしこれが正しいとすれば、マルチモーダリティはシステムが利用可能な情報を豊かにするかもしれないが、対照学習による事前学習だけでは、指示的グラウンディング（referential grounding）に求められるような、世界と関わる機能を持った表現を構築するには不十分である可能性がある。
+</span>
+</p>
+
+<h3>4.2 Reasoning <span style="color:blue;">推論</span></h3>
+<p>
+Can LLMs reason? The debate is muddled by verbal disputes about the
+definition of “reasoning.” Some philosophical accounts of reasoning are
+quite demanding; they treat it as a personal-level process in which a
+subject changes their mind, forming, revising, or abandoning beliefs or
+intentions on the basis of other attitudes they hold as reasons. On this
+view, a transition between attitudes counts as reasoning only if the agent
+appreciates the rational support relation between them. Boghossian
+(2014)’s influential “Taking Condition”, for example, holds that for a
+transition to count as an inference, the reasoner must take her premises
+to support her conclusion, and draw it because of that fact.<sup>15</sup> It is
+controversial whether LLMs have propositional attitudes at all, let alone
+human-like beliefs and intentions (see Section 4.1); if they do not, it
+generally follows on this kind of demanding account that LLMs cannot
+reason.<sup>16</sup>
+
+
+<br><span style="color:blue;">
+LLM（大規模言語モデル）は推論できるのだろうか。この問いをめぐる議論は、「推論」の定義をめぐる言葉上の論争によって混乱している。推論に関する哲学的な説明の中には、非常に厳しい条件を課すものがある。それらの見解では、推論とは主体（エージェント）のレベルで生じるプロセスであり、主体が自らの持つ他の態度を「根拠」として、信念や意図を形成・修正・放棄することで、自身の考えを変化させるものとされる。この考え方に従えば、ある態度から別の態度への移行が「推論」とみなされるのは、主体がそれらの態度の間に存在する合理的な支持関係を認識している場合に限られる。例えば、ボゴシアン（Boghossian, 2014）が提唱した影響力のある「テイク条件（Taking Condition）」によれば、ある移行が「推論」として成立するためには、推論を行う主体が、前提が結論を支持していると捉え、まさにその事実に基づいて結論を導き出さなければならない。<sup>15</sup> LLMが、人間のような信念や意図を持つかどうかは言うまでもなく、そもそも命題的態度（propositional attitudes）を保持しているのかどうかさえ議論の的となっている（第4.1節を参照）。もしLLMがそうした態度を持たないとすれば、このような厳しい条件を課す説明の枠組みにおいては、LLMは推論できないという結論が導かれることになる。<sup>16</sup>
+</span>
+</p><p style="padding-left:4em;">
+
+<sup>15</sup> Many philosophers use the terms “reasoning” and “inference” interchangeably, though
+some reserve the former for the more demanding account outlined in this paragraph.
+
+<br><span style="color:blue;">
+多くの哲学者は「推論（reasoning）」と「推論（inference）」という用語を同じ意味で用いているが、前者を、本項で概説するより厳密な説明に限定して用いる者もいる。
+</span>
+</p><p style="paddoing-left:4em;">
+
+<sup>16</sup> There are other arguments against the claim that LLMs can reason or think. For Stoljar
+and Zhang (2026), LLMs cannot think about extra-linguistic reality because they can
+at best infer conclusions about worldly facts (say, about bananas) from premises that
+are exclusively about statistical properties of language (the probability of the word
+“bananas”). Since such inferences are evidentially unsound, they allegedly violate
+the rationality that thinkers have by their nature. This leaves open the possibility
+that LLMs reason, but only about words themselves. However, if LLMs can acquire
+representations with extra-linguistic content (Section 4.1.2), this argument has less
+force.
+
+<br><span style="color:blue;">
+LLMが推論したり思考したりできるという主張に対しては、他にも反論が存在する。ストルジャーとチャン（Stoljar and Zhang, 2026）によれば、LLMは言語外の現実について思考することはできない。なぜなら、LLMができることといえば、言語の統計的性質（例えば「バナナ」という単語の出現確率）のみに関する前提から、世界の事実（例えばバナナそのものに関する事実）についての結論を推論することくらいだからである。こうした推論は証拠の観点から見て妥当ではないため、思考主体が本来備えているはずの合理性に反している、と彼らは論じる。この議論に従えば、LLMが推論を行う可能性は残されているものの、それはあくまで「言葉そのもの」に関する推論にとどまることになる。しかし、もしLLMが言語外の内容を伴う表象を獲得できるのであれば（4.1.2節）、この議論の説得力は低下する。
+</span>
+</p><p>
+
+Naturalistic approaches often reject such accounts as over-intellectualized, since they may exclude reasoning that may occur unconsciously
+or in nonhuman animals. Instead, they characterize reasoning in functional or computational terms. The challenge is then to articulate what
+makes a transition between representations inferential rather than
+merely causal or associative, which calls for distinctions among the
+kinds of computation available to cognitive systems. Shea (2023) distinguishes content-specific computations, which are correct only because
+of the particular contents of their inputs and outputs, from non-contentspecific computations, which apply the same procedure whatever the
+content. Purely associative transitions are content-specific: they map
+a specific input pattern to a specific output on the basis of learned
+statistical correlations. When a neural network maps an array of pixel
+values to the label dog, or when an LLM learns to produce the token
+“cat” after “Curiosity killed the”, these are content-specific transitions.
+Non-content-specific computations, by contrast, are paradigmatic of
+classical symbolic programs and often thought to underlie the flexibility
+and generality associated with human reasoning. The inferential rule
+of modus ponens, for example, is applied in the same way whatever
+the premises are about. This is related to the robustness of reasoning:
+since one rule covers any content, it need not be relearned when the
+distribution of inputs changes.
+
+<br><span style="color:blue;">
+自然主義的なアプローチでは、こうした説明は「知的に過剰に解釈されている」として退けられることが多い。なぜなら、そうした説明は、無意識のうちに行われる推論や、人間以外の動物に見られる推論を除外してしまう可能性があるからである。その代わりに、こうしたアプローチでは、推論を機能的あるいは計算的な観点から捉える。ここで課題となるのは、表象間の移行が、単なる因果的あるいは連想的なものにとどまらず、いかにして「推論的」なものとなり得るのかを明らかにすることである。そのためには、認知システムが利用可能な計算の種類を区別する必要がある。シェイ（Shea, 2023）は、「内容固有の計算（content-specific computations）」と「内容非固有の計算（non-content-specific computations）」を区別している。前者は、入力と出力の具体的な内容に依存して初めて正当性が決まる計算であり、後者は、内容が何であれ同一の手順を適用する計算である。純粋に連想的な移行は「内容固有」である。すなわち、学習された統計的相関に基づき、特定の入力パターンを特定の出力へと写像するものである。ニューラルネットワークが画素値の配列を「犬」というラベルに写像する場合や、大規模言語モデル（LLM）が「Curiosity killed the」という文字列の後に「cat」というトークンを出力するように学習する場合、これらはすべて「内容固有」の移行にあたる。対照的に、「内容非固有」の計算は、古典的な記号的プログラムの典型例であり、人間の推論に伴う柔軟性や汎用性の根底にあると考えられている。例えば、推論規則の一つである「前件肯定（modus ponens）」は、前提の内容が何であれ、常に同じやり方で適用される。これは推論の頑健性（ロバストネス）に関わっている。つまり、一つの規則がどのような内容にも適用できるため、入力の分布が変化したとしても、その規則を改めて学習し直す必要がないのである。
+</span>
+</p><p>
+
+Quilty-Dunn and Mandelbaum (2018) draw a related distinction
+between associative transitions and bare inferential transitions (BITs). A
+BIT is a non-content-specific computation that meets two further constraints. First, its inputs and outputs are “discursive” representations,
+with a language-like constituent structure. Second, the rule governing
+the transition is built into the system’s architecture and is “logical” in the
+sense that it is sensitive only to that constituent structure, whatever the
+representations are about. A BIT can be a fast, unconscious realization
+of a formal inference. The standard is less demanding than the intellectualist account but still stringent, since it requires a quasi-sentential
+format and sensitivity to logical relations.
+
+<br><span style="color:blue;">
+Quilty-D​​unnとMandelbaum（2018）は、「連想的移行」と「純粋推論的移行（bare inferential transitions、以下BIT）」を区別している。BITとは、特定の「内容」に依存しない計算の一種であり、さらに二つの制約を満たすものである。第一に、その入力と出力は、言語的な構成要素構造を持つ「言説的（discursive）」な表象であること。第二に、その移行を規定する規則がシステム構造（アーキテクチャ）に組み込まれており、かつ「論理的」であること――すなわち、表象が何を表しているかとは無関係に、その構成要素構造のみに反応するものであること。BITは、形式的な推論が高速かつ無意識的に実現されたものとなり得る。この基準は、知的主義的な説明（intellectualist account）に比べれば要求水準は低いものの、依然として厳格なものである。なぜなら、準文的な形式と、論理的関係に対する感度を必要とするからである。
+</span>
+</p><p>
+
+At the most inclusive end, some theories set lower bounds for inference meant to accommodate flexible cognition in nonlinguistic animals
+(Buckner, 2019b). Reasoning then requires neither a language-like,
+propositional format nor strictly logical rules. Practical inference can be
+realized by similarity-based categorization over rich, configural representations such as mental maps, guided by heuristics that are reliable
+in the animal’s usual environment. For an AI system to reason in this
+minimal sense, its state transitions would have to be guided by generalizable procedures sensitive to the configural structure of its vector
+embeddings rather than by the activation of memorized input-output
+patterns (see Buckner & Kumar, in press).
+
+<br><span style="color:blue;">
+最も包括的な立場をとる理論の中には、言語を持たない動物の柔軟な認知を捉えるために、推論の要件を最小限に設定するものがある（Buckner, 2019b）。この見解において、推論には、言語に似た命題形式や厳密な論理規則は必要とされない。実践的な推論は、メンタルマップのような豊かで構造的な表現（configural representations）に基づき、類似性によって対象を分類することによって実現されうる。その際、動物が日常的な環境において信頼できるヒューリスティクスが指針となる。AIシステムがこのような最小限の意味での推論を行うためには、その状態遷移が、記憶された入出力パターンの活性化によってではなく、ベクトル埋め込みの構造的配置（configural structure）に対して敏感に反応する、汎用可能な手順によって導かれる必要がある（Buckner & Kumar, 印刷中を参照）。
+</span>
+</p><p>
+
+Evidence regarding the validity and robustness of reasoning-like behavior in AI is mixed. The best models can now solve competition-level
+mathematical problems that require valid step-by-step proofs (Luong
+et al., 2025). They have also produced machine-checked proofs of previously unproven conjectures, verified step by step by a proof assistant
+(a program that accepts only valid formal derivations); these include
+challenging open problems in mathematics (Alpöge & Furman, 2026;
+Tao & Sothanaphan, 2026). Given a behavioral specification, they can
+autonomously build complex software that would take human engineers weeks to program (Adamczewski et al., 2026). Despite these
+remarkable achievements, their success can still depend on features of
+a problem that have no bearing on its solution. For example, when a
+trivial counting question is padded with irrelevant details, some models
+that write out their reasoning before answering get it right with brief
+reasoning but grow less accurate the longer they reason (Gema et al.,
+2025). They may solve rule-induction tasks (inferring a rule from examples) and then fail on structurally identical variants with relabeled
+symbols (Schug & Lake, 2026). These failures, reminiscent of those
+discussed in Section 2.3.2, are often read as symptomatic of a persistent gap between performance and competence in reasoning. LLMs
+remain sensitive to irrelevant features of reasoning tasks, as one would
+expect from a system that had memorized content-specific patterns
+in its training data. If all they do to solve reasoning problems is to
+interpolate between memorized training patterns, rather than execute
+rule-governed inferential transitions, calling it reasoning might seem
+less appropriate.
+
+<br><span style="color:blue;">
+AIにおける「推論のような」振る舞いの妥当性や堅牢性については、評価が分かれている。現在、最高性能のモデルは、段階的で妥当な証明を必要とする数学の競技レベルの問題を解くことができる（Luong et al., 2025）。また、これまでに未解決であった予想に対して、機械による検証が可能な証明（妥当な形式的導出のみを受け入れるプログラムである「証明支援系」によって、段階的に検証されたもの）を生成した例もある。これには、数学における難解な未解決問題も含まれる（Alpöge & Furman, 2026; Tao & Sothanaphan, 2026）。さらに、振る舞いの仕様が与えられれば、人間のエンジニアが数週間かけてプログラミングするような複雑なソフトウェアを、自律的に構築することも可能である（Adamczewski et al., 2026）。こうした目覚ましい成果がある一方で、その成功が、問題の解決とは無関係な要素に左右されてしまうこともある。例えば、単純な計数問題に無関係な詳細情報を付け加えた場合、回答の前に推論過程を書き出すモデルの中には、短い推論であれば正解できるものの、推論が長くなるほど精度が低下するものがある（Gema et al., 2025）。また、ルール帰納タスク（例からルールを推論する課題）を解けたとしても、記号を置き換えただけの構造的に同一な別の問題では失敗することもある（Schug & Lake, 2026）。こうした失敗は、2.3.2節で論じたものと同様に、推論における「パフォーマンス（実際の性能）」と「コンピテンス（本来の能力）」の間に依然として存在する乖離を示す兆候と解釈されることが多い。大規模言語モデル（LLM）は、推論タスクにおける無関係な要素に敏感であり続けている。これは、学習データに含まれる特定のコンテンツパターンを記憶したシステムであれば当然予想されることである。もし推論問題を解く際に行っていることが、ルールに基づいた推論の連鎖を実行することではなく、単に記憶された学習パターン間を補間しているに過ぎないのであれば、それを「推論」と呼ぶのは適切ではないかもしれない。
+</span>
+</p><p>
+
+A common reply is that humans make similar errors and are still
+deemed capable of reasoning. Human reasoning shows well-documented “content effects”: performance on logical tasks depends on
+the semantic content of the problem and not only on its formal structure
+(Evans, Barston, & Pollard, 1983). For example, people are more likely
+to endorse an invalid syllogism if its conclusion is more plausible. On
+the Wason selection task, which requires choosing which cards to turn
+over to test a conditional rule, they also answer correctly far more often
+on versions that involve everyday life scenarios than on abstract versions that have the same logical structure (Griggs & Cox, 1982). Human
+concepts appear to support both content-specific pattern recognition
+and rule-based, non-content-specific inference (Shea, 2023). We can see
+content effects on reasoning as cases where content-specific associations
+either help or hinder non-content-specific transitions. Lampinen et al.
+(2024) find similar content effects in the LLMs they tested. On syllogisms and the Wason task, LLMs, like humans, are more accurate when
+the content supports the logically correct answer, and on syllogisms they
+are biased in the human direction when content and validity conflict.
+
+<br><span style="color:blue;">
+よくある反論として、人間も同様の誤りを犯すことがあるが、それでも推論能力を備えているとみなされる、というものがある。人間の推論には、「内容効果（content effects）」と呼ばれる、よく知られた現象が存在する。つまり、論理課題における成績は、その形式的な構造だけでなく、問題の「意味的内容」にも左右されるのである（Evans, Barston, & Pollard, 1983）。例えば、妥当ではない三段論法であっても、その結論がもっともらしいものであれば、人はそれを正しいと判断しやすくなる。また、条件規則を検証するためにどのカードを裏返すかを問う「ウェイソン選択課題（Wason selection task）」においても、抽象的な設定で行う場合よりも、日常生活のシナリオを用いた場合の方が、正答率が大幅に高くなることが示されている（Griggs & Cox, 1982）。人間の概念は、内容に特化したパターン認識と、内容に依存しない規則に基づく推論の双方を支えていると考えられる（Shea, 2023）。推論における内容効果とは、内容に特化した連想が、内容に依存しない推論のプロセスを促進したり、あるいは阻害したりするケースであると捉えることができる。Lampinenら（2024）は、調査対象とした大規模言語モデル（LLM）においても、同様の内容効果を確認している。三段論法やウェイソン選択課題において、LLMは人間と同様に、内容が論理的に正しい答えを支持している場合には正答率が高くなる。また三段論法において、内容と論理的妥当性が対立する場合には、人間と同様のバイアスを示すことが明らかになっている。
+</span>
+</p><p>
+
+If humans and LLMs exhibit similar content effects, this should not by
+itself disqualify a system from reasoning. A further question is whether
+LLMs can also perform rule-governed, non-content-specific transitions.
+As we saw in Section 3, this cannot always be settled by behavior alone.
+Mechanistic interpretability provides evidence that transformers trained
+on suitable formal tasks can learn non-content-specific computations
+that approximate, if not implement, bare inferential transitions. Y. Wu,
+Geiger, and Millière (2025) trained a transformer to dereference variables in symbolic programs, that is, to follow chains of assignments
+such as \(a = 1, b = a, c = b\) to the value of a queried variable (e.g.,
+finding the value of c). They found that the transformer develops a systematic, multi-step mechanism for tracking these chains of assignment.
+Causal interventions showed that the model uses the residual stream
+(the running vector at each token position, Section 1.3) as a form of
+“addressable memory” (storage in which content is written to a given
+location and later read back from it), with dedicated attention heads
+moving information between token positions, in a way that tracks the
+program’s structure but is independent of the particular variables and
+values. This is a clear instance of non-content-specific computation in
+Shea’s sense. Interestingly, this general mechanism is learned in the
+last phase of training and builds on top of a shallow, position-based
+heuristic learned earlier, which is overridden only in cases where it fails.
+Whether this meets the bar for bare inferential transitions depends
+on whether the model’s representations have a discursive format and
+whether its transitions are governed by a rule built into its architecture, rather than by a mere disposition to follow such a rule. Either
+way, structure-sensitive, non-content-specific computation can arise in a
+transformer from statistical learning alone. Whether the same holds for
+LLMs trained on natural language is a further empirical question. There
+is evidence that language models far smaller than the largest LLMs form
+a transferable, content-independent circuit for some syllogistic schemes,
+although conflicting world knowledge encoded elsewhere in the model
+can interfere with this circuit (Kim, Valentino, & Freitas, 2025). In LLMs
+with publicly released weights and tens of billions of parameters, some
+attention heads appear to abstract tokens into variables while others
+induce a rule over those variables (Y. Yang et al., 2025).
+
+<br><span style="color:blue;">
+人間とLLMが同様の「コンテンツ効果（内容に依存した影響）」を示すとしても、それだけでそのシステムが推論を行っているとは言えない、と即断すべきではない。さらなる問いは、LLMがコンテンツに依存しない、規則に基づいた推論の移行（transitions）を実行できるかどうかという点である。第3節で見たように、この問題は行動の観察だけでは必ずしも解決できない。機械論的解釈可能性（mechanistic interpretability）の研究は、適切な形式的タスクで訓練されたTransformerが、純粋な推論的移行そのものではないにせよ、それに近似するような、コンテンツに依存しない計算を獲得しうることを示唆している。Y. Wu, Geiger, and Millière (2025) は、記号プログラムにおける変数の参照解決（dereferencing）を行うTransformerを訓練した。これは、例えば「a = 1, b = a, c = b」といった代入の連鎖をたどり、特定の変数（この場合はc）の値に到達するようなタスクである。その結果、Transformerは、こうした代入の連鎖を追跡するための体系的かつ多段階的なメカニズムを獲得することが明らかになった。因果的介入（causal interventions）を用いた分析により、モデルは「残差ストリーム（residual stream）」（各トークン位置におけるベクトル。第1.3節参照）を一種の「アドレス指定可能なメモリ（addressable memory）」（特定の場所に情報を書き込み、後からそれを読み出せる記憶領域）として利用していることが判明した。また、特定の「アテンション・ヘッド（attention heads）」がトークン位置間で情報を移動させており、そのプロセスはプログラムの構造を追跡しつつも、具体的な変数や値には依存していない。これは、Sheaが定義する意味での「コンテンツに依存しない計算」の明確な例である。興味深いことに、この汎用的なメカニズムは訓練の最終段階で獲得されるものであり、それ以前に学習された「位置に基づく単純なヒューリスティック」の上に構築されている。このヒューリスティックは、失敗が生じた場合にのみ、より高度なメカニズムによって上書きされる。これが「純粋な推論的移行」の基準を満たすかどうかは、モデルの表現が「推論的（discursive）」な形式を持っているか、そしてその移行が、単に規則に従う傾向があるというだけでなく、アーキテクチャに組み込まれた規則によって支配されているかどうかにかかっている。いずれにせよ、構造を捉え、コンテンツに依存しない計算が、統計的学習のみを通じてTransformerの中に生じうることは確かである。自然言語で訓練されたLLMにおいても同様のことが言えるかどうかは、今後の実証的な問いである。最大規模のLLM（大規模言語モデル）よりもはるかに小さな言語モデルであっても、特定の三段論法形式に対して、内容に依存せず、かつ転用可能な「回路」を形成していることを示す証拠が存在する。ただし、モデル内の別の場所にエンコードされた、矛盾する世界知識がこの回路の働きを阻害することもあり得る（Kim, Valentino, & Freitas, 2025）。重みが公開されており、数百億のパラメータを持つLLMにおいては、一部のアテンションヘッドがトークンを抽象化して変数へと変換する一方で、別のヘッドがそれらの変数に適用される規則を導き出していると考えられる（Y. Yang et al., 2025）。
+</span>
+</p><p>
+
+Step-by-step reasoning may also be legible in the outputs of language
+models working through challenging problems. A “chain of thought”
+(CoT), also known as a “reasoning trace,” is an explicit scratchpad of
+intermediate steps, typically expressed in natural language, in which a
+language model decomposes a problem before giving its final answer.
+LLMs can be prompted to produce a CoT by asking them to “think step
+by step” (Kojima, Gu, Reid, Matsuo, & Iwasawa, 2022); since late 2024,
+they can also be specifically post-trained to generate extended CoTs
+reliably, in which case they are often referred to as “large reasoning
+models” (LRMs; Guo et al., 2025; OpenAI et al., 2024). This additional
+post-training stage typically involves reinforcement learning that rewards reasoning traces ending in a correct final answer, and may also
+involve supervised learning on examples of step-by-step solutions. When
+they were introduced, LRMs substantially outperformed contemporary
+non-reasoning LLMs on benchmarks in mathematics, competitive programming, and other domains that require multi-step reasoning (Guo
+et al., 2025). At the time of writing, these reasoning capabilities have become widespread among language models, many of which can “reason”
+via CoT for extended periods of time.
+
+<br><span style="color:blue;">
+言語モデルが困難な問題に取り組む際、その出力には段階的な推論の過程が読み取れることがある。「思考の連鎖（Chain of Thought、CoT）」――「推論の軌跡（reasoning trace）」とも呼ばれる――は、最終的な回答に至る前の中間的な思考ステップを明示的に書き出したものである。これは通常、自然言語で表現される。LLM（大規模言語モデル）に対して「段階的に考えて（think step by step）」と指示することで、CoTを出力させることが可能である（Kojima, Gu, Reid, Matsuo, & Iwasawa, 2022）。2024年後半以降は、より詳細なCoTを確実に生成できるよう、モデルに対して追加の事後学習（post-training）を行う手法も登場しており、こうしたモデルは「大規模推論モデル（Large Reasoning Models、LRM）」と呼ばれることが多い（Guo et al., 2025; OpenAI et al., 2024）。この追加の事後学習段階では、一般的に、正しい最終回答に至る推論の軌跡に対して報酬を与える強化学習が用いられるほか、段階的な解法の例を用いた教師あり学習が行われることもある。登場当初、LRMは、数学や競技プログラミングなど、多段階の推論を必要とする分野のベンチマークにおいて、それまでの（推論に特化していない）LLMを大きく上回る性能を示した（Guo et al., 2025）。本稿執筆時点では、こうした推論能力は言語モデル全般に広く普及しており、多くのモデルがCoTを通じて、長時間にわたって「推論」を行うことができるようになっている。
+</span>
+</p><p>
+
+LRMs are often described as implementing a kind of slow, deliberate
+reasoning process, as opposed to fast associative transitions (OpenAI
+et al., 2024). Forcing the model to externalize intermediate steps, and
+rewarding traces that end in a correct answer, is supposed to instill a
+more abstract, rule-like procedure that can be redeployed across a wider
+range of problems. This framing appeals to dual-process theories of
+reasoning in psychology, on which fast, automatic, associative “System 1”
+processes coexist with slower, controlled, rule-governed “System 2”
+processes (Kahneman, 2011). On this view, an LLM solving a problem
+in a single forward pass would be analogous to System 1, while an LRM
+solving a problem by decomposing it via a step-by-step CoT would be
+analogous to System 2. This deserves the same caution as dual-process
+theories of human cognition (for an overview of the debate, see Evans &
+Stanovich, 2013). Nothing in the transformer architecture itself involves
+a partition between a “fast” and a “slow” module. Direct answers and
+extended CoT can be produced by the same network running the same
+forward pass repeatedly, so the difference lies in how the network is
+prompted and/or trained, and in how its output tokens are chosen.
+
+<br><span style="color:blue;">
+LRM（推論モデル）は、高速な連想的遷移とは対照的に、緩やかで熟慮的な推論プロセスを実装するものとしてしばしば説明される（OpenAI他、2024年）。モデルに対して中間ステップを明示的に出力させ、正解に至る推論過程（トレース）に報酬を与えることは、より抽象的で規則に基づいた手順をモデルに習得させることを意図している。こうした考え方は、心理学における「二重過程理論」と関連づけられる。この理論では、高速かつ自動的で連想的な「システム1」と、より低速で制御可能、かつ規則に従う「システム2」という二つのプロセスが共存するとされる（カーネマン、2011年）。この見方に従えば、LLM（大規模言語モデル）が一度の順伝播（フォワードパス）で問題を解くことは「システム1」に相当し、LRMが段階的な思考の連鎖（CoT）を用いて問題を分解しながら解くことは「システム2」に相当すると言える。ただし、これについては、人間の認知に関する二重過程理論に対して向けられるのと同様の慎重な姿勢が必要である（この議論の概要については、Evans & Stanovich, 2013を参照のこと）。そもそもTransformerアーキテクチャ自体には、「高速」なモジュールと「低速」なモジュールを分けるような構造は存在しない。直接的な回答も、詳細なCoTも、同一のネットワークを用いて同じ順伝播を繰り返すことで生成可能である。したがって、両者の違いは、ネットワークに対するプロンプトの与え方や学習のさせ方、そして出力トークンがどのように選択されるかという点にある。
+</span>
+</p><p>
+
+Generating reasoning traces may also not be reliable evidence for
+bona fide reasoning (Kambhampati, Stechly, & Valmeekam, 2025). When
+human reasoning is mediated by external reasoning traces (for example,
+by writing down each step of a proof on a scratchpad), the output at
+one step serves as input to the next step in virtue of its content. This is
+not necessarily the case with LRMs. Their reasoning traces are indeed
+fed back as input (one token at a time) for them to continue generating
+the next tokens, but they may not influence the final answer in virtue
+of their content.
+
+<br><span style="color:blue;">
+推論の過程（推論トレース）を生成することは、必ずしも真の推論が行われていることの確かな証拠とは言えないかもしれない（Kambhampati, Stechly, & Valmeekam, 2025）。人間が推論を行う際、外部の推論過程（例えば、証明の各ステップをメモ用紙に書き出すことなど）が介在する場合、あるステップでの出力は、その内容に基づいて次のステップへの入力として機能する。しかし、LRM（推論過程を生成する言語モデル）の場合、必ずしもそうとは限らない。LRMが生成した推論過程は、確かに（トークン単位で）入力としてフィードバックされ、それによって次のトークンが生成され続けることになるが、その推論過程が「内容」に基づいて最終的な回答に影響を与えているとは限らないからである。
+</span>
+</p><p>
+
+This general concern is often framed in terms of faithfulness, although
+this term has no agreed definition and is operationalized in a few different ways (Buckner & Kumar, in press; Lyu, Apidianaki, & Callison-Burch,
+2024). Some empirical studies assess whether the final answer depends
+on the content of the reasoning trace. Lanham et al. (2023) found that
+on some tasks, the answer rarely changes even when the reasoning trace
+is truncated or corrupted. In small transformers trained from scratch on
+the traces of a maze-solving algorithm, trace validity was only loosely
+correlated with answer correctness, and models trained on traces from
+other mazes performed about as well as those trained on correct ones
+(Kambhampati et al., 2026; Valmeekam, Palod, Stechly, Gundawar, &
+Kambhampati, 2026). Other works test whether the reasoning trace
+reports what the answer actually depended on, by planting a cue in
+the prompt that changes the model’s answer and checking whether
+the trace mentions it (Turpin, Michael, Perez, & Bowman, 2023). It
+often does not, though on average the reasoning models tested mention
+it more often than the non-reasoning ones (Chen et al., 2025). Mechanistic interpretability methods also allow researchers to compare a
+model’s explanation for its reasoning to the internal computations that
+underlie it. A model asked how it added two numbers may describe the
+standard carrying algorithm even though it internally computed the
+sum’s approximate magnitude and its last digit along separate pathways
+(Lindsey et al., 2025).
+
+<br><span style="color:blue;">
+この一般的な懸念は、しばしば「忠実性（faithfulness）」という言葉で語られる。ただし、この用語には確立された定義がなく、研究によっていくつかの異なる方法で運用的に定義されている（Buckner & Kumar, in press; Lyu, Apidianaki, & Callison-Burch, 2024）。いくつかの実証研究では、最終的な回答が推論過程（reasoning trace）の内容に依存しているかどうかが評価されている。Lanhamら（2023）の研究によると、一部のタスクでは、推論過程が途中で切断されたり改変されたりしても、回答が変わることはほとんどない。迷路解法アルゴリズムの推論過程を用いてゼロから学習させた小規模なTransformerモデルにおいて、推論過程の妥当性と回答の正解率との間には弱い相関しか見られなかった。さらに、別の迷路の推論過程を用いて学習させたモデルであっても、正しい推論過程を用いて学習させたモデルと同程度の性能を示した（Kambhampati et al., 2026; Valmeekam, Palod, Stechly, Gundawar, & Kambhampati, 2026）。また別の研究では、モデルの回答を変化させるような手がかりをプロンプトに仕込み、その手がかりが推論過程に反映されているかどうかを確認することで、推論過程が「回答の実際の根拠」を正しく報告しているかを検証している（Turpin, Michael, Perez, & Bowman, 2023）。多くの場合、手がかりは推論過程に反映されていない。ただし、推論を行うよう設計されたモデルは、そうでないモデルに比べれば、平均して手がかりに言及する頻度が高いことが示されている（Chen et al., 2025）。機械論的解釈可能性（mechanistic interpretability）の手法を用いると、モデルが提示する推論の説明と、その背後にある内部計算とを比較することも可能になる。例えば、2つの数の加算方法を問われたモデルが、標準的な「繰り上がり」アルゴリズムを説明することがある。しかし実際には、そのモデルは内部で、合計の概算値と末尾の桁をそれぞれ別の経路で計算しているかもしれないのである（Lindsey et al., 2025）。
+</span>
+</p><p>
+
+The fact that a model’s external reasoning traces may be unfaithful
+in these ways does not entail that it does not reason; it only suggests
+that traces cannot be taken at face value as a record of how the model
+reached its answers. In our view, reasoning traces are better understood
+as an auxiliary control channel: the written steps steer the computation
+toward the kind of internal state that produced correct answers in
+training, whether or not they describe that computation; depending on
+the problem, reasoning traces and computations may be more or less
+tightly coupled.
+
+<br><span style="color:blue;">
+モデルが出力する推論の過程（推論トレース）が、こうした形で必ずしも実態を正確に反映していない（不誠実である）という事実は、モデルが推論を行っていないことを意味するわけではない。単に、それらの推論トレースを、モデルがどのようにして回答に至ったのかを示す記録として、額面通りに受け取ることはできないということを示唆しているに過ぎない。我々の見解では、推論トレースは「補助的な制御チャネル」として捉えるのが適切である。すなわち、そこに記述された手順は、実際の計算プロセスを正確に説明しているか否かにかかわらず、計算を、学習時に正解を導き出したような内部状態へと誘導する役割を果たすのである。なお、問題の種類によっては、推論トレースと実際の計算プロセスとの間の結びつきの強さは異なる場合がある。
+</span>
+</p><p>
+
+If chain-of-thought training instills rule-like procedures in LRMs, we
+might expect them to exhibit the broad generalization of Section 2.
+Recall from Figure 7 that a text-to-image model, given the inverted
+prompt “A bicycle riding a pelican” directly, defaulted to the familiar
+arrangement of an agent riding a vehicle. In our test, we gave the same
+prompt to ChatGPT in reasoning mode, which drew on the same image
+generator. Its reasoning trace noted that the prompt inverts the usual
+thematic roles, that is, who does what to whom: the bicycle must now be
+the rider and the pelican the thing ridden. It then wrote a description of
+the scene and passed it to the image generator, which correctly rendered
+a bicycle riding a pelican (Figure 12). This success reflects the value of
+an explicit intermediate reasoning trace.
+
+<br><span style="color:blue;">
+もし「思考の連鎖（chain-of-thought）」を用いた学習によって、大規模推論モデル（LRM）にルールのような手順が組み込まれるのであれば、それらが第2節で述べたような広範な汎化能力を示すことが期待できる。図7を思い出してほしい。テキストから画像を生成するモデルに、「ペリカンに乗る自転車」という（本来とは主客が逆転した）プロンプトを直接与えると、モデルは「主体が乗り物に乗る」という一般的な構成に置き換えて処理してしまった。我々の実験では、同じプロンプトを、画像生成モデルと連携するChatGPT（推論モード）に入力してみた。すると、その推論過程において、プロンプトが通常の主題的役割（誰が誰に対して何をするかという関係）を逆転させていること、つまり「自転車が乗り手」となり「ペリカンが乗られる対象」となるべきであることが認識された。続いて、その状況を記述したテキストが生成され、それが画像生成モデルに渡された結果、「ペリカンに乗る自転車」の画像が正しく生成された（図12）。この成功は、明示的な中間推論過程を経ることの価値を如実に示している。
+</span>
+</p>
+
+<h4>4.2.1 Approximating Classical Computation <span style="color:blue;">古典計算の近似</span></h4>
+<p>
+The mechanistic evidence that transformers learn non-content-specific
+circuits, together with the serial computation that chains of thought
+make possible, invites a reexamination of old assumptions about how
+well ANNs can approximate a classical architecture. Recall the dilemma
+that Fodor and Pylyshyn (1988) pressed against connectionism (Section 2.3.3): either ANNs lack recombinable constituent structure, and
+so cannot explain the systematicity and productivity of thought, or they
+have such structure only by implementing a classical architecture. “Radical” connectionists replied that cognitive science should abandon the
+classical posits altogether, while more moderate connectionists maintain
+that those posits are illuminating but only approximately true of the
+representations and computations in brains and ANNs alike.
+
+<br><span style="color:blue;">
+Transformerが内容に依存しない回路を学習するというメカニズム上の証拠は、「思考の連鎖（chains of thought）」が可能にする逐次的な計算と相まって、人工ニューラルネットワーク（ANN）が古典的アーキテクチャをどの程度近似できるかという、従来の前提を再検討するよう促すものである。フォドールとピリシン（Fodor and Pylyshyn, 1988）がコネクショニズムに対して突きつけたジレンマ（第2.3.3節）を思い出してほしい。すなわち、ANNには再結合可能な構成要素構造が欠けているため思考の体系性や生産性を説明できないか、あるいは、そうした構造を備えているとしても、それは古典的アーキテクチャを実装することによってのみ実現されている、というジレンマである。「急進的」なコネクショニストは、認知科学は古典的な前提を完全に放棄すべきだと主張した。一方、より穏健なコネクショニストは、それらの前提には示唆に富む側面があるものの、脳やANNにおける表現や計算に対しては、あくまで近似的に正しいに過ぎないと論じている。
+</span>
+</p><p>
+
+Figure 12. An instance of broad generalization via explicit reasoning. ChatGPT in
+reasoning mode (GPT-5 Thinking) was given the prompt “A bicycle riding a pelican.”
+It wrote a description of the scene with the bicycle as rider, and passed it to the
+same image generator as the one tested in Figure 7 (gpt-image-1); this time, it
+produced a correct output.
+
+<br><span style="color:blue;">
+図12. 明示的な推論を通じた広範な一般化の例。推論モード（GPT-5 Thinking）のChatGPTに対し、「自転車に乗るペリカン」というプロンプトが与えられた。ChatGPTは自転車が乗り手となっている場面の描写を作成し、それを図7で検証したものと同じ画像生成モデル（gpt-image-1）に渡したところ、今回は正しい出力が得られた。
+</span>
+</p><p>
+
+Smolensky (1988), one of the most prominent defenders of this
+middle ground, compared the classical picture to Newtonian mechanics:
+an approximate description that is useful but not true at the finest grain.
+He argued that vector-based operations in ANNs could approximate
+constituent structure and rule-following. Such approximation does not
+make ANNs “mere implementations” of classical architectures, because
+their continuous vector operations retain properties of human cognition
+that symbolic programs lack. These include generalization by similarity
+below the level of concepts, graceful degradation under time pressure
+or damage, and context-sensitivity. The ANNs available at the time
+lacked strict role-filler independence (representing a structural role,
+such as the subject of a sentence, independently of whatever fills it),
+so representations added into one vector interfered with one another.
+Neural networks in which activity passes once through a fixed stack of
+layers, known as feed-forward networks, could follow a rule for only as
+many steps as they had layers. They had no memory in which arbitrary
+content could be written to and read back from a fixed address, as it
+can in a conventional digital computer, in which a central processor
+reads and writes discrete symbols at explicit memory addresses.
+
+<br><span style="color:blue;">
+この中間的立場の最も著名な擁護者の一人であるスモレンスキー（Smolensky, 1988）は、古典的な見方をニュートン力学になぞらえた。すなわち、有用ではあるものの、極めて微細なレベルで見れば厳密には正しくない「近似的な記述」であるというのである。彼は、人工ニューラルネットワーク（ANN）におけるベクトルベースの演算が、構成要素の構造や規則に従うプロセスを近似できると論じた。ただし、こうした近似によってANNが古典的アーキテクチャの「単なる実装」になるわけではない。なぜなら、ANNの連続的なベクトル演算には、記号的プログラムには欠けている、人間の認知が持つ特性が保持されているからである。その特性には、概念レベルよりも下位の段階における「類似性に基づく一般化」、時間的制約や損傷を受けた際にも機能が急激に失われるのではなく緩やかに低下する「グレイスフル・デグラデーション（段階的機能低下）」、そして「文脈依存性」などが含まれる。当時存在したANNには、「役割」と「その役割を埋める要素」を厳密に独立させる仕組み（例えば、文の主語という構造的な役割を、実際に何がその主語の位置に入るかとは無関係に表現すること）が欠けていた。そのため、一つのベクトル内に組み込まれた表現同士が互いに干渉し合ってしまうという問題があった。また、活動が固定された層の積み重ねを一方向にのみ通過する「フィードフォワード型ニューラルネットワーク」では、層の数に相当するステップ数分しか規則に従うことができなかった。さらに、従来のデジタルコンピュータのように、中央処理装置が明示的なメモリアドレスに対して離散的な記号を読み書きできるような、任意の情報を書き込み、後から読み出せるメモリも備わっていなかった。
+</span>
+</p><p>
+
+These limits have since been eased by more complex neural network
+architectures. As we have seen, transformers can learn non-contentspecific computations, including abstract computations over variables.
+In these models, the residual stream (the running vector kept for every
+token position that every block reads from and adds its output to) can be
+functionally analogous to a read-write memory in a classical computer.
+That helps explain transformers’ success at rule-like processing where
+earlier ANNs failed, and suggests that the strict dichotomy between
+classical and connectionist architectures is perhaps better framed as a
+continuum.
+
+<br><span style="color:blue;">
+こうした限界は、より複雑なニューラルネットワーク・アーキテクチャの登場によって緩和されてきた。前述の通り、Transformerは、変数を用いた抽象的な計算を含め、特定のコンテンツに依存しない計算を学習することができる。こうしたモデルにおいて、「残差ストリーム（各トークン位置に対して保持され、各ブロックがそこから読み取りを行い、自身の出力を加算していくベクトル）」は、機能的に、従来のコンピュータにおける「読み書き可能なメモリ」と類似したものと見なせる。このことは、従来の人工ニューラルネットワーク（ANN）が苦手としていた「規則に基づく処理」において、なぜTransformerが成功を収めているのかを説明する助けとなる。また、従来のアーキテクチャとコネクショニスト的なアーキテクチャの間に厳格な二分法を設けるのではなく、むしろそれらを一つの連続体として捉える方が適切かもしれない、という示唆も与えてくれる。
+</span>
+</p><p>
+
+Transformers still approximate classical operations only to a certain
+depth. Within a single forward pass, a standard transformer has no
+recurrent connections, that is, no layer that feeds its own output back to
+itself (Merrill & Sabharwal, 2024). As such, the layers of a transformer
+may approximate a fixed number of classical steps and run out when
+an operation must be iterated more deeply. A model that learned to
+follow a chain of references only five steps deep, for example, is likely to
+exhibit degraded performance on longer chains. Language models can
+work around this limitation by writing the intermediate result in their
+chain of thought and then applying the same operation to it again. Nye
+et al. (2021) showed this for tasks from long addition to the execution
+of arbitrary programs, and Merrill and Sabharwal (2024) show that the
+more intermediate tokens a transformer may write, the larger the class
+of problems it can solve. As such, producing a CoT can effectively offset
+the limit of fixed-depth architectures, at a cost in tokens that grows
+with the CoT’s length.
+
+<br><span style="color:blue;">
+Transformerは、古典的な演算をある一定の深さまでしか近似できない。標準的なTransformerには、単一の順伝播（フォワードパス）の中に再帰的な結合、すなわち自身の出力を再び自身に入力するような層は存在しない（Merrill & Sabharwal, 2024）。そのため、Transformerの各層は固定回数の古典的なステップを近似することはできても、演算をより深く繰り返す必要がある場合には対応しきれなくなる。例えば、5ステップの参照連鎖をたどるように学習したモデルであっても、それより長い連鎖に対しては性能が低下する可能性が高い。言語モデルは、思考の連鎖（Chain of Thought: CoT）の中に中間結果を書き出し、それに対して同じ演算を再度適用することで、この制約を回避できる。Nyeら（2021）は、長桁の加算から任意のプログラムの実行に至るまでのタスクにおいて、この手法が有効であることを示した。また、MerrillとSabharwal（2024）は、Transformerが書き出す中間トークンの数が多いほど、解決可能な問題の範囲が広がることを明らかにしている。したがって、思考の連鎖（CoT）を生成することは、固定的な深さを持つアーキテクチャの限界を効果的に補うことができるが、その代償として、CoTの長さに応じてトークン消費量が増加することになる。
+</span>
+</p><p>
+
+This brings us back to the question with which this section opened.
+Whether current LLMs can reason depends on both background assumptions and controversial evidence. On normatively rich views that require
+personal-level attitudes and the taking of premises to support a conclusion, the case for LLM reasoning remains somewhat tenuous. On more
+naturalistic accounts, which ground reasoning in structure-sensitive,
+non-content-specific transitions between representations, there is increasingly suggestive mechanistic evidence that transformers can learn
+such transitions, though whether LLMs rely on them by default remains
+open.
+
+<br><span style="color:blue;">
+これは、このセクションの冒頭で提起した疑問に立ち返ることを意味します。
+
+現在の論理言語モデル（LLM）が推論能力を持つかどうかは、背景となる前提と議論の余地のある証拠の両方に依存します。規範的に豊かな見解、すなわち個人レベルの態度と結論を支持するための前提の採用を必要とする見解では、LLMの推論能力を裏付ける根拠は依然としてやや脆弱です。一方、より自然主義的な説明、つまり構造に依存し、内容に特化しない表現間の遷移に推論の基礎を置く説明では、変換者がそのような遷移を学習できることを示唆するメカニズム的証拠がますます増えていますが、LLMがデフォルトでそれらに依存しているかどうかは依然として未解決です。
+</span>
+</p>
+
+<h3>4.3 Agency and Consciousness <span style="color:blue;">主体性と意識</span></h3>
+
+<p>
+A final set of questions concerns whether generative AI systems can be
+ascribed some form of agency, or even consciousness. These questions
+have gained attention following the development of so-called “agents,”
+modular systems that integrate LLMs with external tools, databases,
+and a “scaffold” of surrounding code that stores memories and plans.<sup>17</sup>
+Butlin (2026) takes a system to be an agent if it is sensitive to the “instrumental value” of its outputs, meaning it can learn to select actions that
+help achieve a goal over multiple steps. Many LLM-based systems, from
+chatbots fine-tuned on human preferences to agents given memory and
+modules for reviewing their own past actions, arguably meet this standard, since feedback about goal achievement has shaped their outputs,
+during fine-tuning or in use. Butlin further distinguishes agency from
+having desires, which, he suggests, requires not only pursuing goals
+but also using them in practical reasoning and acquiring a coherent,
+integrated set of goals through learning. Most LLM-based agents have
+their goals specified by designers or users and do not develop them
+through a process that would create a unified set of personal values,
+thus arguably falling short of having desires in a substantive, humanlike sense. Dung (2025) builds such a criterion into a multidimensional
+account on which agency comes in degrees. Although LLMs themselves
+score low on dimensions like autonomy (they act only when prompted),
+they are goal-directed in his minimal sense, since their behavior is best
+predicted by ascribing to them the goal of accurate text prediction. On
+both accounts, LLM-based agents may qualify as minimal agents while
+falling well short of human agency.
+
+<br><span style="color:blue;">
+最後の問いは、生成AIシステムに何らかの形の「主体性（エージェンシー）」、あるいは「意識」さえも帰属させうるかという点に関するものである。こうした問いは、いわゆる「エージェント」――大規模言語モデル（LLM）を外部ツールやデータベース、さらには記憶や計画を保持する周辺コードの「枠組み（スキャフォールド）」と統合したモジュール型システム――の開発を受けて注目を集めるようになった。<sup>17</sup> バトリン（Butlin, 2026）は、自身の出力が持つ「道具的価値」に対して敏感であるシステム、すなわち、目標達成に寄与するような行動を、複数のステップを経て選択できるよう学習できるシステムを「エージェント」と見なしている。人間の好みに合わせて微調整（ファインチューニング）されたチャットボットから、記憶を持ち、過去の自身の行動を振り返るためのモジュールを備えたエージェントに至るまで、LLMに基づく多くのシステムは、この基準を満たしていると言えるだろう。なぜなら、目標達成に関するフィードバックが、微調整の過程や実際の使用時において、それらのシステムの出力を形成してきたからである。バトリンはさらに、「主体性」と「欲求を持つこと」を区別している。彼によれば、欲求を持つためには、単に目標を追求するだけでなく、その目標を実践的な推論に用いたり、学習を通じて一貫性のある統合された目標体系を獲得したりすることが必要となる。LLMに基づくエージェントの多くは、設計者やユーザーによって目標が指定されており、個人の価値観が統合された体系を形成するようなプロセスを経て目標を発展させるわけではない。したがって、人間のような実質的な意味での「欲求」を備えているとは言い難い。ドゥン（Dung, 2025）は、こうした基準を多次元的な枠組みに組み込み、主体性には程度の差があるとする見解を提示している。LLM自体は、「自律性」といった次元では低いスコアを示す（プロンプトが与えられたときにしか行動しないため）。しかし、彼の定義する最小限の意味において、LLMは「目標指向的」であると言える。なぜなら、LLMの挙動は、「正確なテキスト予測」という目標をそれらに帰属させることによって最もよく予測できるからである。いずれの見解においても、LLMに基づくエージェントは「最小限のエージェント」としては認められるかもしれないが、人間が持つような主体性には遠く及ばない。
+</span>
+</p><p style="padding-left:4em;">
+
+<sup>17</sup> For an introduction to LLM-based agent systems, see Millière and Buckner (2024b),
+section 3.1.2.
+
+<br><span style="color:blue;">
+LLMベースのエージェントシステムに関する入門については、Millière and Buckner (2024b) の3.1.2節を参照のこと。
+</span>
+</p><p>
+
+Even if LLM-based systems have some form of agency, it does not follow that they have conscious experiences. In a survey of US adults, 67%
+already attributed some degree of consciousness to ChatGPT, more so
+among frequent users (Colombatto & Fleming, 2024). By contrast, most
+philosophers and cognitive scientists working on the question regard
+current LLMs as unlikely to be conscious (Butlin et al., 2023; Chalmers,
+2023). LLMs can generate compelling first-person reports that look
+like self-ascriptions of subjective experience. In humans, such reports
+are generally taken at face value. Introspection can be unreliable, but
+verbal reports typically provide defeasible evidence about someone’s
+experience. The same inference fails for LLMs: however convincing
+their imitation of experience reports, it cannot be taken as prima facie
+evidence of consciousness, since imitating patterns of human language
+use is what LLMs are trained to do (Birch, 2024). Still, if LLMs can acquire capabilities they were not trained for from a next-token prediction
+objective, we ought to ask whether current or future systems with a
+similar architecture could acquire the capacity for conscious experience.
+Like other debates about the cognitive capacities of LLMs, this calls for
+empirical research informed by the best available theories.
+
+<br><span style="color:blue;">
+LLM（大規模言語モデル）ベースのシステムに何らかの主体性（エージェンシー）が備わっていたとしても、それによって、それらのシステムが意識的な経験を持っているということにはならない。米国の成人を対象とした調査では、67%がすでにChatGPTに何らかの程度の意識を認めており、特に頻繁に利用する層でその傾向が強かった（Colombatto & Fleming, 2024）。対照的に、この問題を研究している哲学者の多くや認知科学者たちは、現在のLLMが意識を持っている可能性は低いと考えている（Butlin et al., 2023; Chalmers, 2023）。LLMは、主観的経験を自分自身に帰属させているかのように見える、説得力のある一人称的な報告を生成することができる。人間の場合、こうした報告は一般的に額面通りに受け取られる。内省は必ずしも信頼できるとは限らないが、言語による報告は、通常、その人の経験に関する（反証の余地を残しつつも）証拠となり得る。しかし、LLMに対して同じ推論を適用することはできない。たとえ経験に関する報告の模倣がどれほど説得力のあるものであっても、それを意識の明白な証拠とみなすことはできない。なぜなら、LLMはまさに人間の言語使用パターンを模倣するように訓練されているからである（Birch, 2024）。とはいえ、もしLLMが「次のトークンを予測する」という目的のために訓練されたにもかかわらず、訓練時に意図されていなかった能力を獲得し得るとすれば、現在あるいは将来の、同様のアーキテクチャを持つシステムが、意識的な経験を伴う能力を獲得し得るのかどうかを問う必要があるだろう。LLMの認知能力をめぐる他の議論と同様に、この問題についても、現時点で最良の理論に基づいた実証研究が求められる。
+</span>
+</p><p>
+
+Consciousness may seem like a particularly high bar to clear for
+machines that still clearly lack some of the hallmarks of human intelligence, but it need not correlate with sophisticated cognitive abilities. In
+fact, there is broad agreement that many species lacking some of these
+hallmarks are nonetheless conscious, including mammals and birds,
+and possibly other vertebrates as well as some invertebrates, such as
+cephalopods and decapod crustaceans (Andrews, Birch, & Sebo, 2025;
+Birch, 2024). Unlike those organisms, however, AI systems do not share
+a common evolutionary history or physical substrate with humans. Generalizing from the human case is therefore harder, which puts more
+weight on general theories of consciousness and their computational
+criteria.
+
+<br><span style="color:blue;">
+人間の知能の主要な特徴を明らかに欠いている機械にとって、「意識」を備えることは非常に高いハードルであるように思えるかもしれない。しかし、意識は必ずしも高度な認知能力と相関しているわけではない。実際、哺乳類や鳥類をはじめ、他の脊椎動物、さらには頭足類や十脚甲殻類といった無脊椎動物の中にも、人間の知能に見られるような特徴の一部を欠いていながら、意識を持っていると考えられる生物は数多く存在する。この点について、学術的な見解はおおむね一致している（Andrews, Birch, & Sebo, 2025; Birch, 2024）。とはいえ、AIシステムはこうした生物とは異なり、人間と共通の進化の歴史や物理的基盤を共有しているわけではない。そのため、人間をモデルとして一般化を図ることは困難であり、意識に関する一般的な理論や、その理論に基づく計算論的な基準の重要性がより一層高まることになる。
+</span>
+</p><p>
+
+The hypothesis that artificial neural networks running on digital
+computers could be conscious usually rests on computational functionalism about consciousness, the view that what makes a physical system
+conscious is not its physical makeup but whether it implements an appropriate set of computations. If that is right, brains and computers could
+implement the same consciousness-enabling computations in a completely different physical substrate (Chalmers, 1995). Whether LLMs are
+conscious is then partly an empirical question about whether they implement, or could be modified to implement, the relevant computations
+at the right level of organization.
+
+<br><span style="color:blue;">
+デジタルコンピュータ上で動作する人工ニューラルネットワークが意識を持ち得るという仮説は、通常、意識に関する「計算機能主義」に基づいている。この見解によれば、物理的システムが意識を持つかどうかを決定するのは、その物理的な構成ではなく、適切な一連の計算が実行されているかどうかである。もしこれが正しいとすれば、脳とコンピュータは、全く異なる物理的基盤の上で、意識を生み出す同一の計算を実行し得るということになる（Chalmers, 1995）。したがって、大規模言語モデル（LLM）が意識を持っているかどうかという問いは、それらが適切な組織化のレベルにおいて、意識に関連する計算を実行しているのか（あるいは、そうした計算を実行するように修正可能か）という、経験的な問題の一部となる。
+</span>
+</p><p>
+
+Computational functionalism is a controversial view. One of its main
+rivals, biological naturalism, holds that only living systems can be conscious (Seth, 2026). On related views, consciousness might depend on
+fine-grained properties of living systems that a coarse-grained computational description leaves out, such as the metabolic processes that
+evolution has entrenched alongside neural information processing (Cao,
+2022; Godfrey-Smith, 2016), or the electrochemical processes that realize neural computation (Block, 2026). Artificial neural networks running
+on digital hardware are very dissimilar to biological nervous systems
+at this grain, and it could be that such systems are unable to support
+consciousness even in principle.
+
+<br><span style="color:blue;">
+計算機能主義は、議論の的となっている見解である。その主要な対立説の一つである「生物学的自然主義」は、意識を持ちうるのは生体システムのみであると主張する（Seth, 2026）。これに関連する見解として、意識は生体システムの微細な特性に依存している可能性がある。こうした特性は、粗視化された計算論的記述からは抜け落ちてしまうものだ。例えば、進化の過程で神経情報処理と並行して定着した代謝プロセス（Cao, 2022; Godfrey-Smith, 2016）や、神経計算を実現している電気化学的プロセス（Block, 2026）などがこれに該当する。デジタルハードウェア上で動作する人工ニューラルネットワークは、こうした微細なレベルにおいて生物の神経系とは大きく異なっており、そもそも原理的に意識を支えることができない可能性もある。
+</span>
+</p><p>
+
+If computational functionalism holds, however, it should be possible
+in principle to identify the computational correlates of consciousness
+in brains and to ask whether systems like LLMs implement similar
+computations. Butlin et al. (2026) survey neuroscientific theories of
+consciousness compatible with computational functionalism and derive
+from them a list of indicator properties: substrate-independent, computational mechanisms that the theories associate with consciousness. On
+their rubric, the more indicator properties an AI system has, the more
+plausible it is as a candidate for consciousness. The theories of consciousness considered include, among others: recurrent processing theory,
+on which what distinguishes conscious from unconscious perception
+is recurrence, activity in later stages of sensory cortex feeding back to
+earlier ones rather than a single forward sweep (Lamme, 2006); global
+workspace theory, on which consciousness arises when information from
+a limited-capacity workspace is broadcast to many specialized subsystems (modules) (Baars, 1988); and higher-order theories, on which a
+mental state is conscious when the system also represents itself as being
+in that state (R. Brown, Lau, & LeDoux, 2019). Indicator properties are
+only as good as the theories they are derived from, however. None of
+those theories currently draws a broad consensus among experts, and
+they were validated on humans and animals, not on artificial systems
+(McClelland, 2026; Schwitzgebel, 2026). As Michel (2026) argues, even
+a mature and consensual theory of consciousness would only tell us
+which mechanisms make a state conscious rather than unconscious,
+and therefore could not by itself settle ascriptions of consciousness to AI
+systems. Whether a system that instantiates the relevant mechanisms
+is conscious also depends on enabling conditions that are not fixed by
+theories of consciousness, such as whether its states represent anything
+for the system itself (Michel, 2026).
+
+<br><span style="color:blue;">
+もし計算機能主義が妥当であるならば、原理的には、脳内における意識の計算的相関物を特定し、LLM（大規模言語モデル）のようなシステムがそれと同様の計算を実行しているかどうかを問うことが可能になるはずである。Butlinら（2026）は、計算機能主義と整合的な意識の神経科学的理論を概観し、それらの理論が意識と結びつけている「指標的特性（indicator properties）」――すなわち、基盤に依存しない計算メカニズム――のリストを導き出した。彼らの評価基準によれば、あるAIシステムが備える指標的特性の数が多いほど、そのシステムが意識を持つ候補としてより妥当性が高いということになる。検討対象となった意識理論には、例えば以下のようなものがある。意識的知覚と無意識的知覚を区別するのは「再帰的処理（recurrence）」――単一の順方向の処理（フォワード・スイープ）ではなく、感覚皮質の後の段階から前の段階へと活動がフィードバックされること――であるとする「再帰的処理理論（recurrent processing theory）」（Lamme, 2006）；限られた容量を持つ作業空間（ワークスペース）からの情報が、多数の専門化されたサブシステム（モジュール）へとブロードキャストされるときに意識が生じるとする「グローバル・ワークスペース理論（global workspace theory）」（Baars, 1988）；そして、ある心的状態が意識的であるのは、システムが「自分自身がその状態にある」ということを同時に表象している場合であるとする「高次理論（higher-order theories）」（R. Brown, Lau, & LeDoux, 2019）などである。しかし、指標的特性の妥当性は、それが導き出された理論の妥当性に依存する。現時点では、これらの理論のいずれも専門家の間で広く合意を得ているわけではなく、また、それらは人間や動物を対象に検証されたものであって、人工システムを対象としたものではない（McClelland, 2026; Schwitzgebel, 2026）。Michel（2026）が論じているように、たとえ意識に関する成熟した、合意の得られた理論が存在したとしても、それは「どのようなメカニズムが、ある状態を無意識的ではなく意識的なものにするのか」を明らかにするだけであり、それ単体でAIシステムに意識を帰属させるべきかどうかを決定することはできない。関連するメカニズムを具現化しているシステムが実際に意識を持っているかどうかは、意識理論だけでは定まらない「成立条件（enabling conditions）」――例えば、そのシステムの状態が、システム自身にとって何らかの対象を表象しているかどうかといったこと――にも依存するのである（Michel, 2026）。
+</span>
+</p><p>
+
+Even philosophers and scientists who allow that artificial systems
+could be conscious broadly agree that current transformer-based LLMs
+fall short of many of these indicator properties (Butlin et al., 2023;
+Chalmers, 2023). However, this conclusion depends on how indicator
+properties are abstracted away from their original theory, and on how
+they are operationalized in artificial neural networks. For example,
+Gurnee et al. (2026) identified a set of representations in LLMs that,
+they suggest, is functionally analogous to a global workspace: it holds
+on the order of tens of concepts at a time, and its contents seem to
+be “broadcast” more widely than other representations. However, this
+“broadcast” may be primarily a matter of downstream influence on
+model outputs, rather than the dissemination of information to multiple
+specialized processing modules (Chalmers, 2026). Moreover, it remains
+unclear whether these representations constitute a privileged causal
+mechanism within the model, as opposed to a useful construct for
+interpreting its internal computations (Chalmers, 2026).
+
+<br><span style="color:blue;">
+人工システムが意識を持ち得ることを認める哲学者や科学者でさえ、現行のトランスフォーマー（Transformer）ベースの大規模言語モデル（LLM）は、意識の指標となる特性の多くを満たしていないという点で、概ね見解が一致している（Butlin et al., 2023; Chalmers, 2023）。しかし、この結論は、それらの指標特性が元の理論からどのように抽象化されるか、そして人工ニューラルネットワークにおいてそれらがどのように操作的に定義（運用）されるかによって左右される。例えば、Gurneeら（2026）は、LLM内部に「グローバル・ワークスペース」と機能的に類似していると考えられる一連の表現を特定した。これは一度に数十個程度の概念を保持し、その内容は他の表現よりも広範囲に「ブロードキャスト（放送）」されているように見える。だが、この「ブロードキャスト」は、複数の専門化された処理モジュールへ情報が伝達されるというよりは、むしろモデルの出力に対する後続的な影響という側面が強い可能性がある（Chalmers, 2026）。さらに、これらの表現が、モデルの内部計算を解釈するための有用な構成概念に過ぎないのか、それともモデル内部において特権的な因果メカニズムを構成しているのかについては、依然として明らかではない（Chalmers, 2026）。
+</span>
+</p><p>
+
+If computational functionalism is true, none of these objections rules
+out that future AI systems may be conscious, although there is no guarantee that the relevant computations can be implemented in any feasible
+AI system in the foreseeable future (Schwitzgebel, 2026). Recurrence,
+for one, can be trivially added to existing neural network architectures
+(Giannou et al., 2023), and there are already language models based
+on transformer variants with built-in recurrence (Hutchins, Schlag,
+Wu, Dyer, & Neyshabur, 2022). Likewise, Goldstein and Kirk-Giannini
+(2026) argue that, if global workspace theory is correct, LLM-based
+agents might easily be made conscious, if they are not conscious already. It certainly seems difficult for a computational functionalist to
+conclusively rule out that we might have the capacity to build conscious
+artificial systems in the near future, though even if we did, we may have
+no way to know. This does not mean, of course, that developing conscious AI is desirable. In fact, there might be moral risks in developing
+systems that some viable theories of consciousness count as conscious
+and others do not (Schwitzgebel, 2026).
+
+<br><span style="color:blue;">
+計算機能主義が正しいとすれば、これらの反論のいずれも、将来のAIシステムが意識を持つ可能性を排除するものではない。もっとも、関連する計算処理が、近い将来に実現可能なAIシステムにおいて実装できるという保証はどこにもない（Schwitzgebel, 2026）。例えば、再帰（リカレンス）は、既存のニューラルネットワーク・アーキテクチャに容易に追加することが可能であり（Giannou et al., 2023）、実際、再帰を組み込んだTransformerの変種に基づく言語モデルもすでに存在する（Hutchins, Schlag, Wu, Dyer, & Neyshabur, 2022）。同様に、GoldsteinとKirk-Giannini（2026）は、もし「グローバル・ワークスペース理論」が正しいのであれば、大規模言語モデル（LLM）ベースのエージェントは、すでに意識を持っているか、あるいは容易に意識を持たせることができるかもしれない、と論じている。計算機能主義の立場からすれば、近い将来に意識を持つ人工システムを構築できる可能性を完全に否定することは、確かに困難である。もっとも、仮にそれが実現したとしても、我々にはそれを知る術がないかもしれない。もちろん、これは意識を持つAIを開発することが望ましいという意味ではない。実際、意識に関する有力な理論の一部では「意識がある」とみなされる一方で、別の理論ではそうみなされないようなシステムを開発することには、道徳的なリスクが伴う可能性がある（Schwitzgebel, 2026）。
+</span>
+</p>
+
+<h3>4.4 Concluding Remarks <span style="color:blue;">結びの言葉</span></h3>
+<p>
+Generative AI systems compel us to revisit fundamental questions about
+creativity, language, and cognition in a new light. They do not settle
+these debates, but extend them, and sometimes complicate them. They
+challenge long-held assumptions about what statistical learning can
+achieve, and they force us to think carefully about the boundary between performance and competence. We can, and presumably must,
+begin our investigation of LLM competencies by comparing them to our
+own. But competence, once abstracted from a narrowly human-centric
+understanding of the term, should be related to the generality and flexibility of the system’s behavior and underlying computations rather than
+resemblance to the human cognitive architecture. This investigation is
+best viewed as an iterative process in which our conceptions of these
+competencies and of the mechanisms that implement them inform and
+revise each other (Millière & Rathkopf, 2026).
+
+<br><span style="color:blue;">
+生成AIシステムは、創造性、言語、認知に関する根本的な問いを、新たな視点から再考するよう私たちに迫る。こうした問いに対する議論に決着をつけるわけではなく、むしろ議論を広げ、時には複雑化させる。生成AIは、統計的学習によって何が可能かという長年の前提に異議を唱え、「パフォーマンス（遂行）」と「コンピテンス（能力）」の境界について慎重に考察することを私たちに求める。大規模言語モデル（LLM）の能力を調査するにあたっては、それらを人間自身の能力と比較することから始めるのが妥当であり、おそらく不可欠でもあるだろう。しかし、「コンピテンス」という概念を、人間中心的な狭い理解から切り離して抽象化すれば、それは人間の認知構造との類似性ではなく、システムが示す振る舞いやその根底にある計算処理の「汎用性」や「柔軟性」と結びつけて捉えられるべきである。こうした調査は、コンピテンスそのものに関する概念と、それを実現するメカニズムに関する概念が、互いに影響を与え合いながら修正されていくような、反復的なプロセスとして捉えるのが最も適切である（Millière & Rathkopf, 2026）。
+</span>
+</p><p>
+
+Here, as elsewhere, what looks like a substantive disagreement about
+whether these systems reason or represent may mask an ambiguity
+in our explanatory targets. Philosophy (alongside computer science,
+linguistics, and psychology) has an important role to play in advancing
+these issues by clarifying explanatory targets and making explicit our
+background theoretical commitments. However, many downstream
+questions about the capacities and limitations of generative AI also
+require serious engagement with empirical evidence from behavioral
+experiments and mechanistic interpretability research.
+
+<br><span style="color:blue;">
+ここでも他の場合と同様、これらのシステムが「推論」を行うのか、それとも「表象」を形成するのかという、実質的な意見の対立のように見えるものは、実は我々が何を説明しようとしているのかという点における曖昧さを覆い隠している可能性がある。哲学は（計算機科学、言語学、心理学と並んで）、説明の対象を明確にし、我々が前提としている理論的立場を明示化することを通じて、こうした問題を前進させる上で重要な役割を果たす。しかし、生成AIの能力や限界をめぐる多くの派生的な問いについては、行動実験やメカニズム的解釈可能性（mechanistic interpretability）に関する研究から得られる経験的証拠と、真摯に向き合うことも求められる。
+</span>
+</p>
+    </body>
+</html>

@@ -1,0 +1,1528 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        <meta charset="utf-8" />
+        <title>生成AI</title>
+        <style type="text/css">
+            p
+            {
+                padding-left: 2em;
+            }
+           .margin-abstract {
+               margin-left: 60px; /* 左マージンを広くする */
+               margin-right: 60px; /* 右マージンを広くする */
+           }
+        </style>
+    <style>
+        .styleRef { 
+            text-indent: -40px; /* 最初の行の字下げを逆方向に */
+            margin-left: 10px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+    <style>
+        .styleBullet { 
+            text-indent: -20px; /* 最初の行の字下げを逆方向に */
+            margin-left: 30px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+<style>
+.container {
+  display: flex;
+  flex-wrap: wrap;
+}
+.column {
+  flex: 0.50%; /* 幅を50%に設定して2列に */
+  box-sizing: border-box;
+  padding: 10px;
+}
+</style>
+
+    </head>
+    <body>
+        <h1><center>Generative Artificial Intelligence<br><span style="color:blue;">生成AI</span></center></h1>
+
+<strong>Raphaël Millière</strong><br>
+University of Oxford<br>
+<br>
+<strong>Cameron Buckner</strong><br>
+University of Florida
+
+<h2>3 Interpretability<span style="color:blue;">解釈可能性</span></h2>
+
+
+<p>
+The main concern raised in Section 2 was that input-output mappings
+alone provide insufficient evidence about the mechanisms that lead from
+input to output in a given system, although careful behavioral evaluation,
+including analysis of the pattern of errors, can considerably narrow
+the hypothesis space. One source of further evidence is mechanistic
+interpretability, which in a broad sense could be characterized as the
+search for mechanistic explanations of the behavior of deep neural
+networks (Olah et al., 2020).<sup>5</sup>
+
+<br><span style="color:blue;">
+第2節で提起された主な懸念は、あるシステムにおいて入力から出力に至るメカニズムを解明する際、入出力の対応関係だけでは十分な証拠が得られないという点である。もっとも、エラーパターンの分析など、行動面を注意深く評価することで、仮説の範囲をかなり絞り込むことは可能である。さらなる証拠を得るための手段の一つに「メカニズム的解釈可能性（mechanistic interpretability）」がある。これは広義には、ディープニューラルネットワークの挙動に対してメカニズムに基づく説明を追求することと捉えられる（Olah et al., 2020）。<sup>5</sup>
+</span>
+</p><p style="padding-left:4em;">
+
+<sup>5</sup> Mechanistic interpretability is one strand of a broader field, explainable AI (XAI). XAI includes non-mechanistic attribution methods designed to assign importance scores
+to input features in order to explain individual model predictions. When a network
+classifies an image as containing a dog, for example, an attribution method could
+identify that the pixels representing the dog’s face were the main factor driving the
+classification. Philosophers have also examined the opacity of deep neural networks
+and what it would take to explain or understand them (Creel, 2020; Duede, 2023;
+Sullivan, 2022). Here, we focus on methods that provide insight into the inner
+workings of neural networks.
+
+<br><span style="color:blue;">
+メカニスティックな解釈可能性（mechanistic interpretability）は、より広範な分野である「説明可能なAI（XAI）」の一領域です。XAIには、個々のモデル予測を説明するために、入力特徴量に対して重要度スコアを割り当てるような、メカニスティックではない手法（アトリビューション手法）も含まれます。例えば、ニューラルネットワークがある画像を「犬が含まれている」と分類した場合、アトリビューション手法を用いることで、犬の顔を表す画素がその分類の主な要因であったことを特定できるかもしれません。また、哲学者たちも、ディープニューラルネットワークの不透明性や、それらを説明あるいは理解するために何が必要かという問題について考察してきました（Creel, 2020; Duede, 2023; Sullivan, 2022）。本稿では、ニューラルネットワークの内部構造や動作の仕組みに関する洞察を提供する手法に焦点を当てます。
+</span>
+</p>
+
+<h3>3.1 The Explanatory Target of Interpretability <span style="color:blue;">解釈可能性における説明対象</span></h3>
+
+<p>
+Deep neural networks are often described as “black boxes” because
+the causal mechanisms that explain their behavior seem opaque to
+scrutiny. The metaphor is only partly apt. Every trained parameter of
+a network is known, and for any input we can record the activation
+of every unit during the forward pass, which is more access than any
+neuroscientist has to a brain. In principle, one could even provide a
+complete mathematical description of a large language model as a giant composite function, consisting of an absurdly complex sequence
+of linear and nonlinear transformations across many layers. But such a
+description, on its own, would be useless for explaining the network’s
+behavior in specific contexts.
+
+<br><span style="color:blue;">
+ディープニューラルネットワークは、その挙動の背後にある因果メカニズムが検証に対して不透明に見えることから、しばしば「ブラックボックス」と形容される。しかし、この比喩は部分的にしか当てはまらない。ネットワークの学習済みパラメータはすべて把握可能であり、入力に対して順伝播（フォワードパス）を行う際、各ユニットの活性化状態をすべて記録することもできる。これは、神経科学者が脳に対して得られる情報よりも、はるかに詳細なアクセス手段であると言える。理論上は、大規模言語モデルを、多数の層にわたる極めて複雑な線形・非線形変換の連続からなる巨大な合成関数として、完全に数学的に記述することも可能である。だが、そうした記述だけでは、特定の文脈におけるネットワークの挙動を説明する役には立たない。
+</span>
+</p><p>
+
+Consider, by analogy, the experiment of Jonas and Kording (2017),
+who tried to study a classic microprocessor in the way neuroscientists
+study brains. They had about as much access to the microprocessor as
+we have to an artificial neural network, including its complete wiring
+diagram and a simulation recording the voltage on every wire while
+it ran three video games. Yet the methods they used failed to provide
+any real understanding of how the microprocessor works, such as how
+logic gates (circuits that compute elementary true/false operations)
+implement arithmetic, how sequences of operations make up machine
+instructions (the processor’s basic commands), and how instructions
+compose into programs. Deep neural networks are similar, and in some
+respects worse. Their opacity is exacerbated by their enormous number
+of adjustable parameters (a large language model may have hundreds
+of billions) and the sheer magnitude of their training data.
+
+<br><span style="color:blue;">
+類例として、ジョナスとコーディン（2017年）による実験を考えてみよう。彼らは、神経科学者が脳を研究するのと同じ手法を用いて、古典的なマイクロプロセッサの解明を試みた。彼らがマイクロプロセッサに対して得られたアクセス権は、私たちが人工ニューラルネットワークに対して持つアクセス権と同程度のものであった。具体的には、回路の完全な配線図に加え、マイクロプロセッサが3種類のビデオゲームを実行している間の、すべての配線における電圧変化を記録したシミュレーションデータまで利用できたのである。しかし、彼らが用いた手法では、マイクロプロセッサの動作原理を真に理解することはできなかった。例えば、論理ゲート（真偽に関する基本的な演算を行う回路）がどのように算術演算を実現しているのか、一連の演算がどのように機械命令（プロセッサの基本コマンド）を構成しているのか、そしてそれらの命令がどのように組み合わさってプログラムとなるのか、といった点である。ディープニューラルネットワークもこれと似た状況にあり、ある側面ではさらに厄介である。その不透明さは、調整可能なパラメータの膨大な数（大規模言語モデルでは数千億個に達することもある）と、学習データの圧倒的な規模によって、さらに深刻なものとなっている。
+</span>
+</p>
+
+<h4>3.1.1 Levels of Analysis <span style="color:blue;">分析のレベル</span></h4>
+<p>
+According to David Marr’s influential proposal, an information-processing system can be explained at three levels of analysis that each
+answer a different question (Marr, 1982, ch. 1). At the computational
+level, which requires a theory of the task performed by the system, the
+question is “What is the goal of the computation, why is it appropriate,
+and what is the logic of the strategy by which it can be carried out?” At
+the algorithmic level, it is “[W]hat is the representation for the input
+and output, and what is the algorithm for the transformation?” At the
+implementational level, it is “How can the representation and algorithm
+be realized physically?” (p. 25). These levels are not wholly independent and can constrain each other, but the description of a system at
+one level is meant to be compatible with several hypotheses at the level
+below.
+
+<br><span style="color:blue;">
+デイビッド・マー（David Marr）の有力な提案によれば、情報処理システムは、それぞれ異なる問いに答える3つの分析レベルで説明することができる（Marr, 1982, 第1章）。システムが遂行する課題に関する理論を必要とする「計算レベル（computational level）」では、「計算の目標は何か、なぜそれが適切なのか、そしてそれを実行するための戦略の論理はどのようなものか」という問いが扱われる。「アルゴリズムレベル（algorithmic level）」では、「入力と出力の表現はどのようなものか、また変換のためのアルゴリズムはどのようなものか」という問いが扱われる。「実装レベル（implementational level）」では、「その表現とアルゴリズムを物理的にどのように実現できるか」という問いが扱われる（25頁）。これらのレベルは完全に独立しているわけではなく、互いに制約を及ぼし合うこともあるが、あるレベルにおけるシステム記述は、その下位レベルにおける複数の仮説と両立しうるものとなっている。
+</span>
+</p><p>
+
+Artificial neural networks slightly complicate this picture, because
+they are usually “simulated” on conventional digital computers. Their
+implementation can accordingly mean two things: the physical realization of the model in the computer’s silicon-based substrate, or the
+realization of an abstract computation by a particular trained network (a fixed architecture with fixed parameter values passing through activation states as it processes an input). Mechanistic interpretability
+typically targets the latter, network-based conception. As such, interpretability research abstracts away from engineering details such as
+the type of processing units on which the network runs, and focuses instead on the computations performed by the system. In this section, the
+implementational level accordingly means the level of architecture, parameters, and activations, and the question is what algorithmic structure,
+if any, that architecture with those parameters realizes. An algorithmic
+explanation elucidates the flow of information through a network and
+the sequence of operations performed upon it.
+
+<br><span style="color:blue;">
+人工ニューラルネットワークは、この状況を少し複雑にする。というのも、それらは通常、従来のデジタルコンピュータ上で「シミュレート」されているからである。したがって、その実装には二通りの意味があり得る。一つは、コンピュータのシリコン基板上にモデルを物理的に実現することであり、もう一つは、特定の学習済みネットワーク（固定されたアーキテクチャと固定されたパラメータ値を持ち、入力処理に伴って活性化状態が変化するもの）によって、抽象的な計算を実現することである。機械論的解釈可能性（mechanistic interpretability）は、通常、後者のネットワークに基づく概念を対象としている。そのため、解釈可能性に関する研究では、ネットワークがどのような処理ユニット上で実行されるかといった工学的な詳細は捨象され、システムによって実行される計算そのものに焦点が当てられる。本節において、「実装レベル」とは、アーキテクチャ、パラメータ、および活性化状態のレベルを指す。ここで問われるのは、特定のパラメータを持つそのアーキテクチャが、どのようなアルゴリズム的構造を実現しているかという点である。アルゴリズム的説明とは、ネットワーク内における情報の流れと、それに対して実行される一連の操作の順序を明らかにするものである。
+</span>
+</p><p>
+
+<h4>3.1.2 Implementation and Interpretation <span style="color:blue;">実装と解釈</span></h4>
+<p>
+Marr’s algorithmic level asks for a description of an information-processing system in terms of representations and algorithms: what intermediate
+variables the system uses, and what rules transform them from input
+to output. This target encompasses two questions that can be usefully
+distinguished.
+
+<br><span style="color:blue;">
+マーのアルゴリズム的レベルでは、情報処理システムを、表現とアルゴリズムという観点から記述することが求められる。すなわち、そのシステムがどのような中間変数を用い、入力から出力に至る過程でそれらの変数がどのような規則に従って変換されるのか、という記述である。この対象には、有益に区別しうる二つの問いが含まれている。
+</span>
+</p><p>
+
+The first question concerns the implementation relation, that is, the
+conditions under which a system can be said to implement a candidate
+algorithm. Many argue that for a neural network to implement an algorithm, it is not sufficient that the network and algorithm produce
+identical outputs given identical inputs. On this view, there must also be
+a mapping from the network’s internal states, at the implementational
+level just defined, to the algorithm’s intermediate variables. In the formulation of Chalmers (1996), stated for physical systems in general,
+“causal relations among states of a physical system must mirror formal
+relations among states of the automaton [the abstract computation]”
+(p. 311). Implementation in this sense is a relation between Marr’s implementational and algorithmic levels. As we will see in Section 3.3, the
+mapping must also be counterfactually robust, in that “the connection
+between connected states must be reliable or lawful, and not simply
+a matter of happenstance” (p. 313). If the relevant internal state had
+been different (under some appropriate intervention), the downstream
+states and outputs would have changed as specified by the algorithm.
+
+<br><span style="color:blue;">
+第一の問いは、「実装関係」――すなわち、あるシステムが特定のアルゴリズムを実装していると言えるための条件――に関するものである。ニューラルネットワークがあるアルゴリズムを実装していると見なすためには、同じ入力に対してネットワークとアルゴリズムが同一の出力を生成するだけでは不十分である、と多くの論者が主張している。この見解によれば、ネットワークの内部状態（ここで定義された実装レベルにおける状態）から、アルゴリズムの中間変数へと至る写像が存在しなければならない。物理システム全般を対象としたチャーマーズ（Chalmers, 1996）の定式化によれば、「物理システムの状態間の因果関係は、オートマトン（抽象的な計算）の状態間の形式的な関係を反映していなければならない」（311頁）とされる。この意味での実装とは、マー（Marr）のいう「実装レベル」と「アルゴリズムレベル」の間の関係である。第3.3節で論じるように、この写像は「反事実的に頑健（counterfactually robust）」でなければならない。つまり、「関連する状態同士の結びつきは、単なる偶然ではなく、信頼できるもの、あるいは法則的なものでなければならない」（313頁）ということである。（適切な介入によって）もし当該の内部状態が異なっていたならば、その後の状態や出力も、アルゴリズムの規定通りに変化したはずである、ということである。
+</span>
+</p><p>
+
+The second question regards semantic interpretation. Even if we
+know that the causal structure of a neural network can be mapped to an
+algorithm, we still have to decide what each variable of the algorithm represents (i.e., which feature of the input or task it is about). In practice,
+content attributions are constrained by the causal role of variables in the
+candidate computational model, background assumptions about what
+the model’s inputs and outputs mean, and the range of interventions
+and test cases with respect to which the candidate model makes correct
+predictions. In deep learning, the corresponding problem is feature
+labeling. By studying a network’s internal activations, researchers aim
+to determine which features are encoded where. For computer vision
+models, for example, such features might be edges, textures, or shapes in
+the image input. For a language model, the question might be whether a
+pattern of activations encodes a syntactic property (e.g., the grammatical
+number of the subject in a sentence) or a surface-level proxy (e.g., the
+presence of a particular suffix).
+
+<br><span style="color:blue;">
+第二の問いは、意味的解釈に関するものである。ニューラルネットワークの因果構造をアルゴリズムに対応させることが可能だと分かったとしても、そのアルゴリズムにおける各変数が何を表しているのか（すなわち、入力やタスクのどの特徴に対応しているのか）を決定しなければならない。実際には、変数にどのような内容を割り当てるかは、候補となる計算モデル内での変数の因果的役割、モデルの入出力が何を意味するかという背景的な仮定、そして、どのような介入やテストケースに対してそのモデルが正しい予測を行えるか、といった要素によって制約を受ける。ディープラーニングにおいて、これに相当する問題は「特徴のラベル付け（feature labeling）」である。研究者たちは、ネットワーク内部の活性化状態を調べることで、どの特徴がどこにエンコードされているのかを明らかにしようと試みている。例えばコンピュータビジョンのモデルであれば、そうした特徴は画像入力におけるエッジ、テクスチャ、あるいは形状といったものになり得る。言語モデルの場合であれば、ある活性化パターンが（文中の主語の文法的な数といった）統語的特性をエンコードしているのか、それとも（特定の接尾辞の有無といった）表層的な指標をエンコードしているのか、という点が問いとなる。
+</span>
+</p><p>
+
+These two questions map onto distinct types of error in interpretability research. The first is causal illusion, where we ascribe the wrong
+causal organization to a neural network on the basis of spurious correlations or misleading causal interventions. The second is semantic illusion,
+where we correctly identify a causal mechanism but misidentify what
+its variables represent (see Section 3.4).
+
+<br><span style="color:blue;">
+これら2つの問いは、解釈可能性（interpretability）研究における異なる種類の誤りに対応している。第一は「因果的錯覚（causal illusion）」であり、これは、見かけ上の相関関係や誤解を招くような因果的介入に基づいて、ニューラルネットワークの因果構造を誤って捉えてしまうものである。第二は「意味的錯覚（semantic illusion）」であり、これは、因果メカニズム自体は正しく特定できているものの、その変数が何を表しているのかを誤って解釈してしまうものである（3.4節を参照）。
+</span>
+</p>
+
+<h4>3.1.3 Mechanisms, Algorithms, and Medium Independence <span style="color:blue;">メカニズム、アルゴリズム、および媒体非依存性</span></h4>
+<p>
+The label “mechanistic interpretability” is a bit ambiguous. On the face
+of it, it might suggest that interpretability researchers focus on studying
+the components and activities of concrete mechanisms in neural networks at the implementational level, such as units, attention heads, and
+weights. On the so-called “new mechanist” view in the philosophy of
+science, for example, many scientific explanations describe such mechanisms: organized systems of parts whose activities and interactions
+produce the phenomenon of interest (Machamer, Darden, & Craver,
+2000). In the case of neural networks, the relevant phenomenon is the
+network’s behavior on a task of interest, and the relevant mechanism is
+typically a subset of the network’s components, together with the connections among them, that is causally responsible for that behavior, also
+known as a circuit (Olah et al., 2020; K. R. Wang, Variengien, Conmy,
+Shlegeris, & Steinhardt, 2023). K. R. Wang et al. (2023), for example,
+identified a circuit of 28 attention heads by which a small language
+model predicts the indirect object of a sentence.
+
+<br><span style="color:blue;">
+「メカニスティックな解釈可能性（mechanistic interpretability）」という呼称は、少々曖昧である。一見すると、これは解釈可能性の研究者が、ニューラルネットワークにおける具体的なメカニズムの構成要素やその働き――例えばユニット、アテンションヘッド、重みといった実装レベルの要素――を研究することに焦点を当てている、という印象を与えるかもしれない。科学哲学におけるいわゆる「新しいメカニズム論（new mechanist view）」の観点から言えば、多くの科学的説明は、こうしたメカニズム、すなわち「構成要素が組織化されたシステムであり、その要素の働きや相互作用によって対象となる現象が生み出されるもの」を描写している（Machamer, Darden, & Craver, 2000）。ニューラルネットワークの場合、対象となる現象とは、あるタスクにおけるネットワークの振る舞いであり、それに対応するメカニズムとは、通常、その振る舞いに対して因果的な責任を負うネットワーク構成要素のサブセット（およびそれらの間の結合）を指す。これは「回路（circuit）」とも呼ばれる（Olah et al., 2020; K. R. Wang, Variengien, Conmy, Shlegeris, & Steinhardt, 2023）。例えばK. R. Wangら（2023）は、小規模言語モデルが文中の間接目的語を予測する際に機能する、28個のアテンションヘッドからなる「回路」を特定した。
+</span>
+</p><p>
+
+Some new mechanists have argued that Marr’s algorithmic-level descriptions are themselves “mechanism sketches,” or gappy descriptions
+of implementing mechanisms that mention only some of the relevant
+parts (Piccinini, 2015; Piccinini & Craver, 2011). Those descriptions
+are abstract only in the sense that they omit details of the concrete
+mechanism by which a system performs a task. On a more traditional
+view, however, Marr’s algorithmic level specifies an algorithm as a bona
+fide abstract object: a computational structure describing the variables
+and operations that a system implements when its internal states map
+onto them (Section 3.1.2). Both views are compatible with the claim
+that one algorithm can run on many substrates, but they understand
+this medium independence differently: as a form of abstraction by
+omission, or as many concrete systems realizing one abstract structure
+(D. J. Williams, 2025). As we shall see, the theoretical framing of some
+research in mechanistic interpretability sits more naturally with the
+second view (Section 3.3), though a full discussion of this debate lies
+beyond the scope of this Element. It will suffice to say that mechanistic
+interpretability, as we understand it here, aims at an algorithmic-level
+explanation validated by intervention on the implementation.
+
+<br><span style="color:blue;">
+近年の機械論的アプローチをとる研究者らの中には、マー（Marr）の「アルゴリズム・レベル」における記述は、それ自体が「メカニズムのスケッチ（mechanism sketches）」、すなわち、関連する構成要素の一部のみに言及した、不完全な（欠落を含む）メカニズム記述で​​あると論じる者もいる（Piccinini, 2015; Piccinini & Craver, 2011）。こうした記述が「抽象的」であると言えるのは、システムがタスクを実行する際に用いる具体的なメカニズムの詳細が省略されているという点においてのみである。一方、より伝統的な見解によれば、マーのアルゴリズム・レベルは、アルゴリズムを「真に抽象的な対象」として規定する。すなわち、システムの内部状態が対応づけられる変数や演算を記述した、計算上の構造のことである（3.1.2節）。どちらの見解も、「一つのアルゴリズムが多様な基盤（物理的基盤）上で実行されうる」という主張と両立するが、この「媒体独立性（medium independence）」の捉え方はそれぞれ異なる。前者は「省略による抽象化」と見なすのに対し、後者は「一つの抽象的な構造を、複数の具体的なシステムが実現している」と見なすのである（D. J. Williams, 2025）。後述するように、「機械論的解釈可能性（mechanistic interpretability）」に関する研究の一部は、その理論的枠組みにおいて、後者の見解とより親和性が高い（3.3節）。もっとも、この論争に関する詳細な議論は、本稿の範囲外である。ここでは、本稿における「機械論的解釈可能性」とは、実装に対する介入を通じて検証される、アルゴリズム・レベルでの説明を目指すものである、と述べるにとどめておく。
+</span>
+</p>
+
+<h3>3.2 From Correlation to Causation <span style="color:blue;">相関から因果へ</span></h3>
+
+<p>
+Methods for studying a network’s internal states fall roughly into two
+categories: observational methods that involve reading information off
+recorded activations, and interventional methods that involve changing
+the activations and observing the effect on the output.
+
+<br><span style="color:blue;">
+ネットワークの内部状態を調べる手法は、大きく2つのカテゴリーに分類できる。1つは、記録された活性化から情報を読み取る「観察的手法」であり、もう1つは、活性化を変化させて出力への影響を観察する「介入的手法」である。
+</span>
+</p>
+
+<h4>3.2.1 Probing and Decodability <span style="color:blue;">プロービングと復号可能性</span></h4>
+
+<p>
+One of the simplest and most widely used techniques for investigating a
+network’s internal states is probing, also called diagnostic classification
+(Alain & Bengio, 2017; Belinkov, 2022). Probing studies aim to go
+beyond behavioral data to determine what kind of information can be
+extracted from these states, by training a separate, simple model (the
+probe) to predict some property from them. As we saw in Section 1.3,
+when a language model processes a sentence, each layer produces, for
+each token, an activation vector: an ordered list of numbers recording
+the network’s intermediate computation about that position at that
+stage. These vectors contain everything the network has computed about that token position so far, and later layers have nothing else to
+draw on; but they cannot be interpreted by human researchers directly.
+
+
+<br><span style="color:blue;">
+ネットワークの内部状態を調査するための、最も単純かつ広く用いられている手法の一つに、「プロービング（probing）」がある。これは「診断的分類（diagnostic classification）」とも呼ばれる（Alain & Bengio, 2017; Belinkov, 2022）。プロービング研究の目的は、単なる振る舞いに関するデータを超えて、ネットワークの内部状態からどのような情報を取り出せるかを明らかにすることである。そのために、内部状態から特定の性質を予測するような、独立した単純なモデル（これを「プローブ」と呼ぶ）を学習させる。第1.3節で見たように、言語モデルが文を処理する際、各層はトークンごとに「活性化ベクトル（activation vector）」を生成する。これは、その段階における特定のトークン位置に関する、ネットワークの中間的な計算結果を記録した数値の並びである。これらのベクトルには、そのトークン位置に関してネットワークがそれまでに計算したすべての情報が含まれており、後続の層はそれ以外の情報を参照することはできない。しかし、これらのベクトルを人間である研究者が直接解釈することはできない。
+</span>
+</p><p>
+
+Probing (Figure 8a) begins with a hypothesis that the network tracks
+some property \(𝑍\), say the grammatical number of a subject noun phrase
+or whether a sentence expresses positive or negative sentiment. This
+generally involves collecting a set of samples labeled with the target
+property (from human annotation or linguistic analysis), feeding these
+samples as input to the network, and capturing the network’s activations
+in a given layer in response to each input, at a token position such as the
+subject noun or the final word. The resulting dataset of activation-label
+pairs can be used to train the probing classifier, a model whose sole
+job is to predict each sample’s label (“singular” or “plural,” say) from
+the corresponding activations. It is trained after the network and never
+influences how the network processes inputs. If the probe can predict
+the target property with high accuracy on held-out examples (labeled
+examples not used to train the probe), information about \(𝑍\) is decodable
+from that internal state, meaning that the activations carry enough
+information to determine \(𝑍\), at least on the inputs tested.
+
+<br><span style="color:blue;">
+プロービング（図8a）は、ニューラルネットワークが何らかの特性 \(𝑍\)（例えば、主語名詞句の文法的な数や、文が肯定的な感情を表しているか否定的な感情を表しているかなど）を捉えているという仮説から始まる。この手法では一般的に、対象となる特性がラベル付けされたサンプル群（人間によるアノテーションや言語学的分析によって得られたもの）を用意し、それらをネットワークに入力する。そして、主語名詞や文末の単語といった特定のトークン位置における、ネットワークの各層の活性値（アクティベーション）を抽出する。こうして得られた「活性値とラベル」のペアからなるデータセットを用いて、「プロービング分類器」を学習させる。この分類器の唯一の役割は、入力に対応する活性値から、そのサンプルのラベル（例えば「単数」や「複数」など）を予測することである。この分類器はネットワークの学習後に訓練されるものであり、ネットワークが入力データを処理する方法に影響を与えることは一切ない。もしプローブが、学習に使用していないデータ（ホールドアウトされたラベル付きサンプル）に対して高い精度で対象特性を予測できるならば、その内部状態から \(𝑍\) に関する情報を復号できることになる。つまり、少なくともテストした入力データに関しては、ネットワークの活性値の中に \(𝑍\) を特定するのに十分な情報が含まれているということである。
+</span>
+</p><p>
+
+Many probes are linear classifiers, meaning that they combine the
+components of the activation vector only by weighted sums. Linear
+probes are favored because their success shows that the relevant information is present in a form that a weighted sum can read off.<sup>6</sup>
+Information accessible by linear combination has a special status in
+interpretability research (see Section 3.2.3). Belinkov (2022) reviews
+a large body of work that has used probes to decode morphological,
+syntactic, and semantic properties, such as parts of speech, syntactic
+dependencies, and subject-verb number agreement.
+
+<br><span style="color:blue;">
+多くのプローブは線形分類器であり、これは活性化ベクトルの各成分を重み付き和によってのみ組み合わせるものである。線形プローブが好まれるのは、それらが成功するということは、関連する情報が「重み付き和によって読み取り可能な形式」で存在していることを示しているからである。<sup>6</sup>
+線形結合によってアクセス可能な情報は、解釈可能性（interpretability）の研究において特別な位置を占めている（3.2.3節を参照）。Belinkov (2022) は、品詞、構文的依存関係、主語と動詞の数の一致といった、形態論的・構文的・意味論的な特性をデコードするためにプローブを用いた数多くの研究を概観している。
+</span>
+</p><p style="padding-left:4em;">
+
+<sup>6</sup> A linear operation forms a weighted sum of its inputs plus a constant, the same kind
+of operation that makes up much of a transformer’s native computations. This is by
+contrast with nonlinear functions that involve thresholding, such that the effect of an
+input changes above a certain threshold value. A nonlinear probe, such as a small
+multilayer network with nonlinear activation functions, can combine and threshold
+its inputs. This creates a risk that the probe might construct the target property
+instead of actually decoding it from the network’s activations. Strong performance by
+a nonlinear probe, then, may reflect computation done by the external probe rather
+than a variable that the network itself represents internally (Belinkov, 2022).
+
+<br><span style="color:blue;">
+線形演算とは、入力の重み付き和に定数を加えるものであり、これはTransformerの基本的な計算の大部分を構成する演算の一種である。これに対し、非線形関数には閾値処理が含まれる。つまり、ある閾値を超えると入力が及ぼす影響が変化するような仕組みである。非線形なプローブ（例えば、非線形活性化関数を持つ小規模な多層ネットワークなど）は、入力を統合し、閾値処理を行うことができる。このため、プローブがネットワークの活性値から対象の特性を実際に「復号（デコード）」するのではなく、むしろその特性を「構築」してしまうというリスクが生じる。したがって、非線形プローブが高い性能を示したとしても、それはネットワーク自体が内部的に表現している変数によるものではなく、外部のプローブによって行われた計算を反映している可能性がある（Belinkov, 2022）。
+</span>
+</p><p>
+
+However, probing is limited in its ability to answer questions about
+semantic interpretation. Drawing on mainstream philosophical theories of representation, Harding (2023) distinguishes several conditions on
+the claim that a network represents a property 𝑍 (the first two matter here; the third, the capacity for misrepresentation, is taken up in
+Section 4.1.2). First, an activation pattern must carry information about
+𝑍, which means that it must vary with 𝑍 systematically enough for 𝑍
+to be recovered from it. Second, the network must also use that information, in that the activation pattern should causally influence the network’s behavior in relevant tasks. Standard probing methods only
+provide evidence for the first condition, because the activations at a
+layer include information that later layers may discard, overwrite, or
+otherwise ignore. For example, Ravichander, Belinkov, and Hovy (2021)
+show that models may end up encoding linguistic properties that are
+not required or used for the tasks on which they are trained.
+
+<br><span style="color:blue;">
+しかし、プロービング（探査）手法には、意味解釈に関する問いに答える能力に限界がある。ハーディング（Harding, 2023）は、表現に関する主流の哲学的理論に基づき、あるネットワークが性質 $Z$ を表現しているという主張が成立するための条件をいくつか提示している（ここでは最初の2つが重要であり、3つ目の条件である「誤った表現（misrepresentation）の可能性」については、第4.1.2節で扱う）。第一に、活性化パターンが性質 $Z$ に関する情報を含んでいる必要がある。つまり、その活性化パターンが $Z$ に応じて十分に体系的に変化し、そこから $Z$ を復元できる必要があるということである。第二に、ネットワークがその情報を実際に利用している必要がある。すなわち、活性化パターンが、関連するタスクにおけるネットワークの挙動に対して因果的な影響を及ぼしていなければならない。一般的なプロービング手法は、第一の条件に関する証拠しか提供しない。なぜなら、ある層における活性化には、後続の層によって破棄されたり、上書きされたり、あるいは無視されたりする可能性のある情報が含まれているからである。例えば、ラヴィチャンダーら（Ravichander, Belinkov, and Hovy, 2021）は、モデルが、学習対象のタスクには必要とされず、利用もされない言語的性質を符号化してしまう場合があることを示している。
+</span>
+</p><p>
+
+Figure 8. Probing and interchange intervention. A toy neural network stands in
+for a language model, with the input sequence at the bottom and the output at
+the top; the bars are output probabilities. In probing (a), the activation vector at
+one layer is recorded and fed to a separately trained classifier that predicts the
+subject’s grammatical number. In interchange intervention (b), the activation
+vector at one layer is recorded when the input has a plural subject, then swapped
+in for the same vector when the input has a singular subject. After this
+intervention, the model’s prediction shifts from is toward are, suggesting that the
+layer plays a causal role in the computation of subject-verb agreement. (In a real
+transformer, this is typically done for a specific token position.)
+
+
+<br><span style="color:blue;">
+図8. プロービングおよびインターチェンジ介入。ここでは、言語モデルの代わりとして簡易的なニューラルネットワークを用いる。入力シーケンスは下部に、出力は上部に配置されており、棒グラフは出力確率を表している。プロービング（a）では、ある層における活性化ベクトルを記録し、それを別途学習させた分類器に入力することで、主語の文法的な数（単数か複数か）を予測させる。インターチェンジ介入（b）では、主語が複数の場合の活性化ベクトルを記録し、それを、主語が単数の場合の対応する活性化ベクトルと入れ替える。この介入を行うと、モデルの予測は「is」から「are」へと変化する。これは、当該の層が主語と動詞の一致（主語・動詞の呼応）の計算において因果的な役割を果たしていることを示唆している。（実際のTransformerモデルにおいては、この操作は通常、特定のトークン位置に対して行われる。）
+</span>
+</p><p>
+
+Claims about what algorithm a network implements are first and
+foremost causal claims. They assert that specific internal states play
+specific causal-functional roles in producing behavior. Decodability is
+only a first step toward such claims, since it identifies candidate internal
+variables that might be causally relevant to the network’s behavior, that
+is, that might play a systematic role in determining its outputs.
+
+<br><span style="color:blue;">
+あるネットワークがどのようなアルゴリズムを実装しているかという主張は、何よりもまず因果的な主張である。すなわち、特定の内部状態が、行動を生み出す上で特定の因果的・機能的な役割を担っていると主張するものだ。デコード可能性（decodability）は、こうした主張に向けた第一歩に過ぎない。なぜなら、それはネットワークの行動に因果的に関与している可能性のある――つまり、出力の決定において体系的な役割を担っている可能性のある――内部変数の候補を特定するだけだからである。
+</span>
+</p>
+
+<h4>3.2.2 The Role of Interventions <span style="color:blue;">介入の役割</span></h4>
+<p>
+Suppose that a language model predicts subject-verb agreement correctly across many sentences, and that a probe trained on its activations
+recovers the grammatical number of the subject with high accuracy.
+As we have seen, high probing performance alone does not entail that
+the model uses this information to generate outputs. The model could
+rely instead on superficial lexical cues that simply happen to correlate
+with grammatical number in its training data. If we want to understand
+what information the model represents about the input, and how that
+information is processed through step-by-step computations across layers to drive output predictions, we need to intervene directly on the
+model to reveal its causal structure.
+
+<br><span style="color:blue;">
+ある言語モデルが多くの文において主語と動詞の一致（主語・動詞の呼応）を正しく予測し、そのモデルの活性値を用いて訓練されたプローブが、主語の文法的な数（単数・複数）を高精度で復元できると仮定しよう。しかし、これまで見てきたように、プローブの性能が高いからといって、モデルがその情報を出力生成に利用しているとは限らない。モデルは、訓練データにおいてたまたま文法的な数と相関しているような、表層的な語彙の手がかりに依存している可能性があるからだ。モデルが入力についてどのような情報を表現し、その情報が層をまたぐ段階的な計算を通じてどのように処理され、出力予測へとつながっているのかを理解するためには、モデルに直接介入し、その因果構造を明らかにしなければならない。
+</span>
+</p><p>
+
+In the philosophy of science, interventionism holds that causal relationships are best understood in terms of what would change under
+interventions or manipulations to parts of the system (Woodward, 2003).
+More specifically, a variable \(𝑋\) is considered a cause of a variable \(𝑌\) if
+there exists a possible intervention on \(𝑋\) that will change \(𝑌\) (or the
+probability distribution of \(𝑌\)). An intervention on \(𝑋\) sets it to a value
+“surgically,” affecting \(𝑌\) only through \(𝑋\) and through no other pathway.
+Interventionism eschews regularity or correlational notions of causation.
+If we set \(𝑋\) to a particular value (overriding whatever value it would
+otherwise have taken) and we observe that \(𝑌\) changes, we can generally
+infer that \(𝑋\) is causally relevant to \(𝑌\).
+
+<br><span style="color:blue;">
+科学哲学における介入主義（interventionism）では、因果関係とは、システムの一部に対する介入や操作によって何が変化するかという観点から最もよく理解できるとされる（Woodward, 2003）。
+より具体的に言えば、変数 \(𝑋\) に対する介入によって変数 \(𝑌\)（あるいは \(𝑌\) の確率分布）が変化しうる場合、\(𝑋\) は \(𝑌\) の原因であるとみなされる。\(𝑋\) に対する介入とは、\(𝑋\) をある特定の値に「外科的」に固定する操作であり、この操作は \(𝑋\) を通じてのみ \(𝑌\) に影響を及ぼし、他の経路を介して影響を与えることはない。
+介入主義は、因果関係を規則性や相関関係として捉える考え方を否定する。
+もし \(𝑋\) をある特定の値に設定し（本来とるはずであった値にかかわらず）、その結果 \(𝑌\) が変化することが観察されれば、一般に、\(𝑋\) は \(𝑌\) に対して因果的な関連性を持つと推論できる。
+</span>
+</p><p>
+
+The simplest intervention on a neural network, and among the oldest
+causal methods in connectionist research, is an ablation (also known as lesioning). Ablations set the activation of some component, such as a
+single unit to a whole layer, to zero (or to some fixed value) during the
+forward pass. By observing the resulting change in behavior, researchers
+can draw inferences about the causal role of the ablated component.
+However, setting a component to zero can produce internal states that
+the network rarely or never occupies in ordinary conditions. These outof-distribution states can have downstream effects that do not actually
+provide relevant evidence about the component’s ordinary causal role.
+Furthermore, an ablation by itself may provide evidence that a behavior
+can depend on a component, but not necessarily what information the
+component contributes. For example, if the model’s predictions about
+subject-verb agreement are degraded after a component is ablated, that
+may be because the component specifically carries causally relevant
+information about the subject’s grammatical number, or it may tell us
+that its removal disrupts processing more broadly.
+
+<br><span style="color:blue;">
+ニューラルネットワークに対する最も単純な介入であり、コネクショニスト研究における最も古い因果推論手法の一つに、「アブレーション（除去）」がある。アブレーションとは、順伝播（フォワードパス）の過程において、ネットワーク内の特定の構成要素（単一のユニットから層全体に至るまで）の活性値をゼロ（あるいは特定の固定値）に設定する手法である。研究者は、これによって生じる挙動の変化を観察することで、除去された構成要素が果たす因果的な役割について推論を行うことができる。しかし、構成要素の値をゼロに設定すると、通常の条件下ではネットワークがほとんど、あるいは全く取り得ないような内部状態が生み出される可能性がある。こうした「分布外（アウト・オブ・ディストリビューション）」の状態は、後続の処理に影響を及ぼすかもしれないが、その影響は、当該構成要素が本来果たしている因果的な役割に関する妥当な証拠とはならない可能性がある。さらに、アブレーション単体では、ある挙動が特定の構成要素に依存していることは示せても、その構成要素が具体的にどのような情報に寄与しているのかまでは必ずしも明らかにならない。例えば、ある構成要素を除去した後に、モデルによる「主語と動詞の一致（主語・動詞の呼応）」に関する予測精度が低下したとする。この場合、その構成要素が主語の文法的な数（単数・複数）に関する因果的に重要な情報を保持していたからかもしれないし、あるいは、単にその構成要素を取り除いたことで、より広範な処理プロセスが阻害されてしまっただけなのかもしれない。
+</span>
+</p><p>
+
+A more informative intervention sets an internal state to the value it
+takes on a different input. In the example of subject-verb agreement,
+we can run the model on a sentence containing a singular subject (the
+base input) and replace just the activation vector at the subject’s token
+position, at a given layer, with the corresponding activation vector when
+the input has a plural subject (the source input), leaving everything else
+the same. This is a common intervention method used in mechanistic
+interpretability research, known as activation patching or interchange
+intervention (Section 3.3). If the model switches its prediction from the
+singular verb to the plural verb as a result of this intervention (Figure 8b),
+we have evidence that the activation vector we intervened on contains
+information about grammatical number, and that such information is in
+fact causally implicated in producing agreement behavior.
+
+<br><span style="color:blue;">
+より多くの情報をもたらす介入手法として、内部状態を「別の入力に対してとるはずの値」に書き換えるというものがある。主語と動詞の一致（主語・動詞の一致）を例にとると、単数主語を含む文（ベース入力）に対してモデルを実行し、特定の層における主語トークン位置の活性化ベクトルだけを、複数主語を含む文（ソース入力）における対応する活性化ベクトルに置き換える（他の部分はすべてそのまま維持する）という操作が可能である。これは、機械論的解釈可能性（mechanistic interpretability）の研究において一般的に用いられる介入手法であり、「活性化パッチング（activation patching）」や「交換介入（interchange intervention）」として知られている（第3.3節）。もしこの介入の結果、モデルの予測が単数形動詞から複数形動詞へと切り替わったならば（図8b）、介入対象となった活性化ベクトルには文法的な「数」に関する情報が含まれており、かつその情報が、実際に主語と動詞の一致という挙動を引き起こす因果関係に関与しているという証拠が得られたことになる。
+</span>
+</p>
+
+<h4>3.2.3 Choosing Causal Mediators <span style="color:blue;">因果的媒介変数の選択</span></h4>
+<p>
+Showing that some information about a feature is used by the model
+to generate its outputs requires suitable interventions on patterns of
+activation encoding that information. One practical obstacle to the
+design of interventions is that we first need to decide what the relevant
+internal “variables” of the network are. LLMs, for example, may contain
+billions of parameters and produce a high-dimensional activation vector
+at every layer for every token position in the input sequence. Intervening
+on the full activation vector for a given layer and token at once (by replacing it wholesale) would in practice tell us little about which part
+of the activations encodes information that is causally relevant to the
+task. Ideally, we want a principled way of selecting candidate causal
+mediators: variables that can be measured and manipulated in welldefined ways, and that plausibly carry the information whose causal
+role we want to assess.
+
+<br><span style="color:blue;">
+ある特徴に関する情報がモデルの出力生成に利用されていることを示すには、その情報をエンコードしている活性化パターンに対して、適切な介入を行う必要がある。こうした介入を設計する上での実際的な障壁の一つは、まずネットワーク内部のどのような要素を「変数」と見なすべきかを決定しなければならないという点にある。例えば大規模言語モデル（LLM）には数十億ものパラメータが含まれ、入力シーケンス内の各トークン位置において、各層で高次元の活性化ベクトルが生成される。特定の層およびトークンにおける活性化ベクトル全体に対して（丸ごと置き換えるといった形で）介入を行ったとしても、活性化のどの部分が、タスクに対して因果的に関連する情報をエンコードしているのかを特定することは、実際には困難である。理想的には、因果的媒介変数の候補を選択するための、理論的根拠に基づいた手法が求められる。すなわち、明確に定義された方法で測定や操作が可能であり、かつ評価対象としたい因果的役割を担う情報を保持していると考えられるような変数を、適切に選択できる手法が必要なのである。
+</span>
+</p><p>
+
+The most obvious proposal might be to treat individual units of the
+network as causal mediators, since units are the components whose
+activation values make up the activation vector. This suggestion has
+a precedent in neuroscience, where it was long posited that specific
+neurons or small groups of neurons could be responsible for representing specific classes of stimuli or concepts. The classic example is the
+proverbial “grandmother cell,” often used as a foil in debates about
+neural coding: a neuron that would activate exclusively in response
+to the mental image or concept of a subject’s grandmother. If units
+in an artificial neural network were like grandmother cells, we could
+simply try to intervene on those units one by one to understand how
+the network computes.
+
+<br><span style="color:blue;">
+最も明白な提案は、ネットワークの個々のユニットを因果的な媒介要素と見なすことだろう。なぜなら、それらのユニットこそが、活性化ベクトルを構成する活性化値を生成する構成要素だからである。この考え方には神経科学における先例がある。神経科学では、特定のニューロンや少人数のニューロンの集団が、特定の種類の刺激や概念を表現する役割を担っているのではないかという仮説が、長らく議論されてきた。その典型例が、神経符号化をめぐる議論でしばしば引き合いに出される「おばあさん細胞（grandmother cell）」である。これは、ある個人の「おばあさん」という心的イメージや概念に対してのみ反応して活性化するニューロンを指す。もし人工ニューラルネットワーク内のユニットがこうした「おばあさん細胞」のようなものだとすれば、それらのユニットに対して一つずつ介入を試みることで、ネットワークがどのように計算を行っているのかを解明できるはずである。
+</span>
+</p><p>
+
+In practice, targeting individual units as causal mediators, whether
+we ablate them or patch them with values from another input, can be
+problematic. A given unit may participate in several computations, in
+which case intervening on it changes several internal variables at once.
+Furthermore, a computation may be distributed across many units, in
+which case intervening on one of them produces little change even if
+it does carry relevant information, because downstream components
+draw the same information from other, redundant units. Either way, the
+causal interpretation of the single-unit intervention is underdetermined.
+
+<br><span style="color:blue;">
+実際には、個々のユニットを因果的な媒介要素と見なして介入を行うこと――すなわち、それらを無効化したり、別の入力から得た値で置き換えたりすること――には、問題が生じうる。あるユニットが複数の計算に関与している場合、そのユニットに介入すると、複数の内部変数が同時に変化してしまう。さらに、一つの計算が多数のユニットに分散して行われている場合、そのうちの特定のユニットに介入しても、たとえそのユニットが重要な情報を持っていたとしても、結果として生じる変化はわずかなものにとどまる可能性がある。なぜなら、後続の構成要素が、他の冗長なユニットから同じ情報を取得できるからである。いずれにせよ、単一のユニットに対する介入を因果的に解釈しようとしても、その解釈を一意に定めることはできない。
+</span>
+</p><p>
+
+In practice, individual units in neural networks (particularly language models) typically do encode information about several semantically unrelated properties, a phenomenon known as polysemanticity
+(Bricken et al., 2023; Elhage et al., 2022). A single unit in a language
+model might, for example, activate strongly for capitalized words, for
+animal names, and for single-digit numbers. We say that such a unit
+is sparse, in that it activates for only a small fraction of inputs, but
+not selective, since it may activate for any of several unrelated reasons.
+Polysemanticity is the flip side of distributed representation, which
+was already familiar in earlier connectionist research (Rumelhart et al.,
+1986): concepts are often represented by patterns of activity that are
+50 3 Interpretability
+spread across many units within the network. When components of
+distributed representations overlap, the same units might simultaneously represent multiple features. When features are represented as
+directions in the network’s activation space, they may not align with
+the axes defined by individual units.
+The leading explanation of why networks represent information in
+this way is superposition (Elhage et al., 2022): a network represents more
+features than it has units by encoding them in overlapping directions,
+at the cost of some interference between features. If each unit of a
+layer whose activation vector has 𝑑 components encoded one concept,
+the layer could represent at most 𝑑 concepts, but the training data
+may contain far more than 𝑑 concepts relevant to the network’s tasks.
+In a language model, the vocabulary alone often exceeds 𝑑. Elhage
+et al. (2022) showed in toy models that networks solve this problem
+through superposition. Orthogonal directions are at right angles to one
+another and therefore do not interfere with one another. Directions
+that are nearly orthogonal interfere only slightly. For example, a threedimensional space that must encode five features cannot give each
+feature its own axis, but five directions can coexist in three dimensions
+if they are close enough to being orthogonal and if the concepts are
+sparse (Figure 9 shows a two-dimensional version of this scenario). This
+works in practice because the set of features that end up being useful for
+a model is often sparse in training data; since sparse features are rarely
+active together, the residual interference between directions encoding
+features remains tolerable and doesn’t collapse performance (Bricken
+et al., 2023). The outcome is polysemanticity, since each axis (i.e., each
+dimension of the vector space, associated with the activation of a single
+unit) then participates in encoding several features. Larger networks
+can represent far more than 𝑑 features by encoding them as directions
+in the 𝑑-dimensional space that are nearly orthogonal when 𝑑 is large.
+Superposition presupposes the linear representation hypothesis (Park,
+Choe, & Veitch, 2024): meaningful features correspond to linear directions in activation space, that is, to weighted combinations of many units.
+Word embeddings exhibit such linear structure, as in the classic example
+of Mikolov, Yih, and Zweig (2013), where the vector for “king” minus
+“man” plus “woman” lands close to “queen” (see Section 1.3). If features
+are encoded as linear directions in activation space, then the search for
+causal mediators becomes a search for the right directions. Probing with
+3.2 From Correlation to Causation 51
+(a) Two features, two units
+Unit 1
+Unit 2
+A
+B
+(b) Five features, two units
+Unit 1
+Unit 2
+A
+B
+C
+D
+E
+Interference
+Figure 9. Superposition. A two-dimensional version of a toy model of
+superposition from Elhage et al. (2022). In (a) there are as many units as features,
+so each feature is encoded by its own unit. In (b), five features share two units.
+Each feature is now a direction in activation space that is not aligned with any unit
+(dashed lines indicate direction A’s components on both units). Since no two
+directions are at right angles, activity along one direction bleeds into the others
+(the shaded angle indicates this interference). The closer two directions are to a
+right angle, the less they interfere.
+linear classifiers supplies candidate directions when we already have a
+hypothesis about the target property. The probe is trained on activations
+labeled for that property, and the weights it learns define a direction in
+activation space. Dictionary learning methods start from the activations
+alone, with no hypothesis about which properties are encoded. They
+are called unsupervised because they do not use predefined labels. In
+one such method, a separate network called a sparse autoencoder is
+trained on a large sample of a layer’s activation vectors. It learns a
+“dictionary” of linear directions (typically many more than the layer
+has units) by reconstructing each activation vector as a weighted sum
+of some of those directions (Bricken et al., 2023). The sparse autoencoder’s learning signal is how closely the reconstructed activation vector
+matches the original, together with a sparsity penalty that incentivizes
+it to use just a few directions to reconstruct each activation vector. The
+linear directions in this learned “dictionary” may therefore correspond
+to features that were not anticipated by researchers, who then have to
+work out what each of them encodes post hoc. Although they differ in
+this respect, probing and sparse autoencoders provide the same kind of
+52 3 Interpretability
+evidence: linear directions in activation space that are candidates for
+representing specific features, and whose causal role can then be tested
+via intervention.
+3.3 Implementation and Causal Abstraction
+Intervention methods such as interchange interventions can help us
+determine whether some target property, such as a particular syntactic
+feature, is represented by a language model and causally relevant to
+its behavior. But this is insufficient to understand language models and
+other neural networks the way we understand classical computer programs, which requires showing that the network implements a particular
+algorithm. What we need, therefore, is a principled way to test variable
+alignment: whether some internal variables in the network play the
+same causal roles as the variables in a hypothesized algorithm. This
+can be formalized in the framework of causal abstraction, originally
+developed to relate causal descriptions of a system at different levels of
+grain (Beckers & Halpern, 2019; Rubenstein et al., 2017), then applied
+to neural networks (Geiger et al., 2025; Geiger, Lu, Icard, & Potts, 2021).
+To compare a neural network with an algorithm, we need a common
+language for describing both. That language is provided by causal
+models (Pearl, 2009). A causal model specifies a set of variables together
+with update rules that determine how each variable depends on the
+others. Programs can be treated as causal models (Icard, 2017), and so
+can neural networks. The central intuition of causal abstraction is that
+the variables of a large, complex causal model can be (a) clustered into
+sets and (b) aligned with the variables of a simpler causal model with
+fewer high-level variables.
+More formally, the alignment requires two mappings. The first is a
+translation map 𝜏 that reads a state of the algorithm off a state of the
+network. Given the values of the network’s activations, it returns the
+values of the algorithm’s variables. The second, the intervention map 𝜔,
+does the same for interventions: it pairs an operation on the network’s
+activations with the intervention on the algorithm that this operation
+realizes. Forcing an intermediate variable to a particular value in the
+high-level algorithm must be matched by a corresponding intervention
+on activations of the neural network that brings about the same change.
+More precisely, take any intervention on the network that 𝜔 maps to a
+3.3 Implementation and Causal Abstraction 53
+corresponding intervention on the candidate algorithm. Performing this
+intervention on the network and then translating the resulting state
+with 𝜏 must produce the same state as performing the corresponding
+intervention on the algorithm. The map 𝜔 is defined only for a class
+of admissible interventions determined by the proposed alignment;
+implementation claims are always relative to that class.
+Consider the Hierarchical Equality Task (the running example of
+Geiger et al., 2025). The input consists of two pairs of symbols, (𝑋1, 𝑋2)
+on the left and (𝑋3, 𝑋4) on the right, and the label is Same if the two
+pairs stand in the same relation (both equal, or both unequal) and
+Different otherwise. A natural algorithm introduces two intermediate variables, set to True or False according to whether each pair
+matches,
+𝑌1 := (𝑋1 = 𝑋2), 𝑌2 := (𝑋3 = 𝑋4),
+and outputs whether these two values agree:
+𝑂 := (𝑌1 = 𝑌2).
+This algorithm is itself a high-level causal model, with the 𝑋𝑖 as its inputs,
+𝑌1 and 𝑌2 as its intermediate variables, and 𝑂 as its output. In the context
+of interpretability research, the low-level causal model is a trained
+network that solves the same task, containing many interconnected
+units whose activations across layers are its internal variables. To show
+that the network implements this algorithm, we must find activations
+that play the causal role of 𝑌1, and others that play the role of 𝑌2.
+For 𝑌1, for example, we should look for activations from which the
+translation map reads off whether the left pair is a match, and whose
+manipulation changes the network’s output in the exact same way that
+a corresponding change in 𝑌1 would change 𝑂 in the algorithm.
+This condition can be tested with interchange interventions on both
+models (Section 3.2.2). Suppose the network is run on a base input
+whose left pair does not match, and the activations hypothesized to
+encode 𝑌1 are replaced with their values from a run on a source input
+whose left pair does match (Figure 10). In the figure, the patch sets the
+outlined pair of units labeled 𝑌1 to (0, 0), and 𝜔 pairs this operation
+with setting 𝑌1 to True in the algorithm. The network’s output changes
+to 0, which 𝜏 translates as Same, the algorithm’s own output once 𝑌1
+is set to True. If the output changes as if 𝑌1 had changed, and does
+54 3 Interpretability
+so across a systematic range of input pairs, we can infer that those
+activations play the same causal role as 𝑌1 in the network’s computation.
+If the network and the high-level algorithm have the same counterfactual behavior under aligned interchange interventions, then, we have
+evidence that the algorithm is a causal abstraction of the network under
+that alignment.
+3.4 Semantic Interpretation
+Suppose a study using interchange interventions appears to support the
+claim that some internal structure in a neural network plays the causal
+role of an intermediate variable in a candidate high-level causal model
+(e.g., the variable that mediates “left pair matches” in the Hierarchical
+Equality Task). This leaves two questions open. The first is whether
+the network implements the high-level causal model specified under
+that alignment rather than another, or none at all; we return to that
+question in Section 3.5. The second, assuming that the high-level model
+correctly abstracts the network’s causal structure, is what the variable
+represents. In practice, several candidate properties can be almost coextensive on the training data and evaluation data, and the model may
+rely on whichever is easiest to compute. An internal feature that predicts
+positive movie reviews suggests the label positive sentiment, for
+example. But in the training corpus positive sentiment should be highly
+correlated with specific lexical triggers (e.g., “excellent,” “brilliant”). A
+probe trained to predict sentiment and a probe trained to predict those
+surface-level lexical items may then both perform well to decode the
+same feature, even though the two labels are distinct hypotheses.
+We should thus treat the semantic interpretation of a variable as an
+empirical hypothesis open to falsification. The hypothesis that a variable
+𝑌 encodes a property 𝑍 predicts two things: 𝑌 should respond to 𝑍 in
+inputs constructed so that 𝑍 varies while other candidate properties are
+held fixed; and intervening on 𝑌 should change the model’s outputs as
+if 𝑍 had changed. For the sentiment hypothesis, inputs that are clearly
+positive but contain no evaluative adjective (e.g., “I have already booked
+tickets to see it a second time”) would test whether 𝑌 still activates,
+and inputs in which a positive adjective carries no positive sentiment
+(e.g., a British viewer dryly calling Cats a “brilliant” movie) would test
+whether it remains inactive. A credible feature label should still make
+3.4 Semantic Interpretation 55
+Network Algorithm
+Source run Base run with intervention
+5 5 3 4
+0 0 0 1
+0 1
+1
+True False
+Different
+4 5 3 3
+0 0 0 0
+0 0
+0
+True True
+Same
+False
+Different
+was 1
+was 1
+was 1
+𝑌1 𝑌2
+𝑂
+𝑌1 𝑌2
+𝑂
+𝑌1 𝑌2
+𝑂
+𝑌1 𝑌2
+𝑂
+𝜏
+𝑌1 := (0, 0) 𝜔 𝑌1 := True
+Copied from source run
+Cut by intervention False, was 1 Without intervention
+Set to copied value
+Weights: +1 −1 −2
+𝜏: inputs 3, 4, 5 ↦→ , ,
+𝑌 pairs (0, 0) ↦→ True
+output 0 ↦→ Same
+(0, 1), (0, 2), (1, 0), (2, 0) ↦→ False
+1 or 2 ↦→ Different
+Figure 10. Causal abstraction in the Hierarchical Equality Task (loosely adapted
+from Geiger et al., 2025). A simple but real neural network (left-hand side) takes as
+inputs the numbers of sides of four polygons. Each unit beyond the input layer
+outputs the weighted sum of the units below it, or 0 if that sum is negative. As a
+result, each outlined pair of units records how far each of its two inputs exceeds
+the other, and is (0, 0) exactly when its shapes match. The map 𝜏 translates
+activation values of the network into values of the aligned variables (shaded
+bands) of a candidate algorithm (right-hand side). Before intervention, the source
+run (top row) and the base run (gray values, bottom row) both output Different.
+An interchange intervention patches the 𝑌1 pair with its values from the source
+run; under the intervention map 𝜔, this corresponds to setting 𝑌1 to True. After
+intervention, both models output Same. Under the translation 𝜏, the models
+agree in every band for every input and every interchange intervention on 𝑌1, 𝑌2,
+or both, so the algorithm is a causal abstraction of the network.
+56 3 Interpretability
+correct predictions across these kinds of controls. If its predictions fail
+to generalize, the label was probably wrong, and with it the variable
+we posited.
+Here is a real example of this kind of failure. As explained in Section 3.2.3, dictionary learning allows researchers to automatically identify candidate sparse features encoded by linear directions in a language
+model, without having to train individual probes. Those features come
+without labels and are far too numerous to inspect by hand, so they
+are often interpreted automatically, by prompting a language model to
+describe what the inputs that activate them the most all have in common. The resulting label can seem convincing at first, but turn out to be
+misleading under closer inspection. For example, in the feature browser
+accompanying Templeton et al. (2024), one feature was labeled “Love,
+passion, relationships.” In fact, this feature activates most strongly for
+inputs containing the eighth-note symbol (♪), conventionally used to
+mark transcribed song lyrics, and it activates specifically on the tokens
+mapping to that symbol. Because song lyrics are often about love and
+relationships, the surrounding contexts in top-activating inputs support
+a superficially plausible semantic interpretation even though the feature
+itself appears to be tracking a typographic marker. This is an instance
+of semantic illusion: the interpreter mistakes a semantic regularity in
+the contexts containing a feature’s actual trigger for a clue to what the
+feature represents.
+In practice, then, causal abstraction and semantic interpretation are
+arguably entangled. Proposing a candidate algorithm already involves
+interpretive choices about which variables to posit and how to understand their values, and different choices lead to different candidate
+algorithms. Interchange interventions by themselves do not provide an
+interpretable label for a variable, but they can test whether a proposed
+label tracks a behaviorally relevant mediator rather than an epiphenomenal correlate.
+In this section, when we say that an internal variable “represents 𝑍,”
+we mean it in a deliberately minimal and methodologically tractable
+sense: the variable carries information about 𝑍, and the system uses that
+information under admissible interventions. Whether such variables
+qualify as representations in a stronger philosophical sense is a further
+question. As Section 4.1.2 discusses, mainstream theories of representation typically involve a normative dimension: the system must also have
+3.5 Triviality and Generalization 57
+the function of tracking 𝑍, so that cases in which it fails to do so can
+be treated as representation errors (misrepresentations) rather than
+evidence that we assigned the wrong content. Causal interventions can
+help identify candidate representational vehicles (the internal states
+that do the representing) and their contents, but their status as representations in this stronger sense may depend on additional factors such
+as the system’s learning history, selection pressures, and/or the norms
+implicit in the system’s task.
+3.5 Triviality and Generalization
+Putnam (1988) argued that if we allow sufficiently flexible mappings
+between physical states and computational states, virtually any physical
+system implements any finite-state computation (one that steps through
+a finite number of states according to fixed rules), which would make
+implementation claims trivial. The standard reply is that such mappings
+are gerrymandered, fitted after the fact to the states that a system
+happens to pass through, whereas implementation requires that the
+computation’s transition rules would hold whatever state the system
+were in, including for transitions that never occur in the actual run
+(Chalmers, 1996).
+As we saw, causal abstraction builds in this requirement, since interchange interventions force the network into states it does not reach on
+its own. But the flexibility Putnam exploited in the mapping from physical to computational states can be reintroduced in the translation map 𝜏.
+Recall that a feature is typically a direction in activation space, that
+is, a weighted combination of many units rather than a single unit. To
+handle this, 𝜏 is normally allowed to rotate the axes of activation space.
+The original axes correspond to individual units. A rotation changes
+nothing in the network. It gives the coordinates of the same activation
+state along new axes, still at right angles to one another, each of which
+is a weighted combination of units. The rotation is chosen so that the
+direction that carries a high-level variable (such as 𝑌1 in the Hierarchical
+Equality Task) becomes one of the new axes. 𝜏 can then read 𝑌1 off
+that coordinate, and an interchange intervention can set that coordinate independently from the others (without interference). However,
+nothing in the framework of causal abstraction limits 𝜏 to rotations.
+Sutter, Minder, Hofmann, and Pimentel (2025) prove that, under mild
+58 3 Interpretability
+assumptions, a sufficiently complex translation can make almost any
+network qualify as implementing almost any algorithm. They also show
+that a randomly initialized language model can be made to pass the
+interchange intervention test for a task that it literally cannot perform.
+Their construction relies on the assumption that a layer’s activations
+preserve all the information in the input. A translation free to compute
+anything from the activations can then work out by itself the value of
+any of the algorithm’s variables, whether or not the network computes
+that variable. Run in reverse after an intervention, it can also pick activations that make the network produce the output the algorithm calls
+for. A rotation has no such power. Since each of its axes is a weighted
+combination of units, it can read off only the variables that the network
+encodes along linear directions. Restricting 𝜏 to rotations therefore
+blocks the construction, but only by assuming that this is how networks
+encode their variables, which is the linear representation hypothesis of
+Section 3.2.3. Without some such assumption about how the network
+encodes information, causal abstraction risks being vacuous.
+Implementation claims are relative to a class of admissible interventions (Section 3.3). They risk becoming trivial if the alignment may use
+an arbitrary translation and, with it, arbitrarily complex interventions on
+the network. However, as Geiger, Harding, and Icard (2026) note, a gerrymandered mapping will often fail to predict how the network behaves
+on novel inputs. Implementation claims are therefore most compelling
+when they have been validated on new inputs, domains, or distributions,
+and under systematic counterfactual manipulations. As we have seen,
+a network may score the same on a benchmark whether it implements
+the hypothesized algorithm or a shortcut that happens to work there
+(Section 2.3.2). The algorithmic description, with its mapping, predicts
+how the network will behave on counterfactual inputs designed to tell
+these hypotheses apart. Of course, once the new behavior has been
+observed, another gerrymandered mapping could be constructed to fit
+it too, so the metaphysical problem remains. The proponent of causal
+abstraction can reply that only an intelligible algorithmic description,
+grounded in the task’s structure, lets us predict in advance how the
+network will behave on a domain we have not yet examined. On this
+view, for the purposes of interpretability research, the mappings that
+deserve to be called “natural” are the ones that let researchers predict
+the network’s behavior on new inputs (Geiger et al., 2026).
+3 Interpretability 59
+3.6 Summary
+Probing, interchange interventions, and causal abstraction supply a test
+that behavioral evaluation alone cannot. A claim about the algorithm a
+network implements is credible to the extent that it predicts the network’s behavior on new inputs and under intervention. These methods
+have limits of their own. They presuppose full access to weights and
+activations, are often computationally expensive, and are open to new
+forms of artifact and misinterpretation.⁷ Section 4 asks what this evidence implies for the philosophical questions with which this Element
+began.
+7 Templeton et al. (2024), for example, suggest that extracting all the features of a
+production LLM with unsupervised methods (like dictionary learning) would take
+much more computation than training the model in the first place.
+84
+References 85
+Belinkov, Y. (2022). Probing Classifiers: Promises, Shortcomings, and
+Advances. Computational Linguistics, 48(1), 207–219.
+doi: 10.1162/coli_a_00422
+Bender, E. M., Gebru, T., McMillan-Major, A., & Shmitchell, S. (2021). On
+the Dangers of Stochastic Parrots: Can Language Models Be Too Big?
+In Proceedings of the 2021 ACM Conference on Fairness, Accountability,
+and Transparency (pp. 610–623). New York, NY, USA: Association for
+Computing Machinery. doi: 10.1145/3442188.3445922
+Bender, E. M., & Koller, A. (2020). Climbing towards NLU: On Meaning,
+Form, and Understanding in the Age of Data. In Proceedings of the
+58th Annual Meeting of the Association for Computational Linguistics
+(pp. 5185–5198). Online: Association for Computational Linguistics.
+doi: 10.18653/v1/2020.acl-main.463
+Bengio, Y., Ducharme, R., Vincent, P., & Jauvin, C. (2003). A Neural
+Probabilistic Language Model. Journal of Machine Learning Research,
+3, 1137–1155.
+Birch, J. (2024). The edge of sentience: Risk and precaution in humans, other
+animals, and AI. Oxford: Oxford University Press.
+doi: 10.1093/9780191966729.001.0001
+Block, N. (1981). Psychologism and Behaviorism. The Philosophical Review,
+90(1), 5–43. doi: 10.2307/2184371
+Block, N. (1986). Advertisement for a Semantics for Psychology. Midwest
+Studies in Philosophy, 10, 615–678.
+doi: 10.1111/j.1475-4975.1987.tb00558.x
+Block, N. (2026). Can only meat machines be conscious? Trends in Cognitive
+Sciences, 30(4), 298–308. doi: 10.1016/j.tics.2025.08.009
+Boghossian, P. (2014). What is inference? Philosophical Studies, 169(1), 1–18.
+doi: 10.1007/s11098-012-9903-x
+Bonnasse-Gahot, L. (2022). Interpolation, extrapolation, and local
+generalization in common neural networks (No. arXiv:2207.08648). arXiv.
+doi: 10.48550/arXiv.2207.08648
+Borg, E. (2026). LLMs, Turing tests and Chinese rooms: The prospects for
+meaning in large language models. Inquiry, 69(6), 2807–2837.
+doi: 10.1080/0020174X.2024.2446241
+Bricken, T., Templeton, A., Batson, J., Chen, B., Jermyn, A., Conerly,
+T., ... Olah, C. (2023). Towards monosemanticity: Decomposing
+86 References
+language models with dictionary learning. Transformer Circuits
+Thread. Retrieved from https://transformer-circuits.pub/2023/
+monosemantic-features/index.html
+Brown, R., Lau, H., & LeDoux, J. E. (2019). Understanding the Higher-Order
+Approach to Consciousness. Trends in Cognitive Sciences, 23(9), 754–768.
+doi: 10.1016/j.tics.2019.06.009
+Brown, T. B., Mann, B., Ryder, N., Subbiah, M., Kaplan, J., Dhariwal,
+P., ... Amodei, D. (2020). Language Models are Few-Shot Learners.
+In H. Larochelle, M. Ranzato, R. Hadsell, M. F. Balcan, & H. Lin
+(Eds.), Advances in Neural Information Processing Systems (Vol. 33,
+pp. 1877–1901). Curran Associates, Inc. Retrieved from
+https://proceedings.neurips.cc/paper_files/paper/2020/hash/
+1457c0d6bfcb4967418bfb8ac142f64a-Abstract.html
+Buckner, C. (2019a). Deep learning: A philosophical introduction. Philosophy
+Compass, 14(10), e12625. doi: 10.1111/phc3.12625
+Buckner, C. (2019b). Rational Inference: The Lowest Bounds. Philosophy and
+Phenomenological Research, 98(3), 697–724. doi: 10.1111/phpr.12455
+Buckner, C. (2022). A Forward-Looking Theory of Content. Ergo an Open
+Access Journal of Philosophy, 8, 37. doi: 10.3998/ergo.2238
+Buckner, C., & Kumar, A. K. (in press). Second Thoughts about
+Chains-of-Thought: Self-Talk, Transparency, and Artificial Reason.
+Philosophical Issues.
+Butlin, P. (2023). Sharing Our Concepts with Machines. Erkenntnis, 88(7),
+3079–3095. doi: 10.1007/s10670-021-00491-w
+Butlin, P. (2026). The agency in language agents. Inquiry, 69(6), 2838–2858.
+doi: 10.1080/0020174X.2024.2439995
+Butlin, P., Long, R., Bayne, T., Bengio, Y., Birch, J., Chalmers, D., ...
+VanRullen, R. (2026). Identifying indicators of consciousness in AI
+systems. Trends in Cognitive Sciences, 30(6), 488–501.
+doi: 10.1016/j.tics.2025.10.011
+Butlin, P., Long, R., Elmoznino, E., Bengio, Y., Birch, J., Constant, A., ...
+VanRullen, R. (2023). Consciousness in Artificial Intelligence: Insights from
+the Science of Consciousness (No. arXiv:2308.08708). arXiv.
+doi: 10.48550/arXiv.2308.08708
+Cao, R. (2022). Multiple realizability and the spirit of functionalism.
+Synthese, 200(6), 506. doi: 10.1007/s11229-022-03524-1
+References 87
+Carlini, N., Ippolito, D., Jagielski, M., Lee, K., Tramèr, F., & Zhang, C. (2023).
+Quantifying Memorization Across Neural Language Models. In The
+Eleventh International Conference on Learning Representations, ICLR 2023,
+Kigali, Rwanda, May 1–5, 2023. OpenReview.net.
+Chalmers, D. J. (1995). Absent Qualia, Fading Qualia, Dancing Qualia. In
+T. Metzinger (Ed.), Conscious Experience (pp. 309–328). Paderborn:
+Ferdinand Schöningh.
+Chalmers, D. J. (1996). Does a rock implement every finite-state automaton?
+Synthese, 108(3), 309–333. doi: 10.1007/bf00413692
+Chalmers, D. J. (2023). Could a Large Language Model be Conscious? Boston
+Review. Retrieved from https://www.bostonreview.net/articles/
+could-a-large-language-model-be-conscious/ (arXiv:2303.07103)
+Chalmers, D. J. (2025). Propositional Interpretability in Artificial Intelligence
+(No. arXiv:2501.15740). arXiv. doi: 10.48550/arXiv.2501.15740
+Chalmers, D. J. (2026). Is the Jacobian space a global workspace? PhilArchive.
+Retrieved from https://philarchive.org/rec/CHAITJ-2 (Unpublished
+manuscript, version 1, 14 August 2026)
+Chen, Y., Benton, J., Radhakrishnan, A., Uesato, J., Denison, C., Schulman,
+J., ... Perez, E. (2025). Reasoning models don’t always say what they
+think. arXiv. (arXiv:2505.05410) doi: 10.48550/arXiv.2505.05410
+Cho, K., van Merriënboer, B., Gulcehre, C., Bahdanau, D., Bougares, F.,
+Schwenk, H., & Bengio, Y. (2014). Learning Phrase Representations
+using RNN Encoder–Decoder for Statistical Machine Translation. In
+A. Moschitti, B. Pang, & W. Daelemans (Eds.), Proceedings of the 2014
+Conference on Empirical Methods in Natural Language Processing (EMNLP)
+(pp. 1724–1734). Doha, Qatar: Association for Computational Linguistics.
+doi: 10.3115/v1/D14-1179
+Chollet, F. (2019). On the Measure of Intelligence (No. arXiv:1911.01547).
+arXiv. doi: 10.48550/arXiv.1911.01547
+Chomsky, N. (1965). Aspects of the Theory of Syntax. Cambridge, MA: MIT
+Press.
+Christiano, P. F., Leike, J., Brown, T. B., Martic, M., Legg, S., & Amodei,
+D. (2017). Deep Reinforcement Learning from Human Preferences. In
+Advances in Neural Information Processing Systems (Vol. 30). Curran
+Associates, Inc.
+Coelho Mollo, D., & Millière, R. (2026). The Vector Grounding Problem.
+Philosophy and the Mind Sciences, 7(1).
+doi: 10.33735/phimisci.2026.12307
+88 References
+Colombatto, C., & Fleming, S. M. (2024). Folk psychological attributions of
+consciousness to large language models. Neuroscience of Consciousness,
+2024(1), niae013. doi: 10.1093/nc/niae013
+Creel, K. A. (2020). Transparency in Complex Computational Systems.
+Philosophy of Science, 87(4), 568–589. doi: 10.1086/709729
+Dretske, F. (1981). Knowledge and the Flow of Information. MIT Press.
+Dretske, F. (1986). Misrepresentation. In R. J. Bogdan (Ed.), Belief: Form,
+Content, and Function (pp. 17–36). New York: Oxford University Press.
+Duede, E. (2023). Deep Learning Opacity in Scientific Discovery. Philosophy
+of Science, 90(5), 1089–1099. doi: 10.1017/psa.2023.8
+Dung, L. (2025). Understanding Artificial Agency. The Philosophical
+Quarterly, 75(2), 450–472. doi: 10.1093/pq/pqae010
+Elhage, N., Hume, T., Olsson, C., Schiefer, N., Henighan, T., Kravec, S.,
+... Olah, C. (2022). Toy models of superposition. Transformer Circuits
+Thread. Retrieved from
+https://transformer-circuits.pub/2022/toy_model/index.html
+Elhage, N., Nanda, N., Olsson, C., Henighan, T., Joseph, N., Mann, B., ...
+Olah, C. (2021). A mathematical framework for transformer circuits.
+Transformer Circuits Thread. Retrieved from
+https://transformer-circuits.pub/2021/framework/index.html
+Evans, J. St. B. T., Barston, J. L., & Pollard, P. (1983). On the conflict
+between logic and belief in syllogistic reasoning. Memory & Cognition,
+11(3), 295–306. doi: 10.3758/BF03196976
+Evans, J. St. B. T., & Stanovich, K. E. (2013). Dual-process theories of higher
+cognition: Advancing the debate. Perspectives on Psychological Science,
+8(3), 223–241. doi: 10.1177/1745691612460685
+Farrell, H., Gopnik, A., Shalizi, C., & Evans, J. (2025). Large AI models are
+cultural and social technologies. Science, 387(6739), 1153–1156.
+doi: 10.1126/science.adt9819
+Firestone, C. (2020). Performance vs. competence in human–machine
+comparisons. Proceedings of the National Academy of Sciences, 117(43),
+26562–26571. doi: 10.1073/pnas.1905334117
+Firth, J. R. (1957). A synopsis of linguistic theory, 1930–1955. In Studies in
+linguistic analysis (pp. 1–32). Oxford: Basil Blackwell.
+Fodor, J. A., & Pylyshyn, Z. W. (1988). Connectionism and cognitive
+architecture: A critical analysis. Cognition, 28(1–2), 3–71.
+doi: 10.1016/0010-0277(88)90031-5
+References 89
+Geiger, A., Harding, J., & Icard, T. (2026). How Causal Abstraction
+Underpins Computational Explanation. Philosophy and the Mind Sciences,
+7(1). doi: 10.33735/phimisci.2026.12325
+Geiger, A., Ibeling, D., Zur, A., Chaudhary, M., Chauhan, S., Huang, J.,
+... Icard, T. (2025). Causal Abstraction: A Theoretical Foundation for
+Mechanistic Interpretability. Journal of Machine Learning Research,
+26(83), 1–64.
+Geiger, A., Lu, H., Icard, T., & Potts, C. (2021). Causal Abstractions of Neural
+Networks. In Advances in Neural Information Processing Systems (Vol. 34,
+pp. 9574–9586). Curran Associates, Inc.
+Gema, A. P., Hägele, A., Chen, R., Arditi, A., Goldman-Wetzler, J.,
+Fraser-Taliente, K., ... Perez, E. (2025). Inverse scaling in test-time
+compute. Transactions on Machine Learning Research.
+Retrieved from https://openreview.net/forum?id=NXgyHW1c7M
+Giannou, A., Rajput, S., Sohn, J.-Y., Lee, K., Lee, J. D., & Papailiopoulos, D.
+(2023). Looped Transformers as Programmable Computers. In A. Krause,
+E. Brunskill, K. Cho, B. Engelhardt, S. Sabato, & J. Scarlett (Eds.),
+Proceedings of the 40th International Conference on Machine Learning
+(Vol. 202, pp. 11398–11442). PMLR.
+Retrieved from https://proceedings.mlr.press/v202/giannou23a.html
+Godfrey-Smith, P. (2016). Mind, Matter, and Metabolism. The Journal of
+Philosophy, 113(10), 481–506. doi: 10.5840/jphil20161131034
+Goldstein, S., & Kirk-Giannini, C. D. (2026). A case for AI consciousness:
+Language agents and global workspace theory. Journal of Consciousness
+Studies, 33(7–8), 61–96. doi: 10.53765/20512201.33.7.061
+Goodale, M., & Mascarenhas, S. (2026). Fodor and Pylyshyn’s systematicity
+challenge still stands. Transactions of the Association for Computational
+Linguistics, 14, 1619–1632. doi: 10.1162/tacl.a.743
+Goodhart, C. A. E. (1984). Problems of monetary management: The
+UK experience. In Monetary theory and practice: The UK experience
+(pp. 91–121). London: Macmillan. (Reprint of the 1975 paper in Papers in
+Monetary Economics, vol. 1, Reserve Bank of Australia)
+doi: 10.1007/978-1-349-17295-5_4
+Griggs, R. A., & Cox, J. R. (1982). The elusive thematic-materials effect in
+Wason’s selection task. British Journal of Psychology, 73(3), 407–420.
+doi: 10.1111/j.2044-8295.1982.tb01823.x
+Grindrod, J. (2024). Large language models and linguistic intentionality.
+Synthese, 204(2), 71. doi: 10.1007/s11229-024-04723-8
+90 References
+Grindrod, J., Porter, J. D., & Hansen, N. (2026). Distributional Semantics,
+Holism, and the Instability of Meaning. In H. Cappelen & R. Sterken
+(Eds.), Communicating with AI: Philosophical Perspectives (pp. 50–77).
+Oxford: Oxford University Press. doi: 10.1093/9780191998317.003.0004
+Guo, D., Yang, D., Zhang, H., Song, J., Wang, P., Zhu, Q., ... Zhang,
+Z. (2025). DeepSeek-R1 incentivizes reasoning in LLMs through
+reinforcement learning. Nature, 645(8081), 633–638.
+doi: 10.1038/s41586-025-09422-z
+Gurnee, W., Sofroniew, N., Pearce, A., Piotrowski, M., Kauvar, I., Chen, R., . . .
+Lindsey, J. (2026). Verbalizable representations form a global workspace in
+language models (No. arXiv:2607.15495). arXiv.
+doi: 10.48550/arXiv.2607.15495
+Harding, J. (2023). Operationalising Representation in Natural Language
+Processing. The British Journal for the Philosophy of Science.
+doi: 10.1086/728685
+Harnad, S. (1990). The symbol grounding problem. Physica D: Nonlinear
+Phenomena, 42(1–3), 335–346. doi: 10.1016/0167-2789(90)90087-6
+Harris, Z. S. (1954). Distributional Structure. Word, 10(2–3), 146–162.
+doi: 10.1080/00437956.1954.11659520
+Hattiangadi, A., & Schoubye, A. J. (2026). The Outputs of Large Language
+Models Are Meaningless. In H. Cappelen & R. Sterken (Eds.),
+Communicating with AI: Philosophical Perspectives (pp. 78–106). Oxford:
+Oxford University Press. doi: 10.1093/9780191998317.003.0005
+Ho, J., Jain, A., & Abbeel, P. (2020). Denoising diffusion probabilistic
+models. In Advances in Neural Information Processing Systems (Vol. 33,
+pp. 6840–6851). Curran Associates, Inc.
+Hochreiter, S., & Schmidhuber, J. (1997). Long Short-Term Memory. Neural
+Computation, 9(8), 1735–1780. doi: 10.1162/neco.1997.9.8.1735
+Hu, J., & Frank, M. C. (2024). Auxiliary task demands mask the capabilities
+of smaller language models. In First conference on language modeling.
+Hu, J., Sosa, F., & Ullman, T. (2025). Re-evaluating Theory of Mind
+evaluation in large language models. Philosophical Transactions of the
+Royal Society B: Biological Sciences, 380(1932), 20230499.
+doi: 10.1098/rstb.2023.0499
+Hutchins, D., Schlag, I., Wu, Y., Dyer, E., & Neyshabur, B. (2022).
+Block-Recurrent Transformers. Advances in Neural Information Processing
+Systems, 35, 33248–33261. doi: 10.52202/068431-2409
+References 91
+Icard, T. F. (2017). From programs to causal models. In A. Cremers,
+T. van Gessel, & F. Roelofsen (Eds.), Proceedings of the 21st Amsterdam
+Colloquium (pp. 35–44). doi: 10.53437/p5v76567
+Jelinek, F. (1997). Statistical methods for speech recognition. Cambridge, MA,
+USA: MIT Press.
+Jenner, E., Kapur, S., Georgiev, V., Allen, C., Emmons, S., & Russell, S.
+(2024). Evidence of Learned Look-Ahead in a Chess-Playing Neural
+Network. Advances in Neural Information Processing Systems, 37,
+31410–31437. doi: 10.52202/079017-0987
+Jonas, E., & Kording, K. P. (2017). Could a Neuroscientist Understand a
+Microprocessor? PLOS Computational Biology, 13(1), e1005268.
+doi: 10.1371/journal.pcbi.1005268
+Jurafsky, D., & Martin, J. H. (2026). Speech and language processing: An
+introduction to natural language processing, computational linguistics, and
+speech recognition with language models (3rd ed.).
+Retrieved from https://web.stanford.edu/~jurafsky/slp3/ (Online
+manuscript released August 19, 2026)
+Kahneman, D. (2011). Thinking, fast and slow. New York: Farrar, Straus and
+Giroux.
+Kambhampati, S. (2024). Can Large Language Models Reason and Plan?
+Annals of the New York Academy of Sciences, 1534(1), 15–18.
+doi: 10.1111/nyas.15125
+Kambhampati, S., Stechly, K., & Valmeekam, K. (2025). (How) Do reasoning
+models reason? Annals of the New York Academy of Sciences, 1547(1),
+33–40. doi: 10.1111/nyas.15339
+Kambhampati, S., Valmeekam, K., Bhambri, S., Palod, V., Saldyt, L. P.,
+Stechly, K., ... Biswas, U. (2026). Position: Stop Anthropomorphizing
+Intermediate Tokens as Reasoning/Thinking Traces! In T. Zhang et al.
+(Eds.), Proceedings of the 43rd International Conference on Machine
+Learning (Vol. 306, pp. 170819–170835). PMLR. Retrieved from
+https://proceedings.mlr.press/v306/kambhampati26a.html
+Kim, G., Valentino, M., & Freitas, A. (2025). Reasoning circuits in language
+models: A mechanistic interpretation of syllogistic inference. In
+W. Che, J. Nabende, E. Shutova, & M. T. Pilehvar (Eds.), Findings of the
+Association for Computational Linguistics: ACL 2025 (pp. 10074–10095).
+Vienna, Austria: Association for Computational Linguistics.
+doi: 10.18653/v1/2025.findings-acl.525
+92 References
+Kojima, T., Gu, S. S., Reid, M., Matsuo, Y., & Iwasawa, Y. (2022). Large
+Language Models are Zero-Shot Reasoners. In S. Koyejo, S. Mohamed,
+A. Agarwal, D. Belgrave, K. Cho, & A. Oh (Eds.), Advances in Neural
+Information Processing Systems (Vol. 35, pp. 22199–22213). Curran
+Associates, Inc. doi: 10.52202/068431-1613
+Kosinski, M. (2023). Theory of Mind May Have Spontaneously Emerged in
+Large Language Models (No. arXiv:2302.02083v1). arXiv.
+doi: 10.48550/arXiv.2302.02083
+Krakauer, J. W. (2025). Where did real representations go? Commentary on:
+The concept of representation in the brain sciences: The current status
+and ways forward by Favela and Machery. Mind & Language, 40(2),
+239–242. doi: 10.1111/mila.12534
+Kripke, S. A. (1980). Naming and Necessity. Cambridge, MA: Harvard
+University Press.
+Lake, B. M., & Baroni, M. (2018). Generalization without Systematicity: On
+the Compositional Skills of Sequence-to-Sequence Recurrent Networks.
+In Proceedings of the 35th International Conference on Machine Learning
+(Vol. 80, pp. 2873–2882). PMLR.
+Lake, B. M., & Baroni, M. (2023). Human-like systematic generalization
+through a meta-learning neural network. Nature, 623(7985), 115–121.
+doi: 10.1038/s41586-023-06668-3
+Lamme, V. A. F. (2006). Towards a true neural stance on consciousness.
+Trends in Cognitive Sciences, 10(11), 494–501.
+doi: 10.1016/j.tics.2006.09.001
+Lampinen, A. K., Dasgupta, I., Chan, S. C. Y., Sheahan, H. R., Creswell, A.,
+Kumaran, D., ... Hill, F. (2024). Language models, like humans, show
+content effects on reasoning tasks. PNAS Nexus, 3(7), pgae233.
+doi: 10.1093/pnasnexus/pgae233
+Lanham, T., Chen, A., Radhakrishnan, A., Steiner, B., Denison, C.,
+Hernandez, D., ... Perez, E. (2023). Measuring faithfulness in
+chain-of-thought reasoning. arXiv. (arXiv:2307.13702)
+doi: 10.48550/arXiv.2307.13702
+Lederman, H., & Mahowald, K. (2024). Are Language Models More Like
+Libraries or Like Librarians? Bibliotechnism, the Novel Reference
+Problem, and the Attitudes of LLMs. Transactions of the Association for
+Computational Linguistics, 12, 1087–1103. doi: 10.1162/tacl_a_00690
+References 93
+Lewis, M., & Mitchell, M. (2024). Using Counterfactual Tasks to Evaluate
+the Generality of Analogical Reasoning in Large Language Models.
+In L. K. Samuelson, S. L. Frank, M. Toneva, A. Mackey, & E. Hazeltine
+(Eds.), Proceedings of the 46th Annual Conference of the Cognitive Science
+Society (pp. 5259–5265).
+Retrieved from https://escholarship.org/uc/item/58d9s666
+Li, K., Hopkins, A. K., Bau, D., Viégas, F., Pfister, H., & Wattenberg, M.
+(2023). Emergent World Representations: Exploring a Sequence Model
+Trained on a Synthetic Task. In The Eleventh International Conference
+on Learning Representations, ICLR 2023, Kigali, Rwanda, May 1–5, 2023.
+OpenReview.net.
+Lin, J., Schonbrun, J., Karvonen, A., & Rager, C. (2024, July 2). OthelloGPT
+learned a bag of heuristics. LessWrong. Retrieved from
+https://www.lesswrong.com/posts/gcpNuEZnxAPayaKBY/
+othellogpt-learned-a-bag-of-heuristics-1
+Lindsey, J., Gurnee, W., Ameisen, E., Chen, B., Pearce, A., Turner, N. L., ...
+Batson, J. (2025). On the biology of a large language model. Transformer
+Circuits Thread. Retrieved from
+https://transformer-circuits.pub/2025/attribution-graphs/biology.html
+Luong, T., Hwang, D., Nguyen, H. H., Ghiasi, G., Chervonyi, Y., Seo,
+I., ... Jung, J. (2025). Towards robust mathematical reasoning. In
+C. Christodoulopoulos, T. Chakraborty, C. Rose, & V. Peng (Eds.),
+Proceedings of the 2025 Conference on Empirical Methods in Natural
+Language Processing (pp. 35418–35442). Suzhou, China: Association
+for Computational Linguistics. doi: 10.18653/v1/2025.emnlp-main.1794
+Lyu, Q., Apidianaki, M., & Callison-Burch, C. (2024). Towards faithful model
+explanation in NLP: A survey. Computational Linguistics, 50(2), 657–723.
+doi: 10.1162/coli_a_00511
+Machamer, P., Darden, L., & Craver, C. F. (2000). Thinking about
+Mechanisms. Philosophy of Science, 67(1), 1–25. doi: 10.1086/392759
+Malek, A., Ge, J., Lazic, N., Jin, C., György, A., & Szepesvári, C. (2025).
+Frontier LLMs still struggle with simple reasoning tasks. arXiv.
+(arXiv:2507.07313v1, July 9, 2025) doi: 10.48550/arXiv.2507.07313
+Mallory, F. (2023). Fictionalism about Chatbots. Ergo an Open Access Journal
+of Philosophy, 10, 38. doi: 10.3998/ergo.4668
+Mallory, F. (2026). Teleosemantics for neural word embeddings. Mind &
+Language. doi: 10.1111/mila.70037
+94 References
+Mandelkern, M., & Linzen, T. (2024). Do Language Models’ Words Refer?
+Computational Linguistics, 50(3), 1191–1200. doi: 10.1162/coli_a_00522
+Marr, D. (1982). Vision: A Computational Investigation into the Human
+Representation and Processing of Visual Information. San Francisco, CA:
+W. H. Freeman.
+McCarthy, J., Minsky, M. L., Rochester, N., & Shannon, C. E. (2006). A
+proposal for the Dartmouth summer research project on Artificial
+Intelligence, August 31, 1955. AI Magazine, 27(4), 12–14. (Winter 2006.
+Abridged reprint of the August 31, 1955 proposal.)
+doi: 10.1609/aimag.v27i4.1904
+McClelland, T. (2026). Agnosticism about artificial consciousness. Mind &
+Language, 41(4), 482–502. doi: 10.1111/mila.70010
+McCoy, R. T., Pavlick, E., & Linzen, T. (2019). Right for the Wrong Reasons:
+Diagnosing Syntactic Heuristics in Natural Language Inference. In
+A. Korhonen, D. Traum, & L. Màrquez (Eds.), Proceedings of the
+57th Annual Meeting of the Association for Computational Linguistics
+(pp. 3428–3448). Florence, Italy: Association for Computational
+Linguistics. doi: 10.18653/v1/P19-1334
+McCoy, R. T., Yao, S., Friedman, D., Hardy, M. D., & Griffiths, T. L. (2024a).
+Embers of autoregression show how large language models are shaped
+by the problem they are trained to solve. Proceedings of the National
+Academy of Sciences, 121(41), e2322420121. doi: 10.1073/pnas.2322420121
+McCoy, R. T., Yao, S., Friedman, D., Hardy, M. D., & Griffiths, T. L.
+(2024b). When a language model is optimized for reasoning, does it
+still show embers of autoregression? An analysis of OpenAI o1. arXiv.
+(arXiv:2410.01792) doi: 10.48550/arXiv.2410.01792
+Merrill, W., & Sabharwal, A. (2024). The Expressive Power of Transformers
+with Chain of Thought. In The Twelfth International Conference on
+Learning Representations, ICLR 2024, Vienna, Austria, May 7–11, 2024
+(pp. 7690–7706). OpenReview.net. Retrieved from
+https://proceedings.iclr.cc/paper_files/paper/2024/hash/
+1f59721c106ea80f613299039112f651-Abstract-Conference.html
+Michel, M. (2026). On cheap artificial consciousness. PhilArchive.
+Retrieved from https://philarchive.org/rec/MICOCA-3 (Unpublished
+manuscript, version 2, 12 August 2026)
+Mikolov, T., Chen, K., Corrado, G., & Dean, J. (2013). Efficient Estimation of
+Word Representations in Vector Space (No. arXiv:1301.3781). arXiv.
+doi: 10.48550/arXiv.1301.3781
+References 95
+Mikolov, T., Yih, W.-t., & Zweig, G. (2013). Linguistic Regularities
+in Continuous Space Word Representations. In L. Vanderwende,
+H. Daumé III, & K. Kirchhoff (Eds.), Proceedings of the 2013 Conference
+of the North American Chapter of the Association for Computational
+Linguistics: Human Language Technologies (pp. 746–751). Atlanta,
+Georgia: Association for Computational Linguistics.
+Millière, R. (2026). Language Models as Models of Language. In R. M. Nefdt,
+G. Dupre, & K. H. Stanton (Eds.), The Oxford Handbook of Philosophy of
+Linguistics (pp. 496–544). Oxford: Oxford University Press.
+doi: 10.1093/oso/9780198879640.003.0025
+Millière, R., & Buckner, C. (2024a). A Philosophical Introduction to Language
+Models – Part I: Continuity With Classic Debates (No. arXiv:2401.03910).
+arXiv. doi: 10.48550/arXiv.2401.03910
+Millière, R., & Buckner, C. (2024b). A Philosophical Introduction to Language
+Models – Part II: The Way Forward (No. arXiv:2405.03207). arXiv.
+doi: 10.48550/arXiv.2405.03207
+Millière, R., & Buckner, C. (2026). The Philosophy of Language Models.
+Philosophy Compass, 21(3), e70095. doi: 10.1111/phc3.70095
+Millière, R., & Rathkopf, C. (2026). Anthropocentric bias in language model
+evaluation. Computational Linguistics, 52(1), 379–388.
+doi: 10.1162/coli.a.582
+Millikan, R. G. (1984). Language, Thought, and Other Biological Categories:
+New Foundations for Realism. MIT Press.
+Nanay, B. (2014). Teleosemantics without etiology. Philosophy of Science,
+81(5), 798–810. doi: 10.1086/677684
+Nanda, N., Lee, A., & Wattenberg, M. (2023). Emergent Linear
+Representations in World Models of Self-Supervised Sequence Models.
+In Y. Belinkov, S. Hao, J. Jumelet, N. Kim, A. McCarthy, & H. Mohebbi
+(Eds.), Proceedings of the 6th BlackboxNLP Workshop: Analyzing and
+Interpreting Neural Networks for NLP, BlackboxNLP@EMNLP 2023,
+Singapore, December 7, 2023 (pp. 16–30). Association for Computational
+Linguistics. doi: 10.18653/v1/2023.blackboxnlp-1.2
+Neander, K. (2017). A Mark of the Mental: In Defense of Informational
+Teleosemantics. MIT Press.
+Nye, M., Andreassen, A. J., Gur-Ari, G., Michalewski, H., Austin, J., Bieber,
+D., ... Odena, A. (2021). Show your work: Scratchpads for intermediate
+computation with language models. arXiv. (arXiv:2112.00114)
+doi: 10.48550/arXiv.2112.00114
+96 References
+Olah, C., Cammarata, N., Schubert, L., Goh, G., Petrov, M., & Carter, S.
+(2020). Zoom in: An introduction to circuits. Distill, 5(3), e00024.001.
+doi: 10.23915/distill.00024.001
+OpenAI, Jaech, A., Kalai, A., Lerer, A., Richardson, A., El-Kishky, A., ... Li, Z.
+(2024). OpenAI o1 System Card (No. arXiv:2412.16720). arXiv.
+doi: 10.48550/arXiv.2412.16720
+Ostertag, G. (2025). Language Models and Externalism: A Reply to
+Mandelkern and Linzen. Computational Linguistics, 51(2), 651–659.
+doi: 10.1162/coli_a_00551
+Park, K., Choe, Y. J., & Veitch, V. (2024). The Linear Representation
+Hypothesis and the Geometry of Large Language Models. In Proceedings
+of the 41st International Conference on Machine Learning (Vol. 235,
+pp. 39643–39666). PMLR.
+Partee, B. H. (1984). Compositionality. In F. Landman & F. Veltman (Eds.),
+Varieties of formal semantics (pp. 281–311). Foris.
+Patel, D. (2024, June 11). Francois Chollet – Why the biggest AI models can’t
+solve simple puzzles [Podcast episode]. Dwarkesh Podcast.
+Retrieved from https://www.dwarkesh.com/p/francois-chollet
+Pearl, J. (2009). Causality: Models, Reasoning, and Inference (2nd ed.).
+Cambridge: Cambridge University Press. doi: 10.1017/CBO9780511803161
+Pepp, J. (2026). Reference without intentions in large language models.
+Inquiry, 69(6), 2945–2963. doi: 10.1080/0020174X.2024.2448482
+Piantadosi, S. T., & Hill, F. (2022). Meaning without reference in large
+language models (No. arXiv:2208.02957). arXiv.
+doi: 10.48550/arXiv.2208.02957
+Piccinini, G. (2015). Physical computation: A mechanistic account. Oxford:
+Oxford University Press.
+doi: 10.1093/acprof:oso/9780199658855.001.0001
+Piccinini, G., & Craver, C. (2011). Integrating psychology and neuroscience:
+Functional analyses as mechanism sketches. Synthese, 183(3), 283–311.
+doi: 10.1007/s11229-011-9898-4
+Putnam, H. (1975). The Meaning of “Meaning”. Minnesota Studies in the
+Philosophy of Science, 7, 131–193.
+Putnam, H. (1988). Representation and reality. MIT Press.
+Quilty-Dunn, J., & Mandelbaum, E. (2018). Inferential Transitions.
+Australasian Journal of Philosophy, 96(3), 532–547.
+doi: 10.1080/00048402.2017.1358754
+References 97
+Radford, A., Kim, J. W., Hallacy, C., Ramesh, A., Goh, G., Agarwal, S., ...
+Sutskever, I. (2021). Learning Transferable Visual Models From Natural
+Language Supervision. In Proceedings of the 38th International Conference
+on Machine Learning (Vol. 139, pp. 8748–8763). PMLR.
+Ravichander, A., Belinkov, Y., & Hovy, E. (2021). Probing the probing
+paradigm: Does probing accuracy entail task relevance? In P. Merlo,
+J. Tiedemann, & R. Tsarfaty (Eds.), Proceedings of the 16th Conference
+of the European Chapter of the Association for Computational Linguistics:
+Main Volume (pp. 3363–3377). Online: Association for Computational
+Linguistics. doi: 10.18653/v1/2021.eacl-main.295
+Roberts, M., Thakur, H., Herlihy, C., White, C., & Dooley, S. (2024).
+To the Cutoff... and Beyond? A Longitudinal Perspective on LLM
+Data Contamination. In The Twelfth International Conference on
+Learning Representations, ICLR 2024, Vienna, Austria, May 7–11, 2024
+(pp. 10795–10862). OpenReview.net. Retrieved from
+https://proceedings.iclr.cc/paper_files/paper/2024/hash/
+2d04d97593c8c33d415337f408ed0e1b-Abstract-Conference.html
+Rubenstein, P. K., Weichwald, S., Bongers, S., Mooij, J. M., Janzing, D.,
+Grosse-Wentrup, M., & Schölkopf, B. (2017). Causal consistency of
+structural equation models. In Proceedings of the 33rd conference on
+uncertainty in artificial intelligence (UAI). AUAI Press.
+Rumelhart, D. E., McClelland, J. L., & the PDP Research Group.
+(1986). Parallel Distributed Processing, Volume 1: Explorations in the
+Microstructure of Cognition: Foundations. Cambridge, MA: MIT Press.
+doi: 10.7551/mitpress/5236.001.0001
+Schug, S., & Lake, B. M. (2026). Thought without systematicity? Evaluating
+reasoning models on rule induction tasks. arXiv. (arXiv:2609.13948v1,
+September 12, 2026) doi: 10.48550/arXiv.2609.13948
+Schwitzgebel, E. (2026). AI and consciousness: A skeptical overview.
+Cambridge: Cambridge University Press. doi: 10.1017/9781009694285
+Seth, A. K. (2026). Conscious artificial intelligence and biological naturalism.
+Behavioral and Brain Sciences, 49, e315. doi: 10.1017/S0140525X25000032
+Shannon, C. E. (1948). A mathematical theory of communication. The Bell
+System Technical Journal, 27(3), 379–423.
+doi: 10.1002/j.1538-7305.1948.tb01338.x
+Shea, N. (2018). Representation in Cognitive Science. Oxford: Oxford
+University Press. doi: 10.1093/oso/9780198812883.001.0001
+98 References
+Shea, N. (2023). Moving beyond content-specific computation in artificial
+neural networks. Mind & Language, 38(1), 156–177.
+doi: 10.1111/mila.12387
+Smolensky, P. (1988). On the proper treatment of connectionism. Behavioral
+and Brain Sciences, 11(1), 1–23. doi: 10.1017/S0140525X00052432
+Stojnić, U. (2022). Just Words: Intentions, Tolerance and Lexical Selection.
+Philosophy and Phenomenological Research, 105(1), 3–17.
+doi: 10.1111/phpr.12781
+Stoljar, D., & Zhang, Z. V. (2026). Why ChatGPT doesn’t think: An argument
+from rationality. Inquiry, 69(6), 3011–3039.
+doi: 10.1080/0020174X.2024.2427061
+Sullivan, E. (2022). Understanding from Machine Learning Models. The
+British Journal for the Philosophy of Science, 73(1), 109–133.
+doi: 10.1093/bjps/axz035
+Sutter, D., Minder, J., Hofmann, T., & Pimentel, T. (2025). The non-linear
+representation dilemma: Is causal abstraction enough for mechanistic
+interpretability? In Advances in neural information processing systems
+(Vol. 38, pp. 166009–166057). doi: 10.52202/085713-5000
+Tao, T., & Sothanaphan, N. (2026). AI contributions to Erdős problems. Wiki
+page, erdosproblems repository (GitHub). Retrieved October 7, 2026,
+from https://github.com/teorth/erdosproblems/wiki/
+AI-contributions-to-Erd%C5%91s-problems (No longer updated; data as
+of June 30, 2026)
+Taylor, A. H., Bastos, A. P. M., Brown, R. L., & Allen, C. (2022). The
+signature-testing approach to mapping biological and artificial
+intelligences. Trends in Cognitive Sciences, 26(9), 738–750.
+doi: 10.1016/j.tics.2022.06.002
+Templeton, A., Conerly, T., Marcus, J., Lindsey, J., Bricken, T., Chen,
+B., ... Henighan, T. (2024). Scaling monosemanticity: Extracting
+interpretable features from Claude 3 Sonnet. Transformer Circuits
+Thread. Retrieved from https://transformer-circuits.pub/2024/
+scaling-monosemanticity/index.html
+Theakston, A. L., Lieven, E. V. M., Pine, J. M., & Rowland, C. F. (2001). The
+role of performance limitations in the acquisition of verb-argument
+structure: An alternative account. Journal of Child Language, 28(1),
+127–152. doi: 10.1017/S0305000900004608
+Tomasello, M. (2003). Constructing a Language: A Usage-Based Theory of
+Language Acquisition. Cambridge, MA: Harvard University Press.
+References 99
+Turing, A. M. (1950). Computing Machinery and Intelligence. Mind, 59(236),
+433–460. doi: 10.1093/mind/LIX.236.433
+Turpin, M., Michael, J., Perez, E., & Bowman, S. R. (2023). Language
+models don’t always say what they think: Unfaithful explanations in
+chain-of-thought prompting. In A. Oh, T. Naumann, A. Globerson,
+K. Saenko, M. Hardt, & S. Levine (Eds.), Advances in Neural Information
+Processing Systems (Vol. 36, pp. 74952–74965). Curran Associates, Inc.
+doi: 10.52202/075280-3275
+Ullman, T. (2023). Large Language Models Fail on Trivial Alterations to
+Theory-of-Mind Tasks (No. arXiv:2302.08399). arXiv.
+doi: 10.48550/arXiv.2302.08399
+Valmeekam, K., Palod, V., Stechly, K., Gundawar, A., & Kambhampati, S.
+(2026). Beyond Semantics: The Unreasonable Effectiveness of Reasonless
+Intermediate Tokens. Transactions on Machine Learning Research.
+Retrieved from https://openreview.net/forum?id=gDE7YcRC3F
+Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N.,
+... Polosukhin, I. (2017). Attention is All you Need. In I. Guyon et al.
+(Eds.), Advances in Neural Information Processing Systems (Vol. 30,
+pp. 5998–6008). Curran Associates, Inc. Retrieved from
+https://proceedings.neurips.cc/paper_files/paper/2017/hash/
+3f5ee243547dee91fbd053c1c4a845aa-Abstract.html
+Wang, K. R., Variengien, A., Conmy, A., Shlegeris, B., & Steinhardt, J.
+(2023). Interpretability in the Wild: A Circuit for Indirect Object
+Identification in GPT-2 small. In The Eleventh International Conference
+on Learning Representations, ICLR 2023, Kigali, Rwanda, May 1–5, 2023.
+OpenReview.net.
+Wang, X., Antoniades, A., Elazar, Y., Amayuelas, A., Albalak, A., Zhang,
+K., & Wang, W. Y. (2025). Generalization v.s. Memorization: Tracing
+Language Models’ Capabilities Back to Pretraining Data. In The
+Thirteenth International Conference on Learning Representations,
+ICLR 2025, Singapore, April 24–28, 2025 (pp. 49948–49968).
+OpenReview.net. Retrieved from
+https://proceedings.iclr.cc/paper_files/paper/2025/hash/
+7cdf000d22c6cda21f3cbd7467aaf26f-Abstract-Conference.html
+Williams, D. J. (2025). Two senses of medium independence. Mind &
+Language, 40(4), 437–447. doi: 10.1111/mila.12542
+Williams, I. (2026). Can structural correspondences ground real-world
+representational content in large language models? Mind & Language.
+doi: 10.1111/mila.70018
+100 References
+Wong, L., Grand, G., Lew, A. K., Goodman, N. D., Mansinghka, V. K.,
+Andreas, J., & Tenenbaum, J. B. (2023). From Word Models to World
+Models: Translating from Natural Language to the Probabilistic Language
+of Thought (No. arXiv:2306.12672). arXiv.
+doi: 10.48550/arXiv.2306.12672
+Woodward, J. (2003). Making Things Happen: A Theory of Causal
+Explanation. Oxford University Press.
+Woydt, T., Willig, M., Wüst, A., Helff, L., Stammer, W., Rothkopf, C. A., &
+Kersting, K. (2025). Fodor and Pylyshyn’s Legacy – Still No Human-like
+Systematic Compositionality in Neural Networks (No. arXiv:2506.01820).
+arXiv. doi: 10.48550/arXiv.2506.01820
+Wu, Y., Geiger, A., & Millière, R. (2025). How Do Transformers Learn
+Variable Binding in Symbolic Programs? In A. Singh et al. (Eds.),
+Proceedings of the 42nd International Conference on Machine Learning
+(Vol. 267, pp. 67284–67299). PMLR.
+Retrieved from https://proceedings.mlr.press/v267/wu25j.html
+Wu, Z., Manning, C. D., & Potts, C. (2023). ReCOGS: How Incidental Details
+of a Logical Form Overshadow an Evaluation of Semantic Interpretation.
+Transactions of the Association for Computational Linguistics, 11,
+1719–1733. doi: 10.1162/tacl_a_00623
+Wu, Z., Qiu, L., Ross, A., Akyürek, E., Chen, B., Wang, B., ... Kim, Y. (2024).
+Reasoning or Reciting? Exploring the Capabilities and Limitations of
+Language Models Through Counterfactual Tasks. In K. Duh, H. Gomez,
+& S. Bethard (Eds.), Proceedings of the 2024 Conference of the North
+American Chapter of the Association for Computational Linguistics: Human
+Language Technologies (Volume 1: Long Papers) (pp. 1819–1862). Mexico
+City, Mexico: Association for Computational Linguistics.
+doi: 10.18653/v1/2024.naacl-long.102
+Yang, S., Chiang, W.-L., Zheng, L., Gonzalez, J. E., & Stoica, I. (2023).
+Rethinking Benchmark and Contamination for Language Models with
+Rephrased Samples (No. arXiv:2311.04850). arXiv.
+doi: 10.48550/arXiv.2311.04850
+Yang, Y., Campbell, D. I., Huang, K., Wang, M., Cohen, J. D., & Webb, T. W.
+(2025). Emergent Symbolic Mechanisms Support Abstract Reasoning
+in Large Language Models. In A. Singh et al. (Eds.), Proceedings of
+the 42nd International Conference on Machine Learning (Vol. 267,
+pp. 70515–70549). PMLR.
+Retrieved from https://proceedings.mlr.press/v267/yang25c.html
+References 101
+Yao, Y., & Koller, A. (2022). Structural generalization is hard for
+sequence-to-sequence models. In Proceedings of the 2022 Conference on
+Empirical Methods in Natural Language Processing (pp. 5048–5062). Abu
+Dhabi, United Arab Emirates: Association for Computational Linguistics.
+doi: 10.18653/v1/2022.emnlp-main.337
+Yildirim, I., & Paul, L. A. (2024). From task structures to world models: What
+do LLMs know? Trends in Cognitive Sciences, 28(5), 404–415.
+doi: 10.1016/j.tics.2024.02.008
+Zhang, C., Ippolito, D., Lee, K., Jagielski, M., Tramèr, F., & Carlini, N.
+(2023). Counterfactual Memorization in Neural Language Models. In
+A. Oh, T. Naumann, A. Globerson, K. Saenko, M. Hardt, & S. Levine
+(Eds.), Advances in Neural Information Processing Systems (Vol. 36,
+pp. 39321–39362). Curran Associates, Inc. doi: 10.52202/075280-1708
+
+</p>
+    </body>
+</html>

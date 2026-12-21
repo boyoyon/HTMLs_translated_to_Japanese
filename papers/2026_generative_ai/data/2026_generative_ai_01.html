@@ -1,0 +1,1000 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        <meta charset="utf-8" />
+        <title>生成AI</title>
+        <style type="text/css">
+            p
+            {
+                padding-left: 2em;
+            }
+           .margin-abstract {
+               margin-left: 60px; /* 左マージンを広くする */
+               margin-right: 60px; /* 右マージンを広くする */
+           }
+        </style>
+    <style>
+        .styleRef { 
+            text-indent: -40px; /* 最初の行の字下げを逆方向に */
+            margin-left: 10px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+    <style>
+        .styleBullet { 
+            text-indent: -20px; /* 最初の行の字下げを逆方向に */
+            margin-left: 30px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+<style>
+.container {
+  display: flex;
+  flex-wrap: wrap;
+}
+.column {
+  flex: 0.50%; /* 幅を50%に設定して2列に */
+  box-sizing: border-box;
+  padding: 10px;
+}
+</style>
+
+    </head>
+    <body>
+        <h1><center>Generative Artificial Intelligence<br><span style="color:blue;">生成AI</span></center></h1>
+
+<strong>Raphaël Millière</strong><br>
+University of Oxford<br>
+<br>
+<strong>Cameron Buckner</strong><br>
+University of Florida
+
+<h2>1 The Generative Turn in AI　<span style="color:blue;">AIにおける生成の転換</span></h2>
+
+<h3>1.1 Introduction to Generative Artificial Intelligence <span style="color:blue;">生成AI入門</span></h3>
+
+<p>
+Artificial intelligence research aims to create computational systems that
+can solve problems which, prior to their creation, required biological
+(especially human) intelligence. The project goes back to Alan Turing’s
+work in the 1940s and, in its modern form, to the 1956 Dartmouth
+workshop that established AI as a field. The workshop’s proposal set out
+ambitious goals: “to make machines use language, form abstractions
+and concepts, solve kinds of problems now reserved for humans, and
+improve themselves” (McCarthy, Minsky, Rochester, & Shannon, 2006).
+Research toward these goals has progressed unevenly, with several major
+setbacks along the way; in the past decade, however, it has arguably
+advanced further than ever before. Critics question whether these results
+reflect actual progress toward the Dartmouth ambitions, or merely a
+brute-force approach that approximates human behavior ever more
+closely through mechanisms that are both unlike our own and more
+brittle (we return to this view in Section 2.2).
+
+<br><span style="color:blue;">
+人工知能研究は、それまで生物学的（とりわけ人間）な知能を必要としていた問題を解決できる計算システムを構築することを目指している。このプロジェクトの起源は1940年代のアラン・チューリングの研究にまで遡り、現代的な形としては、人工知能という学問分野を確立した1956年のダートマス・ワークショップに端を発する。同ワークショップの提案書には、「機械に言語を使わせ、抽象概念や概念を形成させ、現在では人間にしかできないような問題を解決させ、さらには機械自身を改善させる」という野心的な目標が掲げられていた（McCarthy, Minsky, Rochester, & Shannon, 2006）。これらの目標に向けた研究の進展は一様ではなく、途中でいくつかの大きな挫折も経験してきた。しかし、ここ10年ほどの間には、かつてないほどの進歩を遂げたと言えるだろう。一方で、こうした成果がダートマス・ワークショップで掲げられた野心的な目標に向けた真の進歩を反映しているのか、それとも単に、人間とは異なるメカニズムを用い、かつ人間よりも脆い（壊れやすい）手法によって、力技で人間の行動をより精巧に模倣しているに過ぎないのか、という疑問を呈する声もある（この見解については、2.2節で改めて論じる）。
+</span>
+</p><p>
+
+These advances have largely come out of the area of computer science known as machine learning. There are two main types of machine learning methods: discriminative methods learn to assign predetermined
+labels to inputs (e.g., classifying emails as spam or not), whereas generative methods learn to produce new outputs that resemble their training
+data, such as text and images. This Element examines the philosophical
+implications of recent progress in machine learning, focusing on generative methods that have driven many of the most remarkable advances
+in AI: from the language models behind chatbots such as ChatGPT to
+systems that generate images, video, and audio.
+
+<br><span style="color:blue;">
+こうした進歩の多くは、コンピュータサイエンスの分野の一つである「機械学習」から生まれてきた。機械学習の手法には、大きく分けて2つのタイプがある。一つは「識別モデル」であり、入力データに対してあらかじめ決められたラベルを割り当てることを学習する（例：電子メールがスパムかどうかを分類する）。もう一つは「生成モデル」であり、学習データに似た新しい出力（テキストや画像など）を生成することを学習する。本稿では、近年の機械学習の進歩が持つ哲学的な意味合いを考察する。特に、AIにおける最も顕著な進歩の多くを牽引してきた「生成モデル」に焦点を当てる。これには、ChatGPTのようなチャットボットの背後にある言語モデルから、画像、動画、音声を生成するシステムまでが含まれる。
+</span>
+</p><p>
+
+Our guiding question is how far contemporary generative models
+take us toward the original ambitions of AI: whether they are intelligent
+in the sense the field has aimed at, and which philosophical lessons we
+should and should not draw from their performance. These advancements are often met with uncritical enthusiasm or blanket dismissal;
+instead, we evaluate them against explicit criteria, drawing on three
+sources of evidence: facts about how generative models are built and
+trained, behavioral evidence about what they can and cannot do across
+tasks and environments, and mechanistic evidence about the internal
+causal structures that produce their outputs.
+
+<br><span style="color:blue;">
+我々の指針となる問いは、現代の生成モデルが、AIが当初目指した野心にどこまで近づいているのか、という点である。すなわち、それらはこの分野が目標としてきた意味での「知能」を備えているのか、そして、その性能からどのような哲学的教訓を引き出すべきか（あるいは引き出すべきではないか）、ということである。こうした進歩に対しては、無批判に熱狂するか、あるいは全面的に否定するといった反応がしばしば見られる。これに対し、我々は明確な基準を設けて評価を行う。その際、以下の3つの証拠を用いる。すなわち、生成モデルがどのように構築・訓練されるかという事実、さまざまなタスクや環境において何が可能で何が不可能かという行動上の証拠、そして、出力結果を生み出す内部の因果構造に関するメカニズム的な証拠である。
+</span>
+</p><p>
+
+The Element follows this order of exposition. The rest of this section
+explains what these systems are and how they are built and trained. Section 2 then ties the question of whether these systems represent progress
+toward the core goals of AI to how well their solutions generalize. An
+intelligent system should not merely memorize solutions to problems
+it has seen in training, but learn enough of a problem’s structure to
+draw correct inferences in new situations. Generalization, in turn, raises
+questions about representation: what (if anything) these systems learn
+about the structure of the world, and in what sense their internal states
+can be said to encode it. Section 3 focuses on interpretability methods,
+which involve probing and manipulating a model’s internal states to
+discover what it has learned, and can therefore provide stronger evidence about internal representations and computations. Section 4 asks
+whether this progress answers longstanding philosophical challenges
+to the idea that artificial neural networks can implement human-level
+intelligence. Can current approaches produce systems that understand
+the meaning of language, represent the external world, reason like
+humans do, or even exhibit some form of agency and consciousness? Or
+do these goals require more fundamental breakthroughs? An extended edition of this Element, to appear online, develops several topics that
+space constraints force us to treat briefly here.
+
+
+<br><span style="color:blue;">
+本稿は、以下のような構成で論を進める。まず、これらのシステムとは何か、そしてそれらがどのように構築され、訓練されるのかを説明する。続く第2節では、これらのシステムがAIの核心的な目標に向けた進歩と言えるかどうかという問いを、そのソリューションがどの程度「汎化（generalization）」できるかという観点から検討する。知的なシステムとは、単に訓練時に遭遇した問題の解法を記憶するだけでなく、問題の構造を十分に学習し、未知の状況下でも正しい推論を行えるものであるべきだ。この「汎化」という概念は、「表現（representation）」に関する問いを提起する。すなわち、これらのシステムは世界の構造について何を（もし何かを）学習しているのか、そして、その内部状態がどのような意味で世界の構造を「符号化（エンコード）」していると言えるのか、という問いである。第3節では、モデルの内部状態を調査・操作することで、そのモデルが何を学習したのかを明らかにする「解釈可能性（interpretability）」の手法に焦点を当てる。この手法は、内部表現や計算プロセスに関するより強力な証拠を提供するものとなり得る。第4節では、こうした進歩が、「人工ニューラルネットワークが人間レベルの知能を実現できる」という考え方に対して長年投げかけられてきた哲学的な難問に、答えを出せるのかを考察する。現在のアプローチによって、言語の意味を理解し、外部世界を表現し、人間のように推論し、さらには何らかの形での主体性（エージェンシー）や意識を備えたシステムを生み出すことは可能なのだろうか。それとも、こうした目標を達成するには、より根本的なブレイクスルーが必要なのだろうか。なお、オンラインで公開される本稿の拡張版では、紙幅の都合上、ここでは簡潔にしか触れられなかったいくつかのトピックについて、より詳細に論じている。
+</span>
+</p>
+
+<h3>1.2 Artificial Neural Networks: A Primer <span style="color:blue;">人工ニューラルネットワーク：入門</span></h3>
+
+<p>
+From the start, some AI researchers hoped that machines might learn
+their competence instead of being programmed with it. Turing suggested that a system with the learning potential of a child might be
+easier to build than one programmed by hand with an adult’s knowledge: “something like a note-book as one buys it from the stationers.
+Rather little mechanism, and lots of blank sheets.” When “subjected to
+an appropriate course of education,” such a system could come to match
+the adult mind (Turing, 1950). This insight matured into the field of
+machine learning, the study of algorithms and systems that learn from
+data without being programmed with explicit knowledge and rules.
+
+
+<br><span style="color:blue;">
+当初から、AI研究者の中には、機械に能力をあらかじめプログラムするのではなく、機械自身にその能力を学習させたいと考える者たちがいた。チューリングは、大人の知識をすべて手作業でプログラムし込んだシステムよりも、子供のような学習能力を備えたシステムの方が構築しやすいのではないか、と示唆した。それは「文房具店で売られているノートのようなもの」であり、「複雑な仕組みはほとんどなく、白紙のページがたくさんある」という状態である。こうしたシステムに「適切な教育」を施せば、やがて大人の知性に匹敵するものになり得る、と彼は考えた（Turing, 1950）。この洞察は、やがて「機械学習」という分野へと発展した。これは、明示的な知識やルールをあらかじめプログラムすることなく、データから学習するアルゴリズムやシステムを研究する分野である。
+</span>
+</p><p>
+
+Many researchers also hoped that progress might come from emulating, at some level of abstraction, how the brain processes information.
+The dominant approach in contemporary machine learning uses artificial neural networks (ANNs), which are very loosely inspired by biological
+nervous systems (Figure 1). A neural network is a layered system for
+transforming an input (an image, say, or a sentence) into an output
+(a label, or a numerical estimate). Each layer contains many simple
+units that carry numerical activation values. Units in one layer pass their
+activation values to units in the next layer through connections whose
+weights determine how much each activation value counts. The input
+layer encodes the input as numbers: in Figure 1, nine units, one per
+pixel of the 3 × 3 image. One or more intermediate (or “hidden”) layers
+compute weighted sums of the incoming activation values from the previous layer. They also typically apply a nonlinear transformation to that
+weighted sum: roughly, a simple operation that modifies the value of the
+sum, for example by suppressing negative values or compressing very
+large ones. (Operations derived only from weighted sums are called
+linear. A weighted sum of weighted sums is just another weighted sum,
+so without a nonlinear operation the whole network would compute the
+same thing as a single layer, no matter how many intermediate layers
+are stacked between the input and output layers.) Finally, the output
+layer turns the final activations into a prediction, here the probability
+that the image shows the letter T rather than the letter L.
+
+
+<br><span style="color:blue;">
+多くの研究者は、脳の情報処理の仕組みを何らかの抽象度で模倣することによって、進歩がもたらされるのではないかと期待していた。
+現代の機械学習において主流となっている手法は、生物の神経系から着想を得た（ただし、あくまで大まかな着想に過ぎない）「人工ニューラルネットワーク（ANN）」を用いるものである（図1）。ニューラルネットワークは、入力（画像や文章など）を出力（ラベルや数値による推定値など）へと変換するための、層状のシステムである。各層には、数値としての「活性値」を持つ単純なユニットが多数配置されている。ある層のユニットは、その活性値を次の層のユニットへと伝達する。このとき、各活性値がどの程度重視されるかは、接続の「重み」によって決まる。入力層は、入力を数値の形に符号化する。図1の例では、3×3ピクセルの画像に対して、1ピクセルにつき1つずつ、計9個のユニットが割り当てられている。1つまたは複数の中間層（「隠れ層」とも呼ばれる）では、前の層から送られてきた活性値に対して重み付けを行い、それらの総和が計算される。さらに通常、この重み付けされた総和に対して「非線形変換」が適用される。これは、総和の値を修正する単純な操作であり、例えば負の値を抑制したり、非常に大きな値を圧縮したりといった処理を行う。（重み付けされた総和のみに基づく操作は「線形」と呼ばれる。重み付けされた総和をさらに重み付けして合計しても、結局は単なる重み付けされた総和にしかならない。そのため、非線形な操作を伴わない場合、入力層と出力層の間にどれだけ多くの中間層を積み重ねたとしても、ネットワーク全体としては単一の層と同じ計算しか行えないことになる。）最後に、出力層が最終的な活性値を予測結果へと変換する。この例で言えば、入力された画像が「L」ではなく「T」である確率、といった形である。
+</span>
+</p><p>
+
+
+Figure 1. A simple discriminative neural network classifying a 3 × 3 grayscale
+image as the letter T or the letter L. Each pixel value in the input image (0 = black,
+1 = white) is mapped to the activation of one unit in the network’s input layer. This
+network is “fully connected,” meaning that every unit in a layer is connected to
+every unit in the next layer. Thicker lines indicate connections with larger weights.
+The number inside each unit is its activation value (between 0 and 1). The
+activations of the output layer form a probability distribution over the two labels;
+here, the model predicts that the image is a T with 92% probability and an L with
+8% probability. Real image classifiers work in the same way on photographs that
+contain millions of pixels.
+
+
+<br><span style="color:blue;">
+図1. 3×3のグレースケール画像を「T」または「L」の文字に分類する、単純な識別型ニューラルネットワーク。入力画像の各画素値（0＝黒、1＝白）は、ネットワークの入力層にある各ユニットの活性値に対応している。このネットワークは「全結合」型であり、ある層のすべてのユニットが、次の層のすべてのユニットと接続されている。線が太いほど、その接続の重みが大きいことを示す。各ユニット内の数値は、そのユニットの活性値（0から1の間）である。出力層の活性値は、2つのラベルに対する確率分布を形成する。この例では、モデルは入力画像が「T」である確率を92%、「L」である確率を8%と予測している。実際の画像分類器も、数百万個の画素を含む写真に対して、これと同様の仕組みで動作する。
+</span>
+</p><p>
+
+To say that the network learns is to say that its weights (and other
+adjustable parameters) are tuned so that its outputs better fit the task,
+while its architecture, the number and arrangement of its layers, units,
+and connections, stays fixed. This tuning process is guided by a rule,
+called the loss function, that assigns a number to quantify how far the
+network’s current answer is from what is considered a correct answer.
+For the image classifier shown in Figure 1, this corresponds roughly to how much probability it gave to the wrong letter. The training then
+gradually adjusts the network’s parameters to make this loss small on
+average. In modern neural networks this process uses gradient descent: it
+computes how a small change in each weight would change the loss (the
+“gradient”), working backward from the output through the layers in a
+procedure called backpropagation (Rumelhart, McClelland, & the PDP
+Research Group, 1986). Every weight is then nudged in the direction
+that lowers the loss the fastest.
+
+<br><span style="color:blue;">
+ネットワークが「学習する」とは、その重み（およびその他の調整可能なパラメータ）が、出力がタスクにより適合するように調整されることを指す。この間、ネットワークのアーキテクチャ――すなわち層、ユニット、および接続の数や配置――は固定されたままである。この調整プロセスは、「損失関数」と呼ばれる規則に基づいて行われる。損失関数は、ネットワークの現在の回答が正解からどれだけ離れているかを数値化するものである。図1に示す画像分類器の例で言えば、これは、誤った文字に対してネットワークがどれだけの確率を割り当ててしまったか、ということに概ね相当する。学習の過程では、この損失が平均的に小さくなるよう、ネットワークのパラメータが段階的に調整されていく。現代のニューラルネットワークでは、このプロセスに「勾配降下法」が用いられる。具体的には、「バックプロパゲーション（誤差逆伝播法）」と呼ばれる手順に従い、出力層から各層を遡る形で、各重みをわずかに変化させたときに損失がどう変化するか（これを「勾配」と呼ぶ）を計算する（Rumelhart, McClelland, & the PDP Research Group, 1986）。そして、損失を最も急速に減少させる方向へ、各重みが少しずつ修正されるのである。
+</span>
+</p><p>
+
+Figure 2. A simplified loss landscape with two parameters. Higher loss is
+depicted with darker shading. (a) The loss drawn as a 3D landscape where height
+represents the error for each setting of the two parameters. Gradient descent
+starts from a random setting and steps downhill into the deepest “valley” of the
+landscape. (b) The same landscape and path seen from above.
+
+<br><span style="color:blue;">
+図2. 2つのパラメータを持つ、簡略化された損失地形。損失が高いほど、濃い色で示されている。(a) 損失を3次元の地形として描いたもの。高さは、2つのパラメータの各設定における誤差を表している。勾配降下法は、ランダムな設定から開始し、地形上の最も深い「谷」に向かって下っていく。(b) 同じ地形と経路を上から見た図。
+</span>
+</p>
+
+<p style="background-color:rgb(230,236,244);padding:10px; margin:0;margin-left: 30px;">
+
+Loss Landscape and Gradient Descent <span style="color:blue;">損失地形と勾配降下法</span>
+<br><br>
+It can be helpful to picture the learning problem as a terrain the model
+has to navigate, known as the loss landscape (Figure 2). Imagine a hiker
+standing on a mountain range at night. In this analogy, the hiker’s coordinates (her latitude and longitude) stand for the values of the neural
+network’s parameters, and her altitude stands for the loss, or error. In
+other words, high altitude stands for poor performance (high error), and
+sea level corresponds to no error at all.
+
+<br><span style="color:blue;">
+学習という問題を、モデルが進むべき「地形」――「損失地形（loss landscape）」と呼ばれるもの――として捉えてみると理解の助けになるだろう（図2）。夜の山脈に立っているハイカーを想像してみてほしい。このたとえにおいて、ハイカーの座標（緯度と経度）はニューラルネットワークのパラメータの値を表し、標高は損失（すなわち誤差）を表している。言い換えれば、標高が高いことは性能が低い（誤差が大きい）ことを意味し、海抜ゼロ（海面）は誤差が全くない状態に対応する。
+</span>
+<br><br>
+
+The goal of training is to get the hiker down into a deep valley, where
+the loss is low. The starting point is itself arbitrary, since the network is
+initialized with random weights. We can therefore imagine that our hiker
+is airdropped at a random location in the landscape and must find her
+way down from there. In addition, she is in the dark because the loss can
+only be evaluated at the current parameter setting: she cannot see the
+lie of the land and instead must feel the slope under her feet.
+
+<br><span style="color:blue;">
+学習の目標は、ハイカーを損失が小さい深い谷底へと導くことである。ネットワークの重みはランダムに初期化されるため、出発点は任意である。つまり、ハイカーが地形上のランダムな地点に空から降ろされ、そこから谷底への道を探さなければならない状況を想像するとよい。さらに、ハイカーは暗闇の中にいる。損失は現在のパラメータ設定においてのみ評価できるため、周囲の地形を見渡すことはできず、足元の傾斜を感じ取ることで進むべき道を探らなければならないのである。
+</span>
+<br><br>
+
+Gradient descent is the hiker’s strategy to get to the valley and repeats
+three steps:
+
+<br><span style="color:blue;">
+勾配降下法は、谷底へ向かおうとするハイカーの戦略であり、以下の3つのステップを繰り返す。
+</span>
+
+<div class="styleBullet"  style="background-color:rgb(230,236,244);padding:10px; margin:0;margin-left: 30px;">
+<ul><li>
+1. The hiker feels which direction slopes downward most steeply. In
+calculus, the slope of the terrain at a point is called its gradient; strictly
+speaking, the gradient points up the steepest incline, so the algorithm
+moves the opposite way, hence “gradient descent.”
+
+<br><span style="color:blue;">
+ハイカーは、どの方向に最も急な下り坂が続いているかを感じ取ります。微積分学において、ある地点における地形の傾きは「勾配（グラディエント）」と呼ばれます。厳密に言えば、勾配は最も急な上り坂の方向を指すため、アルゴリズムはその反対方向へと進みます。これが「勾配降下法」と呼ばれる所以です。
+</span>
+</li><br><li>
+
+2. The hiker takes a step in that direction. The size of the step is known
+as the learning rate and needs to be adjusted carefully: if steps are
+too small the descent will take forever, but if they are too large the
+hiker may overshoot the valley and land higher up.
+
+<br><span style="color:blue;">
+ハイカーはその方向に一歩を踏み出す。この歩幅は「学習率」と呼ばれ、慎重に調整する必要がある。歩幅が小さすぎると、谷底にたどり着くまでに途方もない時間がかかってしまう。逆に歩幅が大きすぎると、谷を通り過ぎてしまい、かえって高い位置に着いてしまう可能性がある。
+</span>
+</li><br><li>
+
+3. The hiker updates her coordinates to the new location.
+
+
+<br><span style="color:blue;">
+ハイカーは自身の座標を新しい位置へと更新する。
+</span>
+</li></ul></div>
+</p>
+
+<p style="background-color:rgb(230,236,244);padding:10px; margin:0;margin-left: 30px;">
+When this loop is repeated millions of times, it moves the network’s
+weights down the loss landscape until it settles in a valley of low error.
+Unlike this toy model, real neural networks must navigate a loss landscape
+that typically has billions of dimensions, one for each trainable parameter
+(for example, 175 billion for a language model like GPT-3; T. B. Brown
+et al., 2020).
+
+<br><span style="color:blue;">
+
+このループが数百万回繰り返されると、ネットワークの重みは損失の地形（ロス・ランドスケープ）をたどって移動し、最終的に誤差の小さい「谷」へと落ち着く。こうした単純なモデルとは異なり、実際のニューラルネットワークが向き合う損失の地形は、通常、数十億もの次元を持つ。これは、学習可能なパラメータそれぞれが1つの次元に対応するためである（例えば、GPT-3のような言語モデルの場合、その数は1750億にのぼる；T. B. Brown et al., 2020）。
+</span>
+
+</p>
+
+
+<p>
+Deep learning is the subfield of machine learning that involves training neural networks with many hidden layers, or “deep” neural networks
+as opposed to “shallow” networks with one or a few. Instead of computing the output from the input in a single step, a deep network computes
+a sequence of intermediate activation values in its hidden layers, each
+transforming the one before.<sup>1</sup> This structure can enable hierarchical
+composition, in which earlier layers learn simple and local patterns
+while later layers reuse and recombine them into more abstract, taskrelevant features. Olah et al. (2020), for example, found that the early
+layers of an image classifier respond to edges or curves, that later layers
+respond to parts of objects (such as dog heads or wheels), and that units further along combine such parts into detectors of whole objects
+(such as cars). As such, the depth of a network enables composition
+across layers that can make complex functions (input-output mappings)
+representable with far fewer units than a shallow network would need.
+When the hierarchy suits the task, representations in later layers can
+also become less sensitive to nuisance variation, that is, changes to the
+raw input that do not affect what should be predicted, like a change in
+size or pose, or a small shift in position (Buckner, 2019a).
+
+<br><span style="color:blue;">
+ディープラーニング（深層学習）は機械学習の一分野であり、多数の隠れ層を持つニューラルネットワーク、すなわち「ディープ（深層）」なニューラルネットワークを訓練する手法を指す。これは、隠れ層が1つあるいは少数しかない「シャロー（浅層）」なネットワークとは対照的である。ディープなネットワークでは、入力から出力を一度のステップで計算するのではなく、隠れ層において中間的な活性化値の系列を順次計算していく。各層は、その直前の層から受け取った値を変換していくのである。<sup>1</sup> この構造により、階層的な構成が可能となる。すなわち、初期の層が単純かつ局所的なパターンを学習し、後続の層がそれらを再利用・再結合することで、より抽象的でタスクに関連した特徴を形成していくのである。例えばOlahら（2020）の研究によると、画像分類器の初期層はエッジや曲線に反応し、後続の層は物体の構成要素（犬の頭部や車輪など）に反応し、さらに先の層にあるユニットはそれらの要素を組み合わせて、物体全体（自動車など）を検出するようになる。このように、ネットワークの深さは層をまたいだ構成を可能にし、複雑な関数（入力から出力への写像）を、シャローなネットワークが必要とするよりもはるかに少ないユニット数で表現できるようにする。タスクに対してこの階層構造が適切に適合している場合、後続の層における表現は、「不要な変動（nuisance variation）」に対して鈍感になる。ここで言う不要な変動とは、サイズや姿勢の変化、あるいは位置のわずかなズレのように、予測すべき対象の本質には影響を与えない、生入力上の変化を指す（Buckner, 2019a）。
+</span>
+</p><p style="padding-left:4em;">
+
+<sup>1</sup> Deep learning researchers often use the term “representation” liberally to refer
+to any activation pattern in some layer of a neural network that correlates with
+features of the input. This usage need not imply that those patterns of activation are
+representations in a stronger philosophical sense. We return to this more substantive
+notion in Sections 3.4 and 4.1.2.
+
+<br><span style="color:blue;">
+深層学習の研究者は、「表現（representation）」という用語をしばしば広義に用い、ニューラルネットワークの特定の層における、入力の特徴と相関する活性化パターン全般を指すことがある。この用法は、それらの活性化パターンが、より厳密な哲学的意味での「表現」であることを必ずしも含意するものではない。この、より本質的な概念については、3.4節および4.1.2節で改めて論じる。
+</span>
+</p><p>
+
+Until recently, most neural networks were built for discriminative
+tasks. Given an input, such as an image represented as a grid of pixel
+values, the network is trained to assign it the correct label from a fixed
+set (Figure 1). Generative networks are trained on a different kind of task.
+Rather than labeling inputs, they learn about the structure of the training
+data, roughly in the sense of what typically occurs in the domain in
+question and in what variations, so that they can produce new, plausible
+examples drawn from the same statistical distribution. Large language
+models (LLMs), for example, are trained to predict the next element
+in a sequence (roughly, the next word) given the elements that come
+before it, and generate coherent text by repeating those predictions
+over and over. Image generation models may instead be trained to start
+from pure noise (i.e., an array of random pixel values) and remove
+the noise step by step until a coherent image emerges from that noise.
+For much of machine learning’s history, modeling complex data well
+enough to generate realistic and diverse outputs was considerably harder
+than classification; today, however, generative models are remarkably
+versatile and can themselves be used for classification (by generating
+labels) and many other tasks.
+
+
+<br><span style="color:blue;">
+つい最近まで、ニューラルネットワークの多くは識別タスクのために構築されてきた。これは、画像（画素値のグリッドとして表現されるものなど）が入力された際、あらかじめ定められた選択肢の中から正しいラベルを割り当てるようにネットワークを訓練するものである（図1）。一方、生成ネットワークはこれとは異なる種類のタスクに向けて訓練される。入力に対してラベルを割り当てるのではなく、訓練データの構造――すなわち、対象とする領域において何が、どのようなバリエーションで一般的に生じるのか――を学習する。これにより、同じ統計的分布に従う、新しい、もっともらしいデータを生成できるようになる。例えば大規模言語モデル（LLM）は、ある要素の並び（シーケンス）が与えられたとき、その次に続く要素（おおまかに言えば次の単語）を予測するように訓練される。そして、この予測を繰り返すことで、一貫性のあるテキストを生成する。また画像生成モデルの場合は、純粋なノイズ（ランダムな画素値の集合）から出発し、段階的にノイズを取り除いていくことで、そのノイズの中から意味のある画像を作り出すように訓練されることがある。機械学習の歴史において、現実的かつ多様な出力を生成できるほど複雑なデータをモデル化することは、分類タスクを行うことよりもはるかに困難であった。しかし今日では、生成モデルは極めて汎用性が高く、それ自体を（ラベルを生成させることで）分類タスクや、その他多くのタスクに利用することが可能となっている。
+</span>
+</p><p>
+
+Discriminative vs. Generative AI <span style="color:blue;">識別型AIと生成型AI</span>
+<br><br>
+Discriminative and generative methods aim to model different probability
+distributions. Let 𝑥 stand for an input (e.g., an image or a text string) and
+𝑦 for its target (e.g., a label such as “cat” or a score). A dataset consists
+of pairs \((𝑥, 𝑦)\) sampled from the joint distribution of inputs and targets
+(i.e., how probable each pairing is).
+
+<br><span style="color:blue;">
+識別的手法と生成的手法は、それぞれ異なる確率分布をモデル化することを目指すものである。$x$を入力（画像や文字列など）とし、$y$をそのターゲット（「猫」といったラベルやスコアなど）とする。データセットは、入力とターゲットの同時分布（すなわち、各組み合わせが生じる確率）からサンプリングされたペア $(x, y)$ によって構成される。
+</span>
+<br><br>
+
+Discriminative models are trained to predict \(𝑦\) from \(𝑥\). Formally, they
+aim to approximate the conditional distribution \(𝑝( 𝑦|𝑥)\) (the probability
+of \(𝑦\) given \(𝑥\)), or how likely each possible target is for a given input.
+Discriminative training does not require the model to represent how
+inputs 𝑥 are generated, or how common different kinds of input are.
+
+<br><span style="color:blue;">
+識別モデルは、\(x\) から \(y\) を予測するように学習される。厳密に言えば、識別モデルは条件付き分布 \(p(y|x)\)（すなわち、\(x\) が与えられたときの \(y\) の確率、あるいは特定の入力に対して各ターゲット候補がどの程度あり得るかという確率）を近似することを目指すものである。識別的な学習においては、入力 \(x\) がどのように生成されるのか、あるいはさまざまな種類の入力がどの程度の頻度で現れるのかといった情報を、モデルが表現しておく必要はない。
+</span>
+<br><br>
+
+Generative models are trained to learn a distribution over the data themselves: either the marginal distribution \(𝑝(𝑥)\), how the inputs are distributed; or the joint distribution \(𝑝(𝑥, 𝑦)\), how inputs and targets covary.
+Generative models can also be used for prediction or classification because
+a joint distribution determines a conditional one, but their distinctive capability is the synthesis of new data: having learned \(𝑝(𝑥)\( (or \(𝑝(𝑥, 𝑦)\)), they
+can generate a new 𝑥 that resembles those in their training distribution.
+
+<br><span style="color:blue;">
+生成モデルは、データそのものの分布を学習するように訓練される。具体的には、入力がどのように分布しているかを示す周辺分布 $p(x)$、あるいは入力とターゲットがどのように共変動するかを示す同時分布 $p(x, y)$ を学習する。
+同時分布は条件付き分布を決定するため、生成モデルは予測や分類にも利用できる。しかし、生成モデルの際立った能力は、新しいデータを合成できる点にある。すなわち、$p(x)$（あるいは $p(x, y)$）を学習することで、訓練データの分布に含まれるものと類似した、新たな $x$ を生成できるのである。
+</span>
+<br><br>
+
+In practice, some discriminative models learn something about how inputs
+are generated in order to assign labels efficiently, and some architectures
+blur the line between discrimination and generation; but the distinction
+remains useful for understanding the families of architectures in use
+today.
+
+<br><span style="color:blue;">
+実際には、ラベルを効率的に割り当てるために、入力がどのように生成されるかに関する情報を学習する識別モデルも存在する。また、識別と生成の境界が曖昧なアーキテクチャも存在する。しかし、識別と生成という区別は、今日用いられている様々なアーキテクチャの系統を理解する上で、依然として有用である。
+</span>
+</p>
+
+<h3>1.3 A Brief History of Language Models <span style="color:blue;">言語モデルの簡単な歴史</span></h3>
+<p>
+Today’s language models descend from a long tradition of probabilistic
+approaches to language modeling, including Claude Shannon’s early approximations of English using letter and word statistics (Shannon, 1948).
+In this tradition, a language model assigns probabilities to sequences
+of linguistic units, typically by estimating the probability of each unit
+from a corpus given those that precede it. The n-gram models long used
+in speech recognition (Jelinek, 1997), for example, approximate this
+probability by only looking at a fixed window of preceding words (e.g.,
+the previous two words in a trigram model), and estimate the resulting
+conditional probabilities by counting how often each sequence occurs in
+the corpus. A related line of thought emerged in mid-twentieth-century
+linguistics with the so-called distributional hypothesis: Zellig Harris
+(Harris, 1954) and J. R. Firth argued that important aspects of a word’s
+meaning can be inferred from its distributional properties, or the contexts in which it occurs. Firth (1957) aptly summarized this idea with
+the slogan “You shall know a word by the company it keeps!” This idea
+motivates the empirical study of semantic relations through patterns of
+co-occurrence in large bodies of text. This “distributional” information
+can in turn be represented geometrically, by encoding words as vectors
+(ordered lists of numbers, which can be read as the coordinates of points)
+in a high-dimensional space in which proximity reflects similarities in
+their patterns of use.
+
+<br><span style="color:blue;">
+今日の言語モデルは、言語モデリングに対する確率的なアプローチという長い伝統の流れを汲むものである。その先駆けとして、クロード・シャノン（Claude Shannon）が1948年に発表した、文字や単語の統計を用いて英語を近似する試みが挙げられる。
+この伝統において、言語モデルは言語単位の並びに対して確率を割り当てる。その手法は一般的に、コーパス（言語データ集）に基づき、ある言語単位の直前に現れる要素を考慮した上で、その単位が出現する確率を推定するというものである。例えば、音声認識の分野で長年用いられてきた「nグラムモデル」（Jelinek, 1997）では、直前の限られた範囲の単語（トライグラムモデルであれば直前の2単語など）のみを参照して確率を近似し、コーパス内での各並びの出現頻度を数え上げることで、条件付き確率を推定する。20世紀半ばの言語学には、これに関連する考え方として「分布仮説（distributional hypothesis）」が登場した。ゼリグ・ハリス（Zellig Harris, 1954）やJ. R. ファース（J. R. Firth）らは、単語の意味の重要な側面は、その「分布特性」、すなわちその単語が出現する文脈から推論できると論じた。ファース（Firth, 1957）は、この考え方を「単語は、それと共に現れる語によって知ることができる（You shall know a word by the company it keeps!）」という格言で巧みに表現した。この考え方は、膨大なテキストデータにおける共起パターンを通じて、意味的な関係性を経験的に研究するアプローチの根拠となっている。さらに、こうした「分布」に関する情報は、幾何学的に表現することも可能である。具体的には、単語を多次元空間上のベクトル（数値の並びであり、空間内の点の座標と見なせるもの）として符号化することで、単語の使われ方のパターンが似ているほど、空間上での距離が近くなるように配置できるのである。
+</span>
+</p><p>
+
+Figure 3. Words as vectors. In this toy example, each word is embedded as a
+two-dimensional vector. (a) Words from a text corpus are represented as vectors.
+(b) The same vectors drawn as arrows in a vector space. Similar words point in
+similar directions, as measured by cosine similarity between their vectors.
+
+<br><span style="color:blue;">
+図3. ベクトルとしての単語。この単純な例では、各単語が2次元ベクトルとして埋め込まれている。(a) テキストコーパス内の単語がベクトルとして表現されている。(b) 同じベクトルをベクトル空間上に矢印として描いたもの。ベクトル間のコサイン類似度で測ったとき、意味の近い単語は似た方向を向く。
+</span>
+</p><p>
+
+These ideas became central to so-called “word embedding” models
+that learn a vector representation for each word in order to predict
+words from context. An influential early example was the neural probabilistic language model of Bengio, Ducharme, Vincent, and Jauvin
+(2003), which learned a vector for each word together with a neural
+network that predicts the next word from the vectors of a fixed number
+of preceding words. Rather than treating words as discrete symbols,
+such models represent each word by a vector (or “embedding”) that
+has a small number of dimensions relative to the vocabulary containing tens or hundreds of thousands of words (Figure 3). Later work
+showed that these learned representations could exhibit interesting
+geometric regularities: in the vector space of word embedding models,
+some semantic and syntactic relations correspond to consistent offsets
+between vectors (Mikolov, Yih, & Zweig, 2013). The Word2Vec model of
+Mikolov, Chen, Corrado, and Dean (2013) made such representations
+much cheaper to learn at scale and demonstrated that many of these
+regularities could be recovered by simple vector arithmetic: the vector
+for king − man + woman lies close to the vector for queen, for example,
+while walking − walked + swam lies close to swimming.
+
+<br><span style="color:blue;">
+こうした考え方は、文脈から単語を予測するために各単語のベクトル表現を学習する、いわゆる「単語埋め込み（word embedding）」モデルの核心となりました。その初期の重要な例として、Bengioら（2003）によるニューラル確率言語モデルが挙げられます。このモデルは、各単語のベクトルを学習すると同時に、直前の固定数の単語のベクトルから次の単語を予測するニューラルネットワークを構築するものでした。このようなモデルでは、単語を離散的な記号として扱うのではなく、数万から数十万語に及ぶ語彙数に対して比較的小さな次元数を持つベクトル（すなわち「埋め込み」）として各単語を表現します（図3）。その後の研究により、こうした学習された表現には興味深い幾何学的な規則性が存在することが明らかになりました。単語埋め込みモデルのベクトル空間において、意味的あるいは統語的な関係の一部が、ベクトル間の一定の差分（オフセット）として現れるのです（Mikolov, Yih, & Zweig, 2013）。Mikolovら（2013）が提案した「Word2Vec」モデルは、こうした表現を大規模かつ低コストで学習することを可能にしました。さらに同モデルは、単純なベクトル演算によって、こうした規則性の多くを抽出できることを示しました。例えば、「king（王）− man（男）＋ woman（女）」のベクトルは「queen（女王）」のベクトルに近く、「walking（歩いている）− walked（歩いた）＋ swam（泳いだ）」のベクトルは「swimming（泳いでいる）」のベクトルに近い、といった具合です。
+</span>
+</p><p>
+
+Vector Embeddings and Vector Spaces <span style="color:blue;">ベクトル埋め込みとベクトル空間</span>
+<br><br>
+Neural networks typically represent data as vectors, ordered lists of numbers such as \(𝑣 = (𝑣_1, 𝑣_2, . . . , 𝑣_𝑑)\); the activation values of the units in one
+layer, taken together, form such a vector. Geometrically, a vector gives
+the coordinates of a point in a \(𝑑\)-dimensional vector space. For \(𝑑 = 2\) the
+point can be drawn on a plane. In practice 𝑑 is often in the hundreds or
+thousands.
+
+<br><span style="color:blue;">
+ニューラルネットワークでは、データは通常、ベクトル（\(v = (v_1, v_2, \dots, v_d)\) のような数値の順序付きリスト）として表現されます。ある層に含まれる各ユニットの活性値は、それらをまとめることで、そのようなベクトルを構成します。幾何学的に見ると、ベクトルは \(d\) 次元ベクトル空間における点の座標を表します。\(d = 2\) の場合、その点は平面上に描くことができます。実際には、\(d\) の値は数百から数千に及ぶことがよくあります。
+</span>
+<br><br>
+
+An embedding is a learned mapping from a data point, such as a word,
+to such a vector. Since embeddings are learned from data, items with
+similar features (words that appear in similar contexts, for example) are
+mapped to similar vectors. Once data points are embedded in the same
+space, they can be compared geometrically. The most common similarity
+measure is cosine similarity, the extent to which two vectors point in the
+same direction. Word vectors with high cosine similarity belong to words
+the model treats as related (Figure 3). Relations between words can also
+show up as consistent directions: the offset from “man” to “woman” is
+roughly the same as the offset from “king” to “queen,” which is why
+vector arithmetic can complete analogies in word embedding models
+(king − man + woman ≈ queen).
+
+<br><span style="color:blue;">
+埋め込み（エンベディング）とは、単語などのデータポイントをベクトルへと変換する、学習によって得られた写像のことです。埋め込みはデータから学習されるため、似た特徴を持つ項目（例えば、似た文脈で出現する単語など）は、互いに近いベクトルへと写像されます。データポイントが同一の空間内に埋め込まれると、それらを幾何学的に比較することが可能になります。最も一般的な類似度の尺度として「コサイン類似度」が挙げられます。これは、2つのベクトルがどの程度同じ方向を向いているかを示すものです。コサイン類似度が高い単語ベクトルは、モデルが「関連している」とみなした単語同士に対応します（図3）。単語間の関係性は、一貫した「方向」として現れることもあります。例えば、「man（男性）」から「woman（女性）」へのベクトル上の差分は、「king（王）」から「queen（女王）」への差分とおおよそ同じになります。こうした性質があるため、単語埋め込みモデルでは、ベクトル演算を用いることで「king − man + woman ≈ queen」のような類推（アナロジー）を解くことができるのです。
+</span>
+<br><br>
+
+In most neural networks, the individual coordinates of the vector space
+rarely have interpretable meanings. Instead, as we shall see, information
+encoded by vectors is typically distributed across several coordinates.
+To understand what a vector represents, it is typically more useful to
+consider the overall geometry of the vector space: which vectors lie
+close to one another, and which directions correspond to meaningful
+differences between them.
+
+<br><span style="color:blue;">
+多くのニューラルネットワークにおいて、ベクトル空間の個々の座標が解釈可能な意味を持つことはほとんどない。むしろ、後述するように、ベクトルによってエンコードされる情報は、通常、複数の座標にまたがって分散している。あるベクトルが何を表しているのかを理解するには、ベクトル空間の全体的な幾何学的構造――どのベクトル同士が互いに近くに位置しているか、そしてどの方向がそれらの間の意味のある差異に対応しているか――を考察する方が、一般的に有益である。
+</span>
+</p>
+
+<p>
+Word embedding models were a turning point for natural language
+processing, but early models had three limitations. First, they assign a
+single static embedding to each word type, so they conflate the senses
+of polysemous and homonymous words. For example, an ambiguous
+word like “bank” receives the same vector whether it refers to the side of
+a river or to a financial institution. Second, they were shallow networks,
+which limited the relations between words they could model. Third,
+they were designed to represent single words and did not handle the
+composite meanings of phrases, sentences, and paragraphs. One can
+average the embeddings of a sentence’s words to get a sentence vector,
+but this discards the compositional structure carried by word order,
+reducing the sentence to a “bag of words”: “a law book” and “a book
+law,” for example, would get the same averaged vector.
+
+<br><span style="color:blue;">
+単語埋め込みモデルは自然言語処理における転換点となったが、初期のモデルには3つの限界があった。第一に、各単語に対して単一の静的な埋め込みを割り当てるため、多義語や同音異義語の異なる意味が混同されてしまう。例えば、「bank」のような曖昧な単語の場合、それが「川岸」を指すのか「金融機関」を指すのかにかかわらず、同じベクトルが割り当てられてしまう。第二に、ネットワークが浅いため、モデル化できる単語間の関係性に制約があった。第三に、単語単体を表すように設計されており、句、文、段落といった複合的な意味を扱うことができなかった。文に含まれる単語の埋め込みを平均化して文ベクトルを得ることは可能だが、これでは語順が持つ構成的な構造が失われ、文が単なる「単語の集合（バッグ・オブ・ワーズ）」へと還元されてしまう。例えば、「a law book（法律の本）」と「a book law（本の法律）」は、平均化すると同じベクトルになってしまうのである。
+</span>
+</p><p>
+
+These shortcomings motivated a shift from static word vectors to
+models that compute a representation of each word in context. The first
+were built on an older architecture, the recurrent neural network (RNN),
+and its variants, the long short-term memory (LSTM) (Hochreiter &
+Schmidhuber, 1997) and the gated recurrent unit (GRU) (Cho et al.,
+2014). These architectures take a sequence of word vectors as input and
+process them one at a time, carrying forward a memory-like state such
+that earlier words can influence how later ones are processed. However,
+they are relatively slow to train and struggle with long sequences of
+text. A newer architecture called the transformer (Vaswani et al., 2017)
+addressed both problems, and modern LLMs are built on it.
+
+<br><span style="color:blue;">
+こうした欠点が、静的な単語ベクトルから、文脈に応じて各単語の表現を計算するモデルへと移行する動機となりました。初期のモデルは、より古いアーキテクチャである再帰型ニューラルネットワーク（RNN）、およびその派生形である長短期記憶（LSTM）（Hochreiter & Schmidhuber, 1997）やゲート付き再帰型ユニット（GRU）（Cho et al., 2014）に基づいて構築されていました。これらのアーキテクチャは、単語ベクトルの系列を入力として受け取り、それらを一つずつ処理します。その際、記憶のような状態を保持し続けることで、先行する単語が後続の単語の処理に影響を与えられるようにしています。しかし、これらのモデルは学習に比較的時間がかかり、長いテキスト系列を扱うのが苦手でした。その後、「Transformer」（Vaswani et al., 2017）と呼ばれる新しいアーキテクチャが登場してこれらの課題を解決し、現代の大規模言語モデル（LLM）はこれを基盤として構築されています。
+</span>
+</p><p>
+
+Transformers differ from RNNs and their variants in two important
+ways. First, during training, they can process all the tokens in an input
+sequence (the word-like units into which text is split before processing; see the box on tokenization below) at the same time, rather than
+processing them one by one. This makes training much easier to parallelize, and therefore more efficient. Second, a mechanism known as
+self-attention lets the model draw on different parts of the sequence
+when processing each element. When processing the word “it” in “The
+cat chased the mouse until it escaped,” for example, the model can
+use information from earlier words (including “cat” and “mouse”). This
+means a transformer does not have to carry information through a
+recurrent state as it processes a sequence item by item, making it easier
+for it to use information from distant parts of the sequence, which is
+particularly useful for long inputs.<sup>2</sup> These advantages hold only within a
+fixed maximum sequence length, known as the context window; a longer
+input sequence must be truncated or split. This limit is due in part to the
+fact that doubling the length of a sequence fed to a transformer roughly
+quadruples the computation required by its self-attention layers.
+
+<br><span style="color:blue;">
+Transformerは、RNN（リカレントニューラルネットワーク）やその派生モデルとは、主に2つの点で異なる。第一に、学習時において、Transformerは入力シーケンス内のすべてのトークン（テキストを処理前に分割した単語のような単位。後述の「トークン化」に関するコラムを参照）を、一つずつ順次処理するのではなく、一度にまとめて処理することができる。これにより、学習の並列化が容易になり、効率が大幅に向上する。第二に、「セルフアテンション（自己注意機構）」と呼ばれる仕組みにより、モデルは各要素を処理する際、シーケンス内の他のさまざまな箇所を参照できる。例えば、「The cat chased the mouse until it escaped（猫がネズミを追いかけ、ネズミは逃げた）」という文において「it」という単語を処理する際、モデルはそれ以前に出現した単語（「cat」や「mouse」など）の情報を活用できる。つまり、Transformerはシーケンスを一つずつ処理する過程で、情報を「リカレント状態（再帰的な状態）」を通じて受け渡していく必要がない。そのため、シーケンス内の離れた場所にある情報を利用しやすく、これは特に長い入力データを扱う際に非常に有用である。<sup>2</sup>ただし、これらの利点は「コンテキストウィンドウ」と呼ばれる、あらかじめ定められた最大シーケンス長の範囲内でのみ有効であり、これを超える長さの入力シーケンスは、切り詰めるか分割しなければならない。この制限が生じる理由の一つは、Transformerに入力するシーケンスの長さを2倍にすると、セルフアテンション層で必要とされる計算量が概ね4倍に増えてしまうことにある。
+</span>
+</p><p style="padding-left:4em;">
+
+<sup>2</sup> For the full explanation, which concerns the bottlenecks through which earlier
+architectures had to pass all contextual dependencies, see Jurafsky & Martin, 2026.
+
+<br><span style="color:blue;">
+従来のアーキテクチャにおいて、あらゆる文脈依存関係を通過させなければならなかったボトルネックに関する詳細な説明については、Jurafsky & Martin (2026) を参照のこと。
+</span>
+</p>
+
+<p>
+Transformer Architecture <span style="color:blue;">トランスフォーマー・アーキテクチャー</span>
+
+<br><br>
+
+The transformer, introduced by Vaswani et al. (2017) for machine translation, is the foundation of modern LLMs and is also prominent in image
+and video generation. It processes the entire input sequence at once.
+When the model generates text it still produces output tokens one at a
+time (the autoregressive procedure described below), but each pass of the
+input through the network, or forward pass, can access the whole context
+in parallel. Figure 4 gives a simplified illustration of the architecture used
+in LLMs.
+
+
+<br><span style="color:blue;">
+Vaswaniら（2017）によって機械翻訳のために導入されたTransformerは、現代のLLM（大規模言語モデル）の基盤であり、画像や動画の生成においても重要な役割を担っています。Transformerは、入力シーケンス全体を一度に処理します。モデルがテキストを生成する際には、依然としてトークンを1つずつ出力していきますが（後述する自己回帰的な手順）、ネットワークに入力を通す各プロセス（フォワードパス）においては、文脈全体に並列的にアクセスすることが可能です。図4は、LLMで用いられるアーキテクチャを簡略化して示したものです。
+</span>
+<br><br>
+
+(a) Information flow <span style="color:blue;">情報の流れ</span>
+<br><br>
+The model reads a sequence of tokens (bottom) and predicts the next
+token (top). The signal passes through three stages:
+
+<br><span style="color:blue;">
+このモデルはトークンの列（下部）を読み取り、次のトークン（上部）を予測する。信号は3つの段階を経て伝わる。
+</span>
+</p><p>
+<div class="styleBullet">
+<ul><li>
+
+1. The embedding layer converts each token from the input sequence
+into a vector. Since the network processes all tokens in parallel, it
+cannot by itself tell the sequence “Alice loves Bob” apart from “Bob
+loves Alice.” To address this, positional encodings are added to the
+initial token vectors to inject information about word order.
+
+
+<br><span style="color:blue;">
+埋め込み層は、入力シーケンス内の各トークンをベクトルに変換します。ネットワークはすべてのトークンを並列に処理するため、それだけでは「Alice loves Bob」と「Bob loves Alice」というシーケンスを区別することができません。この問題に対処するため、単語の順序に関する情報を付与する目的で、初期のトークンベクトルに位置エンコーディング（positional encoding）が加えられます。
+</span>
+</li><br><li>
+
+2. The vector for each token position in the input sequence is processed
+through a stack of transformer blocks. Each transformer block reads
+from the vector and adds its output back to it. The “running” vector
+at each token position, which gets gradually updated by each transformer block, is called the residual stream (Elhage et al., 2021). Each
+transformer block has two components:
+
+
+<br><span style="color:blue;">
+入力シーケンス内の各トークン位置に対応するベクトルは、積み重ねられたトランスフォーマーブロック群を通じて処理される。各トランスフォーマーブロックは、そのベクトルを入力として受け取り、自身の出力をそのベクトルに加算する。各トランスフォーマーブロックによって段階的に更新されていく、各トークン位置における「進行中の」ベクトルは、「残差ストリーム（residual stream）」と呼ばれる（Elhage et al., 2021）。各トランスフォーマーブロックは、2つのコンポーネントから構成されている。
+</span>
+<br><br>
+<ul><li>
+• Multi-head self-attention is the mechanism through which information can flow across token positions. At each token position, the
+model computes the relevance of the earlier tokens and uses the
+resulting scores to pull a mixture of information from those tokens
+into the current token’s vector. Each mechanism that does this is
+called a self-attention head. Several heads run side by side in each block (hence multi-head). All attention heads read the same context, but each head learns its own way of deciding what is relevant
+to the current token and what to extract from other tokens. As a
+result, different attention heads can specialize in different kinds
+of syntactic or semantic dependencies between tokens. Their contributions are then combined into a single update to each token’s
+vector.
+
+<br><span style="color:blue;">
+
+</span>
+</li><br><li>
+
+• The feed-forward component, a fully connected network like the one
+in Figure 1, also known as a multilayer perceptron (MLP), processes
+each token’s vector independently. If self-attention is how tokens
+exchange information across token positions, the MLP is how each
+token’s own representation gets refined.
+
+
+<br><span style="color:blue;">
+
+</span>
+</li></ul>
+</li><br><li>
+
+3. After the final transformer block, each position’s vector is passed
+through an unembedding layer which produces one score per token in
+the vocabulary (via a weighted sum). A normalization step called the
+softmax then converts these scores into probabilities. During generation, the model uses the probabilities at the final token position in the
+input sequence to choose the next token to continue the sequence (in
+the figure, predicting “times”).
+
+
+<br><span style="color:blue;">
+
+</span>
+</li></ul></div>
+</p>
+<p>
+
+(b) Self-attention
+<br><br>
+A single self-attention head updates the representation at each token
+position by combining information from earlier token positions. This
+involves two steps:
+
+<div class="styleBullet">
+<ul><li>
+• Deciding where to look (information routing). For the current token,
+the attention head assigns a relevance score to every earlier token
+in the input sequence. A softmax function converts these scores into
+attention weights that add up to one, so the head must divide a fixed
+amount of attention among the earlier tokens.
+
+<br><span style="color:blue;">
+
+</span>
+</li><br><li>
+
+• Deciding what to move (information transfer). Each earlier token in
+the input sequence is first processed through a learned linear transformation that selects and reshapes the kind of information the attention
+head can extract from it. The head then computes a weighted sum of
+these transformed signals, and adds the result back into the current
+token’s vector (i.e., the residual stream).
+
+<br><span style="color:blue;">
+
+</span>
+</li></ul></div>
+</p>
+
+<p>
+In the example shown, the token “of ” places most weight on the earlier
+tokens “times” and “of,” which helps the model continue the parallel
+structure of “best of times . . . worst of . . . ”.
+</p>
+
+<p>
+Figure 4. Transformer architecture and self-attention. (a) Each token in the input
+sequence is encoded as a vector that is progressively updated as it passes through
+a stack of layers or transformer blocks, each containing a self-attention component
+and a fully connected network (or MLP) that update the vector at each token
+position. The vector carried from one layer to the next, accumulating these
+changes, is called the residual stream. One block is shown in detail for the final
+token (bold); the corresponding vectors at the other token positions are truncated
+for clarity. After the final block, the unembedding layer converts the final vector
+into scores for possible next tokens, and a softmax function converts these scores
+into probabilities. (b) Schematic attention weights for one self-attention head (one
+of several attention mechanisms that run side by side in each block) when
+processing the current token “of.” Arcs connect it to the tokens it attends to, with
+thicker arcs indicating greater weight; here, the greatest weights fall on the earlier
+“times” and “of.” Unlike the fixed weights in Figure 1, these attention weights are
+computed anew for each input.
+
+
+<br><span style="color:blue;">
+
+</span>
+</p>
+
+<p>
+LLMs are trained in two phases, pre-training and post-training, which
+differ in learning objective and in the data that provide the training
+signal. In pre-training, the model is trained on vast amounts of text
+from books, news articles, web pages, and computer code. The text
+is first tokenized, or converted into discrete tokens. The model is then
+repeatedly shown sequences of tokens from the training data and asked
+to predict the next token. If we write the tokens as 𝑥1, 𝑥2, . . . , then
+after seeing the first 𝑡 tokens, which we write 𝑥1:𝑡
+, the model outputs a
+probability distribution over its vocabulary for the next token 𝑥𝑡+1. Its
+parameters are then updated so that, in similar contexts, it will assign
+higher probability to the token that actually occurred. This learning
+objective is known as next-token prediction, which is an instance of
+“self-supervised learning”: the training data provide their own targets
+(the token that follows each training sequence) without any need for
+humans to label the data by hand. This is what allows pre-training to
+scale to gigantic datasets including much of the open web.
+
+<br><span style="color:blue;">
+
+</span>
+</p><p>
+
+Suppose, for example, that the model is given the token sequence
+the cat is on the and the next token in the dataset is mat. The
+lower the probability the model has assigned to mat as the next token
+in the sequence, the larger the penalty (or loss) it incurs. The model’s
+parameters are initially set at random, such that its initial predictions
+are no better than chance. Over many training steps, gradient descent
+makes small adjustments that tend to reduce these penalties across the
+entire training corpus. Repeating the process over trillions of next-token
+prediction targets results in what we call a base model. Base models
+can often generate fluent text and respond sensibly to many prompts
+(the text given to the model as input), because they have picked up
+statistical patterns in language: spelling and syntax, regularities of
+style and discourse, and some associations that reflect facts in their
+training data. During “inference,” that is, when the trained model is
+used, the prompt provides the context 𝑥1:𝑡
+. The model selects a likely
+continuation token 𝑥𝑡+1, appends it to the context, and repeats the
+process on the extended sequence 𝑥1:𝑡+1, producing text (or code) that
+is statistically plausible given the prompt. This iterative procedure is
+known as autoregression, since the model takes its own previous outputs
+as input to predict the next one.
+
+<br><span style="color:blue;">
+
+</span>
+</p><p>
+
+Vocabulary and Tokenization
+<br><br>
+Language models process discrete units called tokens, which need not
+map onto whole words or individual characters. The model’s vocabulary
+is its fixed list of allowed tokens, each paired with an integer called a
+token ID. Tokenization is the procedure that splits a text string into tokens
+from the vocabulary and maps each to its ID, so that a language model
+can process it.
+<br><br>
+Suppose a tokenizer’s vocabulary contains tokens like the, ␣cat (where
+␣ marks a preceding space), ␣is, and ␣on, each with a token ID. Then
+the text
+the cat is on the mat
+might be tokenized as:
+the → 314, ␣cat → 9274, ␣is → 318,
+␣on → 389, ␣the → 262, ␣mat → 15623.
+What the model’s embedding layer receives is the integer sequence
+[314, 9274, 318, 389, 262, 15623].
+These token IDs are then mapped to vectors in a high-dimensional embedding space. Training and inference operate on these token embeddings
+rather than on the integers themselves: given the embeddings of the
+tokens in the sequence 𝑥1:𝑡
+, the model produces a probability distribution
+over the next token 𝑥𝑡+1.
+Modern tokenizers learn to merge frequent character sequences into
+larger chunks, so that common words are processed as single tokens while
+rare words are split into multiple tokens. For example, the tokenizer of
+GPT-5 from OpenAI uses a vocabulary of about 200,000 tokens; it treats
+the word “thinking” as a single token, but splits “philosophy” into three
+tokens when the word begins a text: ph, ilos, and ophy.
+Because the model receives a word as a sequence of opaque token units
+(ph, ilos, ophy), each mapped to an embedding vector, rather than as
+a string of letters, it has no direct access to the spelling of the word.
+This helps explain why some language models can struggle with simple
+character-level tasks (“How many r’s are there in the word strawberry?”).
+It also bears on arithmetic tasks: GPT-5’s tokenizer splits 12345 into 123
+and 45, chunks that ignore place value.
+Base models have no intrinsic preference for truthful, useful, or inoffensive completions. This is because the next-token prediction objective
+1.4 Generative AI Beyond Text 17
+simply rewards predictive accuracy on the training distribution (i.e.,
+generating plausible text from that distribution given the input), rather
+than the normative goals that humans may care about in deployed
+AI systems. A base model may therefore produce statements that are
+misleading, unsafe, or simply unhelpful, especially where the training
+data are of mixed quality. Post-training refers to the training steps that
+follow pre-training and modify the base model so that it performs well
+in real applications, such as chatbots like ChatGPT.
+A common first step in post-training is supervised fine-tuning, further
+training of the base model on curated prompt-response pairs in which
+roles are designated for users and for an “assistant” that the system
+learns to emulate. The model is trained to map an instruction to a highquality response written by humans, or generated by other language
+models and then checked for quality. This stage shapes model behavior
+to fit conversational conventions, such as following instructions and
+adopting a helpful tone. Most training protocols then further refine
+the system’s behavior using preference-based optimization, in which the
+model is trained on pairs or sets of responses ranked by human preference. One such method is reinforcement learning from human feedback
+or RLHF (Christiano et al., 2017). In RLHF, a separate reward model
+is first trained to predict which of two model responses human raters
+would prefer. The model is then adjusted, by trial and error, to produce
+responses that the reward model scores highly (hence reinforcement
+learning: behavior shaped by rewards for outcomes, not by labeled
+examples). Preference-based optimization methods like RLHF aim to
+align the model’s behavior with normative criteria such as helpfulness,
+harmlessness, and honesty (the “HHH” criteria, Askell et al., 2021).
+Post-training also often includes reinforcement learning on tasks whose
+answers can be checked automatically, such as mathematics, programming, or using computers; this additional step rewards correct solutions
+rather than agreement with human preferences (we return to this in
+Section 4.2).
+1.4 Generative AI Beyond Text
+The generative turn in AI is not limited to language. Generative models
+can also produce or modify images, audio, video, structured scientific
+objects such as molecules and proteins, and even sequences of actions
+18 1 The Generative Turn in AI
+for controlling robots. Many AI systems are now multimodal, able to
+handle more than one kind of data.
+Describing a model as “multimodal” can mean a few different things.
+The first concerns what goes in and what comes out. Some systems
+process non-text inputs and produce text, as in speech recognition and
+image captioning. Others process text inputs and produce images, video,
+or audio. Others still can process mixed inputs, such as a text prompt
+with an image, and produce either text (an answer to a question about
+the image) or a non-text output (an edited version of the image). Since
+later philosophical questions turn on which of these capacities a system
+has, it is helpful to keep this distinction between input and output
+modalities in mind.
+A second distinction concerns how systems represent non-text data
+internally. Written text is discrete: it can be broken into a sequence of
+tokens from a fixed vocabulary. Images and sounds, by contrast, are
+continuous and high-dimensional. A 512 × 512 color photograph, for
+example, is a grid of 786,432 correlated numbers, three numbers for
+red, green, and blue channels for each pixel. (Even if each whole pixel
+were treated as a discrete token, that low-resolution photograph would
+be encoded as a sequence of 262,144 tokens, nearly as many as it would
+take to encode the entire text of Moby-Dick!) These differences affect
+what should count as one “unit” of output, which built-in assumptions
+about the data (known as inductive biases) will help a model learn, and
+which training objectives will be stable and efficient. Some systems
+discretize images or audio, converting them into sequences of discrete
+tokens, which a model can process much as a language model processes
+text. Others compress the data into a continuous representation that
+is easier to model than the raw signal; the model generates in that
+compressed space, and a decoder turns its output back into pixels or
+a waveform. Continuous representations are often preferred when an
+efficient discretization of the input would lose detail that people can
+see or hear.
+A third distinction regards how outputs are generated. A language
+model, as we saw in Section 1.3, typically generates text autoregressively:
+given a sequence of tokens, it selects a likely next token, appends it to
+the sequence, and repeats. For images, audio, and video, a widely used
+alternative is diffusion (Ho, Jain, & Abbeel, 2020). Generation starts
+1.4 Generative AI Beyond Text 19
+from pure noise and repeatedly applies a learned denoising step until a
+coherent sample emerges (see the box below).<sup>3</sup>
+
+<br><span style="color:blue;">
+
+</span>
+</p><p style="padding-left:4em;">
+
+<sup>3</sup> How a model generates (by autoregression or diffusion) is a separate matter from its
+network architecture. Transformers do autoregression in language models, but they
+are also used for diffusion, in the “diffusion transformers” now behind many image
+and video generators. Knowing that a model is a transformer therefore does not tell
+us how it generates. Nor does knowing that a model uses diffusion tell us whether
+its denoising network is a transformer.
+
+<br><span style="color:blue;">
+モデルがどのように生成を行うか（自己回帰によるものか、拡散によるものか）は、そのネットワークアーキテクチャとは別の問題である。言語モデルにおいて、Transformerは自己回帰的な生成を行うが、画像や動画を生成する多くのモデルの基盤となっている「拡散Transformer（diffusion transformers）」のように、拡散モデルにおいてもTransformerが利用されている。したがって、あるモデルがTransformerであると分かったからといって、それがどのような仕組みで生成を行うのかを知ることはできない。同様に、あるモデルが拡散モデルであると分かったからといって、そのノイズ除去ネットワークにTransformerが使われているかどうかを知ることもできないのである。
+</span>
+</p><p>
+
+
+The last distinction concerns how multimodality is implemented
+at the system level. In modular systems, different modalities are handled by specialized components wired together. In natively multimodal
+systems, a single model is trained from the start to process several
+modalities directly, in one shared vector space. A native design promises
+closer integration across modalities, but these models are often harder
+to train and to update, since a change to the shared parameters can
+affect several modalities at once. Modular systems are easier to build
+and maintain, but information can get lost at the interface between
+two components. Many deployed AI systems, including chatbots like
+ChatGPT and robots, are assemblies of components rather than a single
+model. Vision-language models, which can receive both images and
+text as input and, like LLMs, generate text, often connect a separately
+trained image encoder to a language model through a learned interface.
+Likewise, models that can generate images from a text prompt typically use a text encoder separately trained to match images with their
+captions; this encoder can then convert text prompts into vectors used
+to steer the image generation process. Claims about what “the model”
+represents should therefore be interpreted relative to this division of
+labor.
+<br><span style="color:blue;">
+最後の区別は、システムレベルでマルチモーダリティがどのように実装されるかという点に関するものである。モジュール型システムでは、異なるモダリティが、相互に接続された専用のコンポーネントによって処理される。一方、ネイティブなマルチモーダルシステムでは、単一のモデルが、複数のモダリティを直接、かつ共通のベクトル空間内で処理できるように、最初から訓練される。ネイティブな設計は、モダリティ間のより緊密な統合を可能にするが、共有パラメータへの変更が複数のモダリティに同時に影響を及ぼし得るため、こうしたモデルは訓練や更新が困難になることが多い。モジュール型システムは構築や保守が容易だが、コンポーネント間のインターフェースにおいて情報が失われる可能性がある。ChatGPTのようなチャットボットやロボットを含む、実際に導入されている多くのAIシステムは、単一のモデルではなく、複数のコンポーネントを組み合わせたものとなっている。画像とテキストの両方を入力をとして受け取り、大規模言語モデル（LLM）と同様にテキストを生成する「視覚言語モデル」では、個別に訓練された画像エンコーダーが、学習済みのインターフェースを介して言語モデルに接続されることが多い。同様に、テキストプロンプトから画像を生成するモデルでも、通常、画像とキャプションを対応させるために個別に訓練されたテキストエンコーダーが用いられる。このエンコーダーは、テキストプロンプトをベクトルに変換し、そのベクトルが画像生成プロセスを制御するために利用される。したがって、「そのモデル」が何を表現しているのかという主張は、こうした役割分担を考慮した上で解釈されるべきである。
+</span>
+</p>
+
+<p>
+Diffusion Models <span style="color:blue;">拡散モデル</span>
+<br><br>
+The idea behind diffusion models is that learning to remove noise from a
+corrupted input is enough to learn to generate continuous data. Write
+𝑥0 for a training image, say a photograph of a dog. During training,
+random noise is added to this image in small steps, resulting in noisier
+and noisier versions \(𝑥_1, . . . , 𝑥_𝑇\) ; by the last step, almost nothing of the
+initial dog is left. A model is then trained to predict, from a noisy version
+\(𝑥_𝑡\), the clean image \(𝑥_0\) (or, equivalently, the added noise, which can then be subtracted). After training, the process is run backward: generation
+starts from random noise and applies the learned denoising operation
+repeatedly, until an intelligible image emerges from the noise. Diffusion
+models tend to be stable to train, since each training step involves a
+simple prediction problem. And since generation proceeds through many
+incremental steps, they are easy to condition. At each denoising step the
+model can be guided by additional information (such as a text prompt)
+toward the desired content.
+
+<br><span style="color:blue;">
+拡散モデルの背後にある考え方は、劣化した入力からノイズを取り除くことを学習すれば、連続的なデータを生成できるようになる、というものです。学習用画像を $x_0$（例えば、犬の写真）とします。学習の過程で、この画像にランダムなノイズが段階的に加えられていき、ノイズが徐々に増していく一連のデータ（$x_1, \dots, x_T$）が生成されます。最終段階では、元の犬の姿はほとんど残っていません。次に、ノイズが加わった状態のデータ（$x_t$）から、ノイズのない元の画像（$x_0$）を予測するようにモデルを学習させます（あるいは、加えられたノイズを予測し、それを差し引くことでも同様の結果が得られます）。学習が完了すると、このプロセスを逆方向に実行します。つまり、ランダムなノイズから生成を開始し、学習済みのノイズ除去操作を繰り返し適用することで、ノイズの中から意味のある画像が浮かび上がってくるようにするのです。拡散モデルは、各学習ステップが単純な予測問題であるため、学習が安定しやすいという特徴があります。また、生成プロセスが多くの段階的なステップを経て進むため、条件付け（制御）も容易です。各ノイズ除去ステップにおいて、モデルに追加情報（テキストプロンプトなど）を与えることで、望ましい内容の画像が生成されるよう誘導することができます。
+</span>
+</p>
+
+<h3>1.5 Summary <span style="color:blue;">まとめ</span></h3>
+
+<p>
+A model’s architecture, learning objective, and training data constrain
+what it can learn, but they do not tell us what it is capable of, as the
+successes and failures that often surprise the engineers who build these
+systems attest. In Section 2, we therefore turn from architecture to
+behavior: how to test these models across tasks, and how to distinguish
+memorization from generalization.
+
+<br><span style="color:blue;">
+モデルのアーキテクチャ、学習目的、そして学習データは、そのモデルが何を学習できるかを制約する。しかし、それらによってモデルの真の能力がすべて明らかになるわけではない。実際、こうしたシステムを構築するエンジニアでさえ、その成功や失敗に驚かされることがしばしばある。そこで第2節では、アーキテクチャから「振る舞い」へと焦点を移し、さまざまなタスクを通じてモデルをどのように評価すべきか、そして「単なる記憶」と「汎化」をどのように見分けるかについて論じる。
+</span>
+
+</p>
+    </body>
+</html>

@@ -1,0 +1,778 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        <meta charset="utf-8" />
+        <title>生成AI</title>
+        <style type="text/css">
+            p
+            {
+                padding-left: 2em;
+            }
+           .margin-abstract {
+               margin-left: 60px; /* 左マージンを広くする */
+               margin-right: 60px; /* 右マージンを広くする */
+           }
+        </style>
+    <style>
+        .styleRef { 
+            text-indent: -40px; /* 最初の行の字下げを逆方向に */
+            margin-left: 10px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+    <style>
+        .styleBullet { 
+            text-indent: -20px; /* 最初の行の字下げを逆方向に */
+            margin-left: 30px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+<style>
+.container {
+  display: flex;
+  flex-wrap: wrap;
+}
+.column {
+  flex: 0.50%; /* 幅を50%に設定して2列に */
+  box-sizing: border-box;
+  padding: 10px;
+}
+</style>
+
+    </head>
+    <body>
+        <h1><center>Generative Artificial Intelligence<br><span style="color:blue;">生成AI</span></center></h1>
+
+<strong>Raphaël Millière</strong><br>
+University of Oxford<br>
+<br>
+<strong>Cameron Buckner</strong><br>
+University of Florida
+
+<h2>2 Generation and Generalization<span style="color:blue;">生成と汎化</span></h2>
+
+<p>
+The generative AI systems described in Section 1 generate text, images,
+audio, and video. However, the ability to generate seemingly novel
+outputs does not by itself indicate an ability to generalize far beyond
+the training data. Flexible adaptation to unfamiliar environments and
+novel problems is characteristic of intelligence in humans and many
+other animals. We should therefore distinguish between the capacity
+to generate outputs that superficially resemble content produced by
+humans and the capacity to handle new situations with this kind of
+flexibility.
+
+<br><span style="color:blue;">
+第1節で述べた生成AIシステムは、テキスト、画像、音声、動画を生成する。しかし、一見すると斬新な出力を生成できるという能力は、それだけでは、学習データから大きく逸脱した範囲にまで汎化できる能力があることを示すものではない。未知の環境や新たな課題に対して柔軟に適応することは、人間や他の多くの動物が持つ知性の特徴である。したがって、人間が作り出すコンテンツと表面的には似ている出力を生成する能力と、新たな状況に対してそのような柔軟性をもって対処する能力とは、区別して考えるべきである。
+</span>
+</p><p>
+
+In machine learning, generalization is a model’s ability to perform
+well on new data after training on a particular set of examples. A spam
+filter trained on a thousand labeled emails generalizes if it correctly
+flags a spam email it has never seen before. One might think that
+generation entails generalization, since every output of a generative
+model is by definition a “new” sample. But seemingly novel outputs
+could in principle be regurgitated from the model’s training data, or
+merely recombine patterns found in those data, such that the model
+still fails on inputs that differ significantly from the data on which it
+was trained. In fact, it is helpful to think of generalization as a spectrum,
+with rote memorization at one end and the flexible generalization
+characteristic of human cognition at the other. In this section, we move
+along this spectrum, from memorization to increasingly demanding
+forms of generalization, and ask how far behavioral evidence alone can
+tell us where current models sit on it.
+
+<br><span style="color:blue;">
+機械学習において「汎化（generalization）」とは、特定のデータセットで学習したモデルが、未知のデータに対しても良好な性能を発揮する能力を指す。例えば、ラベル付きのメール1000通で学習したスパムフィルタが、それまで一度も目にしたことのないスパムメールを正しく識別できた場合、そのモデルは「汎化」していると言える。生成モデルが出力するものは定義上すべて「新しい」サンプルであるため、生成という行為には汎化が伴うと考える人もいるかもしれない。しかし、一見すると新規に見える出力であっても、実際には学習データがそのまま再現されたものに過ぎなかったり、学習データに含まれるパターンを単に再構成しただけであったりする可能性がある。そのため、学習データと大きく異なる入力に対しては、モデルがうまく機能しないという事態も起こり得る。実際、汎化を一つのスペクトル（連続体）として捉えると理解しやすい。その一端には「丸暗記」があり、もう一端には人間が持つような「柔軟な汎化」が存在する。本節では、このスペクトルに沿って、単なる暗記から、より高度で困難な汎化へと議論を進めていく。そして、行動上の証拠（モデルの振る舞い）だけを手がかりにして、現在のモデルがこのスペクトルのどこに位置しているのかを、どこまで明らかにできるのかを検討する。
+</span>
+</p><p>
+
+<h3>2.1 Rote Memorization <span style="color:blue;">丸暗記</span></h3>
+
+<p>
+At the bottom of the scale lies what we might call the “degree zero” of
+generalization: rote memorization, or table lookup. The paradigmatic
+example is the fictional machine from Block (1981), since known as the
+“Blockhead.” The Blockhead stores an exhaustive database of all possible
+intelligent conversational exchanges up to a certain length. Given a
+sentence, it finds the stored conversations that begin with it, picks one
+at random, and replies with that conversation’s second sentence; as the
+exchange continues, it narrows its search to the stored conversations
+that match everything said so far.
+
+<br><span style="color:blue;">
+この尺度の最下層には、いわば一般化の「零度」とでも呼ぶべきもの、すなわち丸暗記やテーブル参照（表引き）が存在する。その典型例として挙げられるのが、ブロック（Block, 1981）が提示した架空の機械であり、これは後に「ブロックヘッド（Blockhead）」の名で知られるようになった。この「ブロックヘッド」は、一定の長さまでの、あり得るあらゆる知的な会話のやり取りを網羅したデータベースを保持している。ある文が入力されると、それから始まる会話をデータベース内から探し出し、その中から一つをランダムに選んで、その会話の2番目の文を応答として返す。会話が続くにつれ、それまでになされたすべての発言と一致する会話だけを対象に、検索範囲を絞り込んでいくのである。
+</span>
+</p><p>
+
+Block argues that such a machine, however well it converses, would
+not be intelligent, and that all the intelligence it displays would be its
+programmers’. It would lack the rich internal information processing
+that underlies the generality and flexibility of cognition, since it could
+only compute basic lookup operations in an enormous but fixed table.
+The thought experiment provides a null hypothesis for contemporary
+generative AI, and particularly LLMs. When an LLM produces fluent text
+that appears to reflect intelligent capacities such as reasoning, creativity,
+or understanding, we can treat the worry that it is in fact an unintelligent, inefficient Blockhead (a giant lookup table that regurgitates
+samples from its training data) as the null hypothesis, and survey the
+empirical evidence that can be mustered to falsify that hypothesis.
+
+<br><span style="color:blue;">
+ブロックは、たとえどれほど巧みに会話できたとしても、そのような機械は知的とは言えず、それが示す知性はすべてプログラマーのものに過ぎないと論じている。この機械には、認知の汎用性や柔軟性の根底にあるような、豊かな内部情報処理が欠けている。なぜなら、それは膨大だが固定されたテーブルに対して、基本的な検索操作を行うことしかできないからである。この思考実験は、現代の生成AI、とりわけ大規模言語モデル（LLM）に関する「帰無仮説」を提供するものとなる。LLMが、推論や創造性、理解といった知的能力を反映しているかのように見える流暢なテキストを生成したとき、私たちは「実際には知性を欠いた非効率な『ブロックヘッド』（訓練データからのサンプルをそのまま吐き出すだけの巨大な検索テーブル）に過ぎないのではないか」という懸念を帰無仮説と見なすことができる。そして、その仮説を反証しうる経験的証拠を収集・検討していくのである。
+</span>
+</p><p>
+
+Of course, LLMs are not Blockheads in a literal sense; they contain
+no database of all possible conversations. They are, however, trained
+to predict the next token in a giant corpus of text and, in doing so,
+learn which sequences of words commonly follow others in that corpus.
+Critics have accordingly pointed to a functional similarity with a lookup
+table (Kambhampati, 2024). In its strongest form, this null hypothesis
+attributes the seemingly intelligent behavior of LLMs entirely to the
+humans who produced the training data they regurgitate, rather than
+to any competence of the model itself.<sup>4</sup>
+
+
+<br><span style="color:blue;">
+もちろん、LLMは文字通りの「頭の固い存在（ブロックヘッド）」ではない。あらゆる可能な会話を網羅したデータベースを保持しているわけではないからだ。しかし、LLMは膨大なテキストコーパスにおいて「次のトークン」を予測するように訓練されており、その過程で、コーパス内でどのような単語の並びが他の単語の後に続くのが一般的であるかを学習している。そのため、批判者たちは、LLMの機能が「ルックアップテーブル（参照表）」と類似していると指摘している（Kambhampati, 2024）。この「帰無仮説」の最も極端な解釈によれば、LLMに見られる一見知的な振る舞いは、モデル自身の能力によるものではなく、モデルが（学習データとして）再提示しているデータを作成した人間たちに、そのすべてが帰せられることになる。<sup>4</sup>
+</span>
+</p><p style="padding-left:4em;">
+
+<sup>4</sup> Bender, Gebru, McMillan-Major, and Shmitchell (2021) coined the influential
+metaphor of “stochastic parrots”, which is often read as implying that LLMs only
+reproduce memorized strings. This reading is arguably encouraged by the colloquial
+sense of “parroting”, but the authors frame their view as follows: “Contrary to how it
+may seem when we observe its output, [a language model] is a system for haphazardly
+stitching together sequences of linguistic forms it has observed in its vast training
+data, according to probabilistic information about how they combine, but without any reference to meaning: a stochastic parrot” (pp. 616–617). This does not entail
+that LLMs only regurgitate training samples verbatim, but only that they recombine
+patterns from their training data according to a learned probabilistic distribution.
+The actual import of this critique is that the outputs of LLMs sound plausible but are
+intrinsically meaningless and potentially misleading or biased. See Section 4.1.1 on
+meaning and reference in LLMs.
+
+<br><span style="color:blue;">
+Bender, Gebru, McMillan-Major, and Shmitchell (2021) は、「確率的オウム（stochastic parrots）」という影響力のある比喩を提唱した。これはしばしば、大規模言語モデル（LLM）が単に記憶した文字列を再現しているに過ぎない、という意味に解釈されることがある。こうした解釈は、「オウムのように繰り返す（parroting）」という日常的な言葉の響きによって助長されている側面があるかもしれないが、著者ら自身は次のように述べている。「出力だけを見ればそう思えるかもしれないが、（言語モデルとは）膨大な学習データの中で観察された言語形式の連なりを、それらがどのように組み合わさるかという確率的な情報に基づいて、意味への言及を一切伴うことなく、でたらめに継ぎ合わせるシステムである。つまり、『確率的オウム』なのだ」（616–617頁）。これは、LLMが学習データをそのまま丸暗記して吐き出しているという意味ではなく、学習データに含まれるパターンを、学習済みの確率分布に従って再構成しているということを指している。この批判の真の要点は、LLMの出力はもっともらしく聞こえるものの、本質的には無意味であり、誤解を招いたり、偏見を含んでいたりする可能性があるという点にある。LLMにおける「意味」や「指示（reference）」に関する議論については、4.1.1節を参照のこと。
+</span>
+</p><p>
+
+LLMs do memorize an enormous number of sequences from their
+training data, and larger models memorize more (Carlini et al., 2023).
+Not all memorization is equally concerning, however; for example,
+recalling widely known information is often useful and appropriate.
+Zhang et al. (2023) define counterfactual memorization as how much a
+model’s prediction on a particular text would change if that text were
+excluded from training. For example, the sentence “Paris is the capital
+of France” occurs across many documents, so removing only a single
+instance of it would have little to no effect on the model’s predictions
+about “Paris is the capital of __”. A specific person’s phone number,
+by contrast, might only occur once in the training data. As one would
+expect, counterfactual memorization falls as the number of duplicates
+in the training data rises (Zhang et al., 2023), whereas other metrics
+based on verbatim regurgitation rise with duplication (Carlini et al.,
+2023). This is a useful distinction to quantify the memorization of
+rare sequences, the kind that raises privacy concerns and sharpens the
+question of what language models “know” as opposed to what they
+literally memorize.
+
+<br><span style="color:blue;">
+大規模言語モデル（LLM）は、学習データに含まれる膨大な数のシーケンスを記憶しており、モデルが大規模になるほど、より多くの情報を記憶するようになる（Carlini et al., 2023）。しかし、すべての記憶が等しく懸念されるわけではない。例えば、広く知られている情報を想起することは、多くの場合、有用かつ適切なことである。Zhangら（2023）は、「反事実的記憶（counterfactual memorization）」という概念を、あるテキストを学習データから除外した場合に、そのテキストに対するモデルの予測がどの程度変化するか、と定義している。例えば、「パリはフランスの首都である」という文は多くの文書に現れるため、そのうちの1つを除去したとしても、「パリは……の首都である」といった予測に対するモデルの出力には、ほとんど、あるいは全く影響がない。対照的に、特定の個人の電話番号などは、学習データ中に一度し​​か現れない可能性がある。予想される通り、学習データ内での重複回数が増えるほど反事実的記憶の度合いは低下する（Zhang et al., 2023）。一方で、逐語的な再現（verbatim regurgitation）に基づく他の指標は、重複が増えるにつれて上昇する（Carlini et al., 2023）。この区別は、稀なシーケンスの記憶を定量化する上で有用である。こうした記憶はプライバシー上の懸念を引き起こすものであり、「言語モデルが単に情報を逐語的に記憶していること」と「言語モデルが実際に『知っている』こと」との違いを浮き彫りにするものである。
+</span>
+</p><p>
+
+Generative models, particularly those with very many trainable parameters, do end up memorizing a nontrivial amount of their training
+data. To an extent this is expected and useful. Language and code contain many formulaic or statistically frequent sequences that are often
+repeated (many of which occur in this very Element!) and it is also
+useful for a language model to be able to retrieve as much factual knowledge as possible on various topics. Consistent with this, LLMs appear to
+rely on memorization selectively: heavily for knowledge-intensive tasks
+such as factual question answering, and much less for mathematical
+reasoning or translation (X. Wang et al., 2025).
+
+<br><span style="color:blue;">
+生成モデル、とりわけ非常に多数の学習可能パラメータを持つモデルは、学習データのかなりの部分を記憶してしまう。ある程度、これは想定内であり、かつ有用なことでもある。言語やコードには、定型的な、あるいは統計的に頻度の高いシーケンスが数多く含まれており、それらは繰り返し現れるものである（本稿自体にも、そうした例がいくつも含まれている！）。また、言語モデルがさまざまなトピックに関する事実知識を可能な限り多く取り出せることは、有益でもある。こうした点と整合するように、大規模言語モデル（LLM）は記憶を「選択的」に利用しているようである。すなわち、事実に関する質問への回答といった知識集約的なタスクでは記憶に大きく依存する一方、数学的な推論や翻訳といったタスクでは、記憶への依存度ははるかに低い（X. Wang et al., 2025）。
+</span>
+</p>
+
+<h3>2.2 Local Generalization <span style="color:blue;">局所的汎化</span></h3>
+
+<p>
+The first step beyond memorization is the ability to handle new inputs
+drawn from the same statistical distribution as the training data. This is the standard regime of machine learning evaluation, in which we ask
+whether the model can apply what it learned to new but similar inputs.
+Following Chollet (2019), we call this local generalization.
+It is useful to view machine learning as learning a function from data.
+As we saw in Section 1, a neural network has adjustable parameters
+that are updated during training. Together they define the function the
+model computes. As the model is shown training examples, it tunes its
+parameters so that the function’s output gets closer to the outcomes
+specified by the learning objective (in the case of LLM pre-training,
+that objective is next-token prediction). As such, we can see the goal of
+model training as learning a function that fits the training examples yet
+also generalizes to unseen data.
+
+<br><span style="color:blue;">
+単なる記憶の先にある最初のステップは、訓練データと同じ統計的分布から得られる新しい入力に対処する能力です。これは機械学習の評価における標準的な枠組みであり、モデルが学習した内容を、新しいが類似した入力に対して適用できるかどうかを問うものです。Chollet (2019) に倣い、これを「局所的汎化（local generalization）」と呼びます。
+機械学習を「データから関数を学習すること」と捉えると理解しやすくなります。第1節で見たように、ニューラルネットワークには訓練中に更新される調整可能なパラメータが存在し、それらが組み合わさることで、モデルが計算する関数が定義されます。モデルは訓練例を提示されるたびに、関数の出力が学習目的によって指定された結果（LLMの事前学習の場合、その目的は「次のトークンを予測すること」です）に近づくよう、パラメータを調整していきます。したがって、モデル学習の目標とは、訓練例に適合しつつ、未知のデータに対しても汎化できるような関数を学習することであると言えます。
+</span>
+</p><p>
+
+Figure 5 illustrates this for a toy regression task, in which the model
+must learn a function \(𝑦 = 𝑓 (𝑥)\) mapping each input \(𝑥\) to an output
+\(𝑦\). The dashed line represents the true function from which the data
+points (dots) included in the training data were sampled, and which
+the model should learn to approximate. A model that simply memorizes
+the training data like a lookup table would learn a step-like function:
+for any input, it would return the value stored for the nearest training
+point without tracking the underlying trend (Figure 5a). A successful
+model, by contrast, learns to fit a smooth curve that captures that trend
+beyond the individual training points, which is why machine learning
+is often characterized as “curve fitting.”
+
+<br><span style="color:blue;">
+図5は、回帰のトイタスク（簡易的な回帰課題）を用いてこのことを示している。このタスクでは、モデルは各入力 \(x\) を出力 \(y\) に対応させる関数 \(y = f(x)\) を学習しなければならない。破線は、学習データに含まれるデータ点（点）がサンプリングされた真の関数を表しており、モデルはこの関数を近似できるように学習する必要がある。学習データを単なる参照テーブルのように記憶してしまうモデルは、階段状の関数を学習することになる。つまり、どのような入力に対しても、背後にある傾向を捉えるのではなく、最も近い学習データ点に対応する値を返すだけである（図5a）。これに対し、適切に学習できたモデルは、個々の学習データ点の枠を超えて、データ全体の傾向を捉えた滑らかな曲線を当てはめるようになる。こうした理由から、機械学習はしばしば「曲線当てはめ（カーブフィッティング）」と表現される。
+</span>
+</p><p>
+
+Figure 5. What do models learn? Three models fitted to the same four training
+points (dots) sampled from the true function (dashed). (a) A lookup table returns,
+for any input, the value stored for the nearest training point, and so is wrong both
+between and beyond the points. (b) A smooth fit roughly matches the true
+function within the shaded training range, but fails when it has to extrapolate
+beyond it. (c) An ideal model recovers the true underlying function, such that its
+curve coincides with the dashed line even beyond the training range.
+
+<br><span style="color:blue;">
+図5. モデルは何を学習するのか？ 真の関数（破線）からサンプリングされた4つの学習データ点（点）に対して、3つのモデルを適合させた例。(a) ルックアップテーブルは、任意の入力に対して、最も近い学習データ点に保存されている値を返す。そのため、データ点の間や、データ点の範囲外では誤った値となる。(b) 滑らかな適合モデルは、網掛けで示された学習範囲内では真の関数とおおむね一致するが、その範囲外を外挿（予測）しなければならない場合にはうまくいかない。(c) 理想的なモデルは、真の関数を復元する。つまり、学習範囲外であっても、その曲線は真の関数（破線）と一致する。
+</span>
+</p><p>
+
+
+Local generalization occurs when a model fits a curve that approximates the data-generating function within the range of inputs covered
+by the training data (the shaded training range in the figure). It can
+then make sensible predictions for new inputs between known data
+points (Figure 5b). The figure is a toy example: in real-world models,
+the curve need not pass exactly through every training data point, and
+inputs have many dimensions rather than one. The general idea is that
+the learned function varies smoothly enough that nearby inputs yield
+nearby outputs. This is what we call interpolation: estimating a value
+that falls within the boundaries of a set of known data points. Extrapolation, by contrast, involves estimating values outside those boundaries.
+This distinction can be defined more precisely using the geometric concept of a convex hull, which refers to the smallest convex region that
+includes all the data points. In the one-dimensional case of Figure 5 this
+region is the interval shaded in gray. For inputs with two dimensions, one can imagine the convex hull as the shape formed by stretching a
+rubber band around pegs corresponding to the outermost data points.
+Predictions for inputs within this boundary can be made through interpolation, while inputs outside it force the model to extrapolate. A
+model that has recovered the true underlying function of the data can
+extrapolate successfully (Figure 5c), but a model can also appear competent for inputs that fall within the range of its training data (where it
+is interpolating) yet fail when it has to extrapolate beyond it.
+
+<br><span style="color:blue;">
+局所的な汎化（local generalization）とは、モデルが、学習データによってカバーされる入力範囲（図中の影が付けられた学習範囲）内において、データ生成関数を近似するような曲線を適合させる際に生じる現象である。この場合、モデルは既知のデータ点とデータ点の間に位置する新たな入力に対しても、妥当な予測を行うことができる（図5b）。この図は単純化した例であり、現実のモデルでは、曲線がすべての学習データ点を正確に通る必要はなく、入力も1次元ではなく多次元であることが一般的である。基本的な考え方は、学習された関数が十分に滑らかに変化するため、近い入力に対しては近い出力が得られる、というものである。これを「補間（interpolation）」と呼ぶ。補間とは、既知のデータ点の集合が定める境界の内部にある値を推定することである。対照的に「外挿（extrapolation）」とは、それらの境界の外側にある値を推定することを指す。この区別は、「凸包（convex hull）」という幾何学的な概念を用いることで、より厳密に定義できる。凸包とは、すべてのデータ点を含む最小の凸領域のことである。図5のような1次元の場合、この領域は灰色で示された区間となる。2次元の入力であれば、凸包は、最も外側にあるデータ点に対応する杭（ペグ）の周囲に輪ゴムをかけたときに形成される形状としてイメージできる。この境界の内部にある入力に対する予測は補間によって行われるが、境界の外側にある入力に対しては、モデルは外挿を行うことになる。データ背後にある真の関数を捉えられたモデルであれば、外挿も適切に行うことができる（図5c）。しかし、学習データの範囲内（つまり補間を行っている領域）では有能に見えるモデルであっても、その範囲を超えて外挿が必要になると、予測に失敗してしまうこともある。
+</span>
+</p><p>
+
+The curve-fitting analogy extends to generative models of text or
+images. Instead of learning a function that maps an input to a single
+output, these models learn the probability distribution of the training
+data, and they generate new, plausible examples by sampling from that
+learned distribution. For example, given a sequence of text, a language
+model outputs a probability distribution over the next token, from
+which we then sample the token that is actually generated. Writing
+down a distribution over high-resolution images, by contrast, would
+be intractable. Diffusion-based image generation models, for example,
+learn a procedure (iteratively removing noise from a random image) that approximately draws one sample from the distribution of images
+matching the text prompt.
+
+<br><span style="color:blue;">
+「カーブフィッティング（曲線当てはめ）」というアナロジーは、テキストや画像を生成するモデルにも当てはまります。こうしたモデルは、入力を単一の出力へと写像する関数を学習するのではなく、学習データの確率分布を学習します。そして、その学習済みの分布からサンプリングを行うことで、もっともらしい新たなデータを生成するのです。例えば言語モデルの場合、あるテキストの並びが与えられると、次に続くトークンに関する確率分布を出力し、その分布から実際に生成されるトークンをサンプリングします。一方、高解像度画像に関する確率分布を（数式などで）明示的に記述することは、現実的には不可能です。しかし、拡散モデル（ディフュージョンモデル）のような画像生成モデルであれば、ランダムな画像から繰り返しノイズを取り除いていくという手順を学習することで、テキストプロンプトに合致する画像分布から、近似的に一つのサンプルを生成することが可能になります。
+</span>
+</p><p>
+
+In actual generative models, interpolation happens within a highdimensional representation space (also called a latent space) that the
+model builds internally, which can be conceived roughly as an abstract
+map of the categories learned during training. In an image model’s representation space, there might be a region for “horse” and another for
+“cow.” The model could then generate a horse-cow hybrid by interpolating between the two, even if it has never seen one (Figure 6b). Likewise,
+a language model trained on legal documents and fantasy fiction could
+produce a credible contract for the acquisition of a dragon’s lair by
+using internal representations that blend the statistical patterns of legal
+contracts with those of texts about dragons and lairs. These outputs
+would be novel, in the literal sense that no such text appears anywhere
+in the training data; yet they would remain closely tied to patterns
+from the training distribution, which is what makes them reachable by
+interpolation.
+
+<br><span style="color:blue;">
+実際の生成モデルにおいて、補間（interpolation）は、モデルが内部的に構築する高次元の表現空間（潜在空間とも呼ばれる）内で行われます。これは、学習を通じて獲得された各カテゴリを配置した、抽象的な「地図」のようなものと捉えることができます。例えば、画像生成モデルの表現空間には「馬」に対応する領域と「牛」に対応する領域が存在し得ます。この場合、モデルはたとえ「馬と牛のハイブリッド」を一度も見たことがなくても、それら二つの領域の間を補間することで、そのような存在を生成することが可能です（図6b）。同様に、法律文書とファンタジー小説で学習した言語モデルであれば、法律契約の統計的パターンと、ドラゴンやその住処（巣）に関するテキストのパターンを内部表現上で融合させることで、ドラゴンの住処の取得に関する、もっともらしい契約書を作成できるでしょう。こうした出力は、学習データ内のどこにも存在しないという文字通りの意味で「新規」なものですが、同時に学習データの分布が持つパターンと密接に結びついています。だからこそ、補間という手法を通じて生成することが可能なのです。
+</span>
+</p><p>
+
+A prominent deflationary view holds that the apparent creativity, flexibility, and systematicity of generative models, including their success
+on complex reasoning tasks, can be explained (away) by this kind of interpolative pattern matching. On this view, generative models are curve
+fitters that learn a high-dimensional surface spanning a vast corpus, and
+generation amounts to following local statistical regularities on that surface. Outputs can be novel, but their novelty arises from interpolating
+between known patterns rather than from extrapolating in more principled ways, such as by applying abstract rules. Generative models, on
+this account, are not literal lookup tables but “interpolative databases”
+(Patel, 2024) that work through “approximate retrieval” (Kambhampati,
+2024). The view explains why these models need such vast quantities
+of training data to produce interesting and useful outputs, since additional data points straightforwardly improve the curve fit within the
+training range. As we shall see, it is also consistent with many observed
+failures of generative models on inputs far outside the distribution of
+their training data, that is, on tasks that require extrapolation.
+
+<br><span style="color:blue;">
+生成モデルに見られる創造性、柔軟性、体系性――複雑な推論タスクにおける成功を含む――は、一種の「補間的なパターンマッチング」によって説明できる（あるいは、それによって説明し尽くせる）とする、有力な「縮小論的（デフレイショナリー）」な見解がある。この見解によれば、生成モデルとは、膨大なコーパスを網羅する高次元の曲面を学習する「曲線あてはめ（カーブフィッティング）」装置であり、生成という行為は、その曲面上の局所的な統計的規則性に沿って進むことに相当する。出力が斬新なものになり得るとしても、その斬新さは、抽象的な規則の適用といった、より原理的な手法による「外挿（エクストラポレーション）」から生じるのではなく、既知のパターン間を「補間」することから生じているのである。この考え方に従えば、生成モデルは単なる検索テーブルではなく、「補間的データベース」（Patel, 2024）であり、「近似的検索」（Kambhampati, 2024）を通じて機能するものと言える。この見解は、生成モデルが興味深く有用な出力を生成するために、なぜこれほど膨大な量の学習データを必要とするのかを説明できる。なぜなら、学習データが増えれば増えるほど、学習範囲内における曲線あてはめの精度が直接的に向上するからである。また、後述するように、この見解は、学習データの分布から大きく外れた入力に対して生成モデルがしばしば失敗する――すなわち、外挿を必要とするタスクにおいて機能しない――という事実とも整合している。
+</span>
+</p><p>
+
+In practice, however, the distinction between interpolative and extrapolative regimes becomes contentious for large generative models.
+The intuitive picture of interpolation, where a new input falls within a boundary “stretched around” the training data, works in low dimensions but breaks down in the high-dimensional spaces in which modern
+models operate, because of the “curse of dimensionality.” As the number of dimensions grows, the volume of the space grows exponentially
+and data points become extremely sparse in that space, so that even a
+large dataset represents a tiny sample of it. This means that for highdimensional datasets, a new data point is very likely to lie outside the
+convex hull of the training data (Balestriero, Pesenti, & LeCun, 2021).
+
+<br><span style="color:blue;">
+しかし実際には、大規模な生成モデルにおいて、「補間（interpolation）」と「外挿（extrapolation）」の領域を区別することは議論の的となる。
+補間に関する直感的なイメージ――すなわち、新しい入力データが、学習データの周囲に「張り巡らされた」境界の内部に収まるという考え方――は、低次元空間では妥当だが、現代のモデルが扱うような高次元空間では、「次元の呪い」によって成立しなくなる。次元数が増加するにつれて空間の体積は指数関数的に増大し、その空間内でのデータ点は極めて疎（まばら）になるため、たとえ大規模なデータセットであっても、それは空間全体から見ればごく一部の標本に過ぎなくなる。つまり、高次元のデータセットにおいては、新しいデータ点が学習データの「凸包（convex hull）」の外側に位置する可能性が非常に高いということである（Balestriero, Pesenti, & LeCun, 2021）。
+</span>
+</p><p>
+
+
+Figure 6. Interpolation on a learned data manifold. (a) A simplified
+three-dimensional view of pixel space (which is actually very high-dimensional).
+According to the manifold hypothesis, natural images in that space tend to lie on a
+lower-dimensional manifold, here represented as a curved sheet. The straight line
+from the horse to the cow (dashed, with hairlines marking its height above the
+sheet) crosses the valley through pixel space outside the manifold; its midpoint
+maps onto a pixel-by-pixel average of the two images that does not correspond to
+a meaningful category. By contrast, the path along the data manifold (solid line)
+passes through a semantically meaningful horse-cow hybrid. (b) Flattened out, the
+sheet is the model’s latent space: there the same path along the manifold is a
+straight line and the hybrid lies between the horse and the cow. The hybrid falls
+outside the segment joining the two images in pixel space (extrapolation, by the
+convex-hull definition) but between them along the manifold, which the model’s
+latent space tracks (interpolation).
+
+
+<br><span style="color:blue;">
+図6. 学習されたデータ多様体上での補間。(a) 画素空間（実際には非常に高次元である）を3次元で簡略化して示した図。多様体仮説によれば、この空間内の自然画像は、より低次元の多様体（ここでは曲面として表現されている）上に分布する傾向がある。馬から牛へと向かう直線（破線。曲面からの高さを細い線で示している）は、多様体の外側にある画素空間の「谷」を横切ってしまう。この直線の中心点は、2つの画像を画素ごとに平均したものに対応するが、それは何らかの有意義なカテゴリを表すものではない。対照的に、データ多様体に沿った経路（実線）は、意味的に意味のある「馬と牛のハイブリッド」を通る。(b) この曲面を平坦に展開したものが、モデルの潜在空間である。潜在空間上では、多様体に沿った同じ経路が直線となり、ハイブリッドは馬と牛の間に位置する。このハイブリッドは、画素空間において2つの画像を結ぶ線分の外側に位置する（凸包の定義に基づけば「外挿」にあたる）が、多様体に沿って見れば2つの画像の間に位置している。モデルの潜在空間は、この多様体に沿った経路を捉えており、これを「補間」と呼ぶ。
+</span>
+</p><p>
+
+On the strict geometric definition, then, generative models would almost
+always be extrapolating, even on inputs that seem familiar.
+One way to redeem the intuitive notion of interpolation is to appeal
+to the manifold hypothesis (see the box below). Although the space in
+which raw data are recorded (such as pixel values for images) has a very
+large number of dimensions, the data itself tends to be concentrated on
+a much lower-dimensional surface within that space. Successful models
+appear to learn that low-dimensional surface. Local generalization can
+thus be reframed as interpolation on learned low-dimensional manifolds.
+Projected onto these manifolds, most test samples (new inputs on which
+the model is evaluated) may fall within the convex hull of the training
+data, so that the model interpolates even in cases that are extrapolation
+in the original high-dimensional space (Bonnasse-Gahot, 2022). This
+may resolve the apparent tension with the curse of dimensionality.
+Generative models do technically extrapolate in the raw input space,
+but they may nonetheless interpolate within the learned representations
+that capture the data’s structure.
+
+<br><span style="color:blue;">
+厳密な幾何学的定義に基づけば、生成モデルは、たとえ見慣れたように見える入力に対してであっても、ほとんどの場合において「外挿」を行っていることになる。こうした状況下で、「補間」という直感的な概念を救い出す一つの方法は、「多様体仮説」（下の囲み記事を参照）に依拠することである。生データが記録される空間（画像における画素値など）は非常に高い次元を持つが、データそのものは、その空間内の、より低次元の曲面上に集中している傾向がある。優れたモデルは、この低次元の曲面を学習していると考えられる。したがって、局所的な汎化とは、学習された低次元多様体上における「補間」として捉え直すことができる。これらの多様体上に投影してみると、ほとんどのテストサンプル（モデルの評価に用いられる新しい入力）は、訓練データの「凸包」の内部に収まる可能性がある。つまり、元の高次元空間では「外挿」にあたるようなケースであっても、モデルの内部では「補間」が行われているということになる（Bonnasse-Gahot, 2022）。これは、「次元の呪い」との間に生じる見かけ上の矛盾を解消してくれるかもしれない。生成モデルは、生データの入力空間という観点から見れば厳密には「外挿」を行っているが、データの構造を捉えた学習済みの表現空間内においては、「補間」を行っている可能性があるのだ。
+</span>
+</p><p>
+
+The Manifold Hypothesis
+A 256 × 256 color image is a point in a space with 256·256·3 ≈ 200,000
+coordinates, one per pixel color channel. If one were to sample pixel
+values at random in that space, the result would almost certainly look
+like noise rather than a meaningful image.
+The manifold hypothesis is the idea that real-world data lies on, or very
+near, a much lower-dimensional curved surface within the input space,
+called a manifold. A manifold is a space that locally looks like ordinary
+Euclidean space. For example, the Earth is spherical but it looks like a
+flat plane from our perspective.
+2.3 Broad Generalization 29
+Studies in machine learning have found that input data, as well as the
+activations in the intermediate layers of artificial neural networks, occupy
+far fewer dimensions than the spaces in which they are represented
+(Ansuini, Laio, Macke, & Zoccolan, 2019; Bonnasse-Gahot, 2022). The
+number of underlying degrees of freedom that control such data is its
+intrinsic dimensionality. Take photographs for example. Plausible degrees
+of freedom might include which subject is shown, its pose, the lighting,
+the viewpoint, the background, etc. If you steered a photograph along
+one of these dimensions smoothly, the resulting image would tend to
+change in a meaningful way (e.g., with the subject rotating their head)
+rather than degenerating into noise.
+Many successful models can be understood as learning a coordinate
+system for (an approximation to) this manifold: a latent space in which
+moving a short distance corresponds to a small change in the output that
+still makes sense (e.g., turning a face slightly to the left).
+2.3 Broad Generalization
+Local generalization is the capacity to handle new inputs that resemble
+training examples. Broad generalization, by contrast, is the capacity to
+handle new inputs that differ from those examples in significant ways,
+such that success requires more than just blending or recombining familiar patterns (cf. Chollet, 2019). This might involve, for example, applying
+a learned rule in a new context (e.g., adding numbers in base 9 after
+learning arithmetic in base 10), or solving a problem whose structure is
+unlike anything seen during training. The distinction between local and
+broad generalization corresponds roughly to that between interpolation
+and extrapolation. As we have seen in the previous section, if the manifold hypothesis is right, this distinction survives in high-dimensional
+spaces, since on a learned manifold most new inputs may fall within the
+convex hull of the training data. This is a binary distinction: even on the
+manifold, any input falls either inside or outside the hull. This fails to
+capture the fact that an input inside the hull can still be far from every
+training example, and one just outside it can lie near a dense cluster of
+training examples. If generalization is a spectrum, it is helpful to think
+about how far a new input lies from the training data.
+30 2 Generation and Generalization
+In practice, generative models tend to perform more reliably when
+a test input is close to several training examples in the learned representation space, where they can match and blend known patterns (i.e.,
+interpolate in a loose sense). Their performance tends to get worse as
+the distance from the training examples increases and more extrapolation is required. This would explain why models can handle some
+inputs that seem novel (those that happen to be close to the training
+distribution in latent space), but fail on simple variations that are too
+far from it.
+We can elucidate this notion of distance in the language of probability distributions. The training data can be thought of as drawn from
+a distribution 𝑃train and the test data (the new inputs on which we
+evaluate the model) from a distribution 𝑃test. In the standard evaluation
+setting, training and test examples are assumed to be independent and
+identically distributed (i.i.d.). “Independent” means that drawing one example does not affect which others are drawn; “identically distributed”
+means, formally, that 𝑃train = 𝑃test. The test set is simply a different
+sample drawn from the same population that the model has not seen
+during training. If a model performs well on it, we can presume that it
+has learned the underlying patterns of that distribution, as opposed to
+overfitting the training data (i.e., fitting the idiosyncrasies of the specific
+examples it was trained on). The hardest forms of generalization arise
+when the test scenarios differ systematically from the training environment. This is called a distributional shift, where 𝑃train ≠ 𝑃test. The
+nature and magnitude of the distributional shift between training and
+testing determine the significance and difficulty of the generalization
+challenge.
+Figure 7 gives an intuitive example of the distinction. A text-to-image
+model correctly generated an image for the prompt “A pelican riding a
+bicycle” (Figure 7a). This is arguably a form of local generalization: the
+training data may not contain images of this particular combination, but
+it does contain many images of (mostly human) agents riding bicycles.
+In our test, however, the model failed on the inverted prompt “A bicycle
+riding a pelican,” defaulting to the same common arrangement of an
+agent riding a vehicle (Figure 7b). The seven-year-old child of one of
+the authors, in contrast, drew the absurd scene without difficulty when
+given the same prompt (Figure 7c). In other words, the model seems
+to have latched onto a strong statistical correlation in its training data
+2.3 Broad Generalization 31
+(a) “A pelican riding a
+bicycle”
+(AI generated)
+(b) “A bicycle riding a
+pelican”
+(AI generated)
+(c) “A bicycle riding a
+pelican”
+(generated by a
+seven-year-old human)
+Figure 7. The limits of local generalization. Outputs of OpenAI’s text-to-image
+model gpt-image-1, tested in 2025, for the prompt “A pelican riding a bicycle” (a)
+and “A bicycle riding a pelican” (b). A seven-year-old child made a conceptually
+correct drawing for the inverted prompt on the first try (c).
+(agents ride vehicles, not the other way around), without learning the
+riding relation in a form abstract enough to extrapolate to inputs that
+violate the pattern. These are out-of-distribution inputs, that is, inputs
+subject to the kind of distributional shift just described.
+2.3.1 Methodological Challenges with Behavioral Evaluation
+Whether a model will generalize out-of-distribution is largely an empirical question that can only be settled after training, by testing how
+models perform on challenging tasks. Behavioral evaluation has a long
+history in AI. The Turing test, for example, purports to evaluate whether
+a system is intelligent through conversation alone, without access to its
+internal workings. Today researchers typically assess AI systems with
+benchmarks, standardized tests designed to measure specific capabilities
+and to allow quantitative comparison across systems and over time.
+When a model performs well on a benchmark designed to assess
+some capacity 𝜙, we might be tempted to conclude that it straightforwardly possesses 𝜙. In fact, several factors can defeat that inference.
+First, LLMs are trained on internet-scale datasets that may well include
+benchmark items, their solutions, or closely related material. This leakage of test data into training data, by chance or by design, is known
+as contamination. Contamination allows models to achieve high scores
+32 2 Generation and Generalization
+through memorization or shallow interpolation, rather than by exercising the capacity the benchmark was designed to measure. This can be
+hard to avoid since simple variations of test items, such as paraphrases,
+can evade detection methods based on string matching (S. Yang, Chiang,
+Zheng, Gonzalez, & Stoica, 2023). GPT-4’s training data, for example,
+appears to have been contaminated with solutions from the competitive
+programming platform Codeforces, and the model performed considerably worse on problems released after its training cutoff (the date
+after which no new data entered its training set) than on earlier ones
+(Roberts, Thakur, Herlihy, White, & Dooley, 2024).
+Second, competition on leaderboards incentivizes researchers to
+optimize models for benchmark scores rather than for the capacities the
+benchmarks are meant to measure. This is an instance of Goodhart’s
+law: once a measure becomes a target, it ceases to be a good measure
+(Goodhart, 1984). This kind of “gaming” can result in models that
+excel on a benchmark, yet lack the capacity it was designed to assess.
+Third, even without contamination or explicit optimization, models
+may achieve good performance by exploiting superficial regularities
+in the data. For example, natural language inference benchmarks are
+designed to evaluate a model’s ability to determine whether a premise
+entails, contradicts, or is neutral with respect to a hypothesis sentence.
+McCoy, Pavlick, and Linzen (2019) found that models’ high scores on
+these benchmarks could be driven by shallow heuristics, such as relying
+on high lexical overlap between the premise and the hypothesis. On
+a modified benchmark that controls for these shortcuts, the models’
+performance plummeted, revealing that they were effectively “right for
+the wrong reasons.”
+This relates to the familiar distinction in cognitive science between
+performance and competence (Chomsky, 1965). Performance refers to
+behavior on a specific task, while competence refers to the underlying
+capacity that produces this behavior. The two can come apart in either
+direction. As we have just seen, a system may succeed on a task for
+the wrong reasons, without having the competence that the task was
+designed to assess. In human psychology, the distinction also cuts the
+other way. Performance failures are routinely discounted as evidence of
+lacking competence when they can be attributed to interfering factors:
+limits on working memory, attention, or motivation, or task demands
+unrelated to the target capacity. This double dissociation comes with a
+2.3 Broad Generalization 33
+few caveats. First, some cognitive scientists question whether there is an
+absolute gap between performance and competence (Tomasello, 2003).
+Second, hypotheses about performance limitations need independent
+empirical support, lest they be invoked ad hoc to preserve a theory in
+the face of disconfirmation (Theakston, Lieven, Pine, & Rowland, 2001).
+With that proviso, the dissociation between performance and competence can be applied to AI systems in both directions (Millière &
+Rathkopf, 2026). Just as we should discount successes that stem from
+contamination or shortcuts, we should not conclude from failures alone
+that a model lacks a capacity. Some performance errors can be due to
+artifacts of the evaluation method (Firestone, 2020). For example, Hu
+and Frank (2024) show that the format of an evaluation (e.g., whether
+the model has to produce an answer or choose among options) can
+lower measured performance independently of the capacity being assessed, especially in smaller models. In such cases, minor adjustments
+to the evaluation setting can bring out the missing performance, which
+suggests that the capacity was present but masked by the demands of
+the task.
+Behavioral evidence, then, is generally defeasible: performance on
+benchmarks, successful or not, underdetermines conclusions about competence. The problem is acute for claims of broad generalization in large
+generative models, which are trained on internet-scale datasets (in the
+case of LLMs, trillions of words). It is difficult to find a task guaranteed
+to be out of distribution for a model that may have encountered virtually
+every topic, problem, and question format during training. When such
+a model performs well on a new task, is that really evidence of broad
+generalization or just local generalization within an all-encompassing
+training distribution? What looks like flexible problem solving might be
+the recognition of a familiar problem in a new guise.
+Researchers have two strategies for addressing this problem. The
+first is to design “counterfactual” tasks that resemble common tasks but
+introduce new variations the model is unlikely to have encountered in its
+training data. The second is to train models from scratch on controlled
+datasets, with a deliberate distributional shift between training and test
+data. Both aim to create conditions in which success cannot easily be
+attributed to memorization, contamination, or shortcuts, and failure
+is more likely to be due to a real limitation than to an auxiliary task
+demand.
+34 2 Generation and Generalization
+2.3.2 Generalization to Counterfactual Tasks
+The most straightforward way to test for broad generalization in trained
+models, such as LLMs, is to evaluate them on counterfactual tasks. This
+involves taking a standard task on which models perform well and
+varying it in one of two ways: (1) a structurally similar but superficially
+different variation that the same general procedure could solve, or (2)
+a superficially similar but structurally different variation that requires
+a different procedure. Either variation should leave humans who can
+solve the original task largely unaffected, and a model capable of broad
+generalization should likewise be able to adapt.
+A simple example of the first type is arithmetic. Language models are
+trained on large quantities of text containing calculations in base 10, so
+a counterfactual test might ask them to add in base 9 or base 11 instead,
+where the rules of addition (carrying over, and so on) are the same
+but the thresholds and symbols differ. Z. Wu et al. (2024) found that
+while LLMs such as GPT-4 are nearly perfect at two-digit addition in
+base 10, their accuracy drops considerably in base 9. Simple comprehension checks suggest that GPT-4 could parse the new rules but applied
+them far less reliably. Another example is analogical reasoning. Lewis
+and Mitchell (2024) tested language models on letter-string analogies
+such as “If ‘abc’ changes to ‘abd’, what does ‘ijk’ change to?” (answer:
+‘ijl’). Models like GPT-4 do reasonably well on these problems with the
+standard alphabet. The counterfactual test was to present the same
+problems with a permuted alphabet (e.g., ‘a’ followed by ‘z’, ‘z’ by ‘x’, and
+so on), which leaves the abstract transformation unchanged. Human
+performance stayed high across alphabet variations, while the LLMs’ performance fell sharply as the alphabet departed from the standard one.
+Variations of the second type can be even more revealing, since
+making a problem easier can cause a model to fail. Malek et al. (2025)
+built a dataset of “Unpuzzles” by taking well-known, difficult logic
+puzzles and trivializing them, for example by stating the answer in
+the puzzle’s first sentence. Models that solved the original puzzles
+often failed the trivial variations because they applied the memorized
+reasoning procedure of the original puzzle to the new one and ignored
+the trivial solution that was presented. Another example is the case of
+Theory of Mind (ToM), the capacity to attribute mental states to oneself
+and others and to recognize that these states may differ from one’s
+2.3 Broad Generalization 35
+own. Kosinski (2023) reported that GPT-3.5 performed comparably
+to nine-year-old children on classic false belief tasks adapted from
+developmental psychology. However, Ullman (2023) showed that it
+failed on trivial alterations of the tasks that preserved the requirement
+to track what a character knows in a story but changed whether the
+character’s belief is false.
+Why do models exhibit these failures? One explanation, developed
+by McCoy, Yao, Friedman, Hardy, and Griffiths (2024a), appeals to
+their training objective, which for pre-trained language models is to
+predict the next token in a sequence based on the statistical patterns
+of a massive dataset. Training biases models toward solutions that are
+probable given their training data, whereas counterfactual tasks are, by
+design, improbable: permuted alphabets, base-9 arithmetic, and bicycles
+riding pelicans (Figure 7) are all statistically rare. A model optimized
+to follow common statistical patterns may struggle when those patterns
+are broken, however simple the underlying logic is. This suggests that a
+generative model’s expertise can be tied to the distribution of its training
+data, within which it interpolates well and outside which it extrapolates
+poorly. McCoy, Yao, Friedman, Hardy, and Griffiths (2024b) find that
+these sensitivities shrink, but persist, in OpenAI’s o1, a model trained
+specifically for reasoning (see Section 4.2 for discussion).
+2.3.3 Generalization Under Controlled Distributional Shift
+Counterfactual tasks provide clues about the limits of generalization
+in large pre-trained models, but a more systematic approach is often
+needed to pin down what a given architecture can and cannot learn
+to generalize. The second strategy, training models from scratch on
+carefully designed datasets, gives researchers a way to control what the
+model has seen, so that they can test it on inputs that differ from the
+training data in a chosen way. Instead of drawing training and test sets at
+random from the same distribution, as in the i.i.d. setting, they partition
+the data so that the split tests a particular kind of generalization.
+The main target of this research has been compositional generalization, the ability to parse and produce novel combinations of familiar
+elements. In language, the principle of compositionality says that the
+meaning of a complex expression is determined by the meanings of
+its parts and the way they are syntactically combined (Partee, 1984).
+36 2 Generation and Generalization
+The principle helps explain two features of language. The first is productivity: speakers can produce and understand a potentially infinite
+number of novel sentences from a finite stock of words and rules. The
+second is systematicity: any speaker who understands “Jerry loves Paul”
+can also understand “Paul loves Jerry,” because grasping the semantic
+contributions of “Jerry,” “Paul,” and the relational structure “𝑋 loves
+𝑌” allows this knowledge to be redeployed with different fillers in the
+agent and patient roles (the one who loves and the one who is loved).
+The failure on the inverted pelican prompt (Figure 7b) can be seen as a
+failure of systematicity: a compositional system would apply its grasp of
+the riding relation to any configuration of relata, however improbable
+the resulting scene.
+Compositionality has long divided the two main paradigms in AI,
+classical symbolic architectures and connectionism, the approach underlying modern neural networks. Symbolic systems are compositional by
+design, since they manipulate and compose discrete symbols according
+to explicit syntactic rules. Fodor and Pylyshyn (1988) famously posed a
+dilemma for connectionism. Either neural networks lack a compositional
+architecture and therefore cannot account for the systematicity and
+productivity of human language and thought, or, if they do account for
+these properties, it is because they implement a classical architecture.
+The linguistic abilities of modern LLMs have revived the debate over
+whether neural networks achieve genuine compositional generalization.
+To test this, researchers use controlled distributional shifts, often
+with synthetic datasets (Lake & Baroni, 2018). A classic example is SCAN,
+which maps simple commands to action sequences. During training, a
+model might see the command “jump” paired with the action jump,
+and the command “walk twice” paired with walk walk. After training,
+it is tested on novel commands such as “jump twice.” For humans
+this task is trivial; we can readily infer that “twice” applied to “jump”
+means repeating the action token jump. A network that fails to produce
+jump jump has apparently not learned the compositional rule, even
+if it can recombine familiar fragments of the commands seen during
+training. The recurrent networks Lake and Baroni originally tested
+almost entirely failed in this way.
+Research on compositional generalization in neural networks has
+since produced mixed results, and their interpretation is debated. We
+can distinguish two aspects of compositional generalization: lexical
+2.3 Broad Generalization 37
+generalization, where known items (e.g., words) are placed in new
+positions within familiar structures (e.g., sentence structures), and
+structural generalization, where known items are presented in new
+structures not seen in training. Standard transformer models achieve
+near-perfect accuracy on tests of lexical generalization in synthetic
+benchmarks, but Yao and Koller (2022) found that two such models,
+BART and T5, fail almost completely on tests of structural generalization.
+These benchmarks require the model to map each sentence to a formal
+representation of its meaning, or logical form. In one test, the training
+sentences nest prepositional phrases (such as “on the table”) at most
+two levels deep, as in “Ava saw a ball in a bowl on the table.” The test
+sentences nest them more deeply, as in “Ava saw a ball in a bowl on the
+table on the floor.” In another, the training sentences attach prepositional
+phrases only to objects (“Noah ate the cake on the plate”) and the test
+sentences only to subjects (“The cake on the table burned”). These
+failures may be misleading, however. According to Z. Wu, Manning,
+and Potts (2023), they arise because models pick up on superficial
+artifacts in the benchmark’s logical forms, such as variable names that
+were tied to word positions. When these artifacts are neutralized by
+meaning-preserving changes to the logical forms and to the training
+sentences, standard transformers do much better on some structural
+generalization tests.
+Other researchers have explored training methods that encourage
+compositional generalization. One such method is meta-learning, or
+learning to learn better by generalizing from exposure to many related learning tasks. Lake and Baroni (2023) report that a standard
+transformer trained on a stream of distinct, randomly generated compositional tasks (“meta-learning for compositionality,” or MLC) learns
+to infer the compositional rules of a new mini-language from a few examples. On novel instruction-following tasks, their model trained with
+MLC matches human accuracy and, when also trained on human-style
+responses, reproduces characteristic human inductive biases and error
+patterns, which sometimes deviate from perfect systematicity. Whether
+this work escapes the first horn of Fodor and Pylyshyn’s dilemma is
+debated, however. Critics argue that the model’s success remains brittle
+(Goodale & Mascarenhas, 2026; Woydt et al., 2025). It fails on trivial
+variations of learned structures, is sensitive to arbitrary features of the
+input (e.g., the specific mapping between labels and meanings), and
+38 2 Generation and Generalization
+cannot generalize beyond the structural constraints of its meta-training
+distribution (e.g., to a greater number of repetitions). In their view,
+these failures show once again that the model has acquired a sophisticated form of pattern matching rather than structure-sensitive rules
+or compositional competence in the classical sense. The debate thus
+turns on whether this kind of pattern matching or idealized rule-like
+competence better characterizes human compositional generalization.
+2.4 Beyond Behavioral Evaluation
+Counterfactual tasks and controlled distributional shifts improve on
+naive benchmarks, since they minimize contamination and expose shortcuts, but they may still have blind spots. For example, success on a welldesigned counterfactual task provides stronger evidence of competence
+than success on a standard benchmark, but it cannot conclusively settle
+the nature of the underlying processes. For example, Hu, Sosa, and
+Ullman (2025) argue that even if LLMs matched human performance on
+challenging variations of classic ToM tasks, we could not conclude that
+they engage in human-like ToM processes. Human ToM may involve
+simulation or causal modeling of other minds, processes that generalize
+flexibly to novel situations. A generative model could in principle reach
+the same task performance by memorizing and interpolating patterns
+in its training data. Echoing our discussion of Blockhead in Section 2.1,
+the construct validity of ToM tests (whether they measure what they
+purport to measure) depends not just on input-output mappings but on
+the algorithms and representations that generate the outputs. We have
+independent reasons to posit ToM as a core socio-cognitive capacity
+in humans, among them its early emergence and, on many accounts,
+its specificity to agents and its dissociability from general intelligence.
+As Hu et al. (2025) suggest, analogous evidence might be needed to
+corroborate claims about emergent ToM in LLMs, for example whether
+abilities linked to ToM in human development, such as understanding
+irony and sarcasm, emerge together with false belief performance across
+successive stages of an LLM’s training.
+A related strategy, the signature-testing approach, examines distinctive patterns of failure as well as success. It comes from comparative
+and developmental psychology, where characteristic patterns of error
+and bias (“signatures”) are used to compare psychological capacities
+2.4 Beyond Behavioral Evaluation 39
+across species and, increasingly, across biological and artificial systems
+(Taylor, Bastos, Brown, & Allen, 2022). When a model is trained only on
+successful task performance, the spontaneous emergence of distinctive
+errors might be strong evidence that the model and humans share the
+underlying process. But LLM pre-training includes ample examples of
+characteristic human errors, to which model performance is implicitly
+fit, so the reproduction of human biases is at best weak evidence that
+LLMs use the processes that generate those errors in human judgment.
+Most of these limitations are inherent to behavioral evaluation as
+such. Behavioral evidence, even when combined with careful reasoning
+about training data and architectural constraints, is often insufficient
+to settle substantive questions about what LLM-based systems can and
+cannot do. Instead of inferring competence from input-output patterns
+alone, we can ask what representations and computations underlie a
+model’s performance. Answering that question requires looking “inside”
+the model; this is the goal of mechanistic interpretability, which is the
+subject of our next section.
+
+</p>
+    </body>
+</html>

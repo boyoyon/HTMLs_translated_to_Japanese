@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        <meta charset="utf-8" />
+        <title>生成AI</title>
+        <style type="text/css">
+            p
+            {
+                padding-left: 2em;
+            }
+           .margin-abstract {
+               margin-left: 60px; /* 左マージンを広くする */
+               margin-right: 60px; /* 右マージンを広くする */
+           }
+        </style>
+    <style>
+        .styleRef { 
+            text-indent: -40px; /* 最初の行の字下げを逆方向に */
+            margin-left: 10px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+    <style>
+        .styleBullet { 
+            text-indent: -20px; /* 最初の行の字下げを逆方向に */
+            margin-left: 30px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+<style>
+.container {
+  display: flex;
+  flex-wrap: wrap;
+}
+.column {
+  flex: 0.50%; /* 幅を50%に設定して2列に */
+  box-sizing: border-box;
+  padding: 10px;
+}
+</style>
+
+    </head>
+    <body>
+        <h1><center>Generative Artificial Intelligence<br><span style="color:blue;">生成AI</span></center></h1>
+
+<strong>Raphaël Millière</strong><br>
+University of Oxford<br>
+<br>
+<strong>Cameron Buckner</strong><br>
+University of Florida
+
+<h2>Abstract <span style="color:blue;">要旨</span></h2>
+
+
+<p>
+This Element offers a philosophical analysis of generative artificial intelligence,
+with a focus on language models and their variants. Rather than meeting these
+systems with uncritical enthusiasm or blanket dismissal, we evaluate them
+against explicit criteria, drawing on three sources of evidence: facts about how
+generative models are built and trained, behavioral evidence about what they
+can and cannot do across tasks, and mechanistic evidence about the internal
+causal structures that produce their outputs. After introducing the technical
+foundations of deep learning and the transformer architecture, we distinguish
+rote memorization from local and broad generalization and examine the limits
+of purely behavioral evaluation. We then turn to mechanistic interpretability,
+drawing on philosophical work on levels of analysis, representation, and causal
+abstraction, and ask what this evidence implies for meaning and reference,
+world models and grounding, reasoning, agency, and consciousness.
+
+<br><span style="color:blue;">
+本稿は、言語モデルおよびその派生形に焦点を当て、生成人工知能（生成AI）に対する哲学的分析を提示するものである。我々は、こうしたシステムを無批判に熱狂的に受け入れたり、一律に否定したりするのではなく、明確な基準に基づいて評価を行う。その際、以下の3つの根拠を用いる。すなわち、生成モデルがどのように構築・学習されるかという事実、様々なタスクにおいて何が可能で何が不可能かという行動上の証拠、そして出力の生成に関与する内部の因果構造に関するメカニズム的な証拠である。まず、ディープラーニングおよびトランスフォーマー・アーキテクチャの技術的基盤について概説した上で、「単なる丸暗記」と「局所的あるいは広範な汎化」を区別し、行動のみに基づく評価の限界を検討する。続いて、「分析のレベル」、「表現」、「因果的抽象化」に関する哲学的議論を参照しつつ、メカニズム的な解釈可能性（mechanistic interpretability）について考察する。そして、こうした証拠が、意味や指示、世界モデルとグラウンディング（意味の根拠付け）、推論、エージェンシー（主体性）、さらには意識といった概念に対してどのような示唆を与えるのかを問う。
+</span>
+</p><p>
+
+<strong>Keywords</strong> generative AI, large language models, transformers, mechanistic
+interpretability, philosophy of mind
+</p>
+
+<h2>Contents <span style="color:blue;">内容</span></h2>
+<p>
+<div class="styleBullet">
+<ul><li>
+<a href="data/2026_generative_ai_01.html">1 AIにおける生成の転換</a>
+<br><br>
+<ul><li>
+1.1 生成AI入門
+
+</li><li>
+
+1.2 人工ニューラルネットワーク：基礎知識 
+
+</li><li>
+
+1.3 言語モデルの歴史概観 
+
+</li><li>
+
+1.4 テキストを超えた生成AI
+
+</li><li>
+
+1.5 まとめ 
+
+</li></ul>
+</li><br><li>
+
+<a href="data/2026_generative_ai_02.html">2 生成と汎化 </a>
+
+<br><br>
+<ul><li>
+
+2.1 丸暗記
+
+</li><li>
+
+2.2 局所的な汎化
+
+</li><li>
+
+2.3 広範な汎化
+
+</li><li>
+
+2.4 行動評価を超えて
+
+</li></ul>
+</li><br><li>
+
+<a href="data/2026_generative_ai_03.html">3 解釈可能性</a>
+
+<br><br>
+<ul><li>
+
+3.1 解釈可能性における説明の対象
+
+</li><li>
+
+3.2 相関から因果へ
+
+</li><li>
+
+3.3 実装と因果的抽象化
+
+</li><li>
+
+3.4 意味的解釈
+
+</li><li>
+
+3.5 自明性と汎化
+
+</li><li>
+
+3.6 まとめ
+
+</li></ul>
+</li><br><li>
+
+<a href="data/2026_generative_ai_04.html">4 示唆と今後の展望</a>
+
+<br><br>
+<ul><li>
+
+4.1 外部世界の表現 
+
+</li><li>
+
+4.2 推論
+
+</li><li>
+
+4.3 エージェンシー（主体性）と意識
+
+</li><li>
+
+4.4 結び
+
+</li></ul>
+</li><br><li>
+
+<a href="data/2026_generative_ai_ref.html">引用文献</a>
+
+</li></ul></div>
+</p>
+    </body>
+</html>
