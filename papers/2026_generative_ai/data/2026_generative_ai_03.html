@@ -363,9 +363,9 @@ than a variable that the network itself represents internally (Belinkov, 2022).
 
 However, probing is limited in its ability to answer questions about
 semantic interpretation. Drawing on mainstream philosophical theories of representation, Harding (2023) distinguishes several conditions on
-the claim that a network represents a property 𝑍 (the first two matter here; the third, the capacity for misrepresentation, is taken up in
+the claim that a network represents a property \(𝑍\) (the first two matter here; the third, the capacity for misrepresentation, is taken up in
 Section 4.1.2). First, an activation pattern must carry information about
-𝑍, which means that it must vary with 𝑍 systematically enough for 𝑍
+\(𝑍\), which means that it must vary with \(𝑍\) systematically enough for \(𝑍\)
 to be recovered from it. Second, the network must also use that information, in that the activation pattern should causally influence the network’s behavior in relevant tasks. Standard probing methods only
 provide evidence for the first condition, because the activations at a
 layer include information that later layers may discard, overwrite, or
@@ -374,7 +374,7 @@ show that models may end up encoding linguistic properties that are
 not required or used for the tasks on which they are trained.
 
 <br><span style="color:blue;">
-しかし、プロービング（探査）手法には、意味解釈に関する問いに答える能力に限界がある。ハーディング（Harding, 2023）は、表現に関する主流の哲学的理論に基づき、あるネットワークが性質 $Z$ を表現しているという主張が成立するための条件をいくつか提示している（ここでは最初の2つが重要であり、3つ目の条件である「誤った表現（misrepresentation）の可能性」については、第4.1.2節で扱う）。第一に、活性化パターンが性質 $Z$ に関する情報を含んでいる必要がある。つまり、その活性化パターンが $Z$ に応じて十分に体系的に変化し、そこから $Z$ を復元できる必要があるということである。第二に、ネットワークがその情報を実際に利用している必要がある。すなわち、活性化パターンが、関連するタスクにおけるネットワークの挙動に対して因果的な影響を及ぼしていなければならない。一般的なプロービング手法は、第一の条件に関する証拠しか提供しない。なぜなら、ある層における活性化には、後続の層によって破棄されたり、上書きされたり、あるいは無視されたりする可能性のある情報が含まれているからである。例えば、ラヴィチャンダーら（Ravichander, Belinkov, and Hovy, 2021）は、モデルが、学習対象のタスクには必要とされず、利用もされない言語的性質を符号化してしまう場合があることを示している。
+しかし、プロービング（探査）手法には、意味解釈に関する問いに答える能力に限界がある。ハーディング（Harding, 2023）は、表現に関する主流の哲学的理論に基づき、あるネットワークが性質 \(Z\) を表現しているという主張が成立するための条件をいくつか提示している（ここでは最初の2つが重要であり、3つ目の条件である「誤った表現（misrepresentation）の可能性」については、第4.1.2節で扱う）。第一に、活性化パターンが性質 \(Z\) に関する情報を含んでいる必要がある。つまり、その活性化パターンが \(Z\) に応じて十分に体系的に変化し、そこから \(Z\) を復元できる必要があるということである。第二に、ネットワークがその情報を実際に利用している必要がある。すなわち、活性化パターンが、関連するタスクにおけるネットワークの挙動に対して因果的な影響を及ぼしていなければならない。一般的なプロービング手法は、第一の条件に関する証拠しか提供しない。なぜなら、ある層における活性化には、後続の層によって破棄されたり、上書きされたり、あるいは無視されたりする可能性のある情報が含まれているからである。例えば、ラヴィチャンダーら（Ravichander, Belinkov, and Hovy, 2021）は、モデルが、学習対象のタスクには必要とされず、利用もされない言語的性質を符号化してしまう場合があることを示している。
 </span>
 </p>
 
@@ -564,8 +564,8 @@ features than it has units by encoding them in overlapping directions,
 at the cost of some interference between features. If each unit of a
 layer whose activation vector has 𝑑 components encoded one concept,
 the layer could represent at most 𝑑 concepts, but the training data
-may contain far more than 𝑑 concepts relevant to the network’s tasks.
-In a language model, the vocabulary alone often exceeds 𝑑. Elhage
+may contain far more than \(𝑑\) concepts relevant to the network’s tasks.
+In a language model, the vocabulary alone often exceeds \(𝑑\). Elhage
 et al. (2022) showed in toy models that networks solve this problem
 through superposition. Orthogonal directions are at right angles to one
 another and therefore do not interfere with one another. Directions
@@ -584,7 +584,7 @@ can represent far more than \(𝑑\) features by encoding them as directions
 in the \(𝑑\)-dimensional space that are nearly orthogonal when \(𝑑\) is large.
 
 <br><span style="color:blue;">
-ネットワークがなぜこのような形で情報を表現するのか、その主要な説明として「重ね合わせ（superposition）」が挙げられる（Elhage et al., 2022）。これは、ネットワークがユニット数よりも多くの特徴を、それらを重複する方向としてエンコードすることで表現する手法であり、その代償として特徴間に多少の干渉が生じる。ある層の活性化ベクトルが $d$ 個の成分を持つ場合、各ユニットがそれぞれ1つの概念をエンコードするとすれば、その層で表現できる概念は最大でも $d$ 個にとどまる。しかし、ネットワークのタスクに関連する概念は、学習データ内に $d$ 個をはるかに超える数存在しうる。言語モデルの場合、語彙数だけでも $d$ を超えることが珍しくない。Elhageら（2022）は、トイモデル（簡易モデル）を用いた研究において、ネットワークが「重ね合わせ」によってこの問題を解決していることを示した。互いに直交する方向は、直角の関係にあるため、互いに干渉し合うことはない。また、ほぼ直交する方向同士であれば、干渉はわずかなものに留まる。例えば、5つの特徴をエンコードしなければならない3次元空間において、各特徴にそれぞれ独自の軸を割り当てることは不可能である。しかし、それらの方向が十分に直交に近く、かつ各概念が「スパース（疎）」であれば、5つの方向を3次元空間内に共存させることが可能となる（図9に、この状況の2次元版を示す）。これが実際に機能するのは、モデルにとって有用となる特徴の集合が、学習データにおいてスパースであることが多いためである。スパースな特徴は同時に活性化することがほとんどないため、特徴をエンコードする各方向間に残る干渉も許容範囲内に収まり、性能が崩壊することはない（Bricken et al., 2023）。その結果生じるのが「多義性（polysemanticity）」である。これは、各軸（すなわち、単一のユニットの活性化に対応するベクトル空間の各次元）が、複数の特徴をエンコードする役割を担うようになるためである。より大規模なネットワークでは、\(d\) が大きい場合に、ほぼ直交する方向として特徴をエンコードすることで、\(d\) 次元空間内に \(d\) をはるかに超える数の特徴を表現することが可能となる。
+ネットワークがなぜこのような形で情報を表現するのか、その主要な説明として「重ね合わせ（superposition）」が挙げられる（Elhage et al., 2022）。これは、ネットワークがユニット数よりも多くの特徴を、それらを重複する方向としてエンコードすることで表現する手法であり、その代償として特徴間に多少の干渉が生じる。ある層の活性化ベクトルが \(d\) 個の成分を持つ場合、各ユニットがそれぞれ1つの概念をエンコードするとすれば、その層で表現できる概念は最大でも \(d\) 個にとどまる。しかし、ネットワークのタスクに関連する概念は、学習データ内に \(d\) 個をはるかに超える数存在しうる。言語モデルの場合、語彙数だけでも \(d\) を超えることが珍しくない。Elhageら（2022）は、トイモデル（簡易モデル）を用いた研究において、ネットワークが「重ね合わせ」によってこの問題を解決していることを示した。互いに直交する方向は、直角の関係にあるため、互いに干渉し合うことはない。また、ほぼ直交する方向同士であれば、干渉はわずかなものに留まる。例えば、5つの特徴をエンコードしなければならない3次元空間において、各特徴にそれぞれ独自の軸を割り当てることは不可能である。しかし、それらの方向が十分に直交に近く、かつ各概念が「スパース（疎）」であれば、5つの方向を3次元空間内に共存させることが可能となる（図9に、この状況の2次元版を示す）。これが実際に機能するのは、モデルにとって有用となる特徴の集合が、学習データにおいてスパースであることが多いためである。スパースな特徴は同時に活性化することがほとんどないため、特徴をエンコードする各方向間に残る干渉も許容範囲内に収まり、性能が崩壊することはない（Bricken et al., 2023）。その結果生じるのが「多義性（polysemanticity）」である。これは、各軸（すなわち、単一のユニットの活性化に対応するベクトル空間の各次元）が、複数の特徴をエンコードする役割を担うようになるためである。より大規模なネットワークでは、\(d\) が大きい場合に、ほぼ直交する方向として特徴をエンコードすることで、\(d\) 次元空間内に \(d\) をはるかに超える数の特徴を表現することが可能となる。
 </span>
 </p><p>
 
@@ -754,7 +754,7 @@ evidence that the algorithm is a causal abstraction of the network under
 that alignment.
 
 <br><span style="color:blue;">
-この条件は、両方のモデルに対して「入れ替え介入（interchange intervention）」を行うことで検証できる（3.2.2節）。ネットワークに、左側のペアが一致しない「ベース入力」を与えて実行したとしよう。このとき、$Y_1$をエンコードしていると仮定される活性化値を、左側のペアが一致する「ソース入力」を実行した際の活性化値に置き換える（図10）。図において、この介入（パッチ）は、$Y_1$とラベル付けされたユニットのペアを(0, 0)に設定する。一方、アルゴリズムの側では、これに対応する操作として$Y_1$を「真（True）」に設定する。するとネットワークの出力は0に変化する。これは、アルゴリズムにおいて$Y_1$を「真」に設定した際の出力である「同じ（Same）」に対応する。もし出力が、あたかも$Y_1$が変化したかのように変化し、かつ、さまざまな入力ペアに対して体系的に同様の挙動を示すのであれば、それらの活性化値は、ネットワークの計算において$Y_1$と同じ因果的役割を果たしていると推論できる。もし、対応関係を揃えた入れ替え介入の下で、ネットワークと高レベルのアルゴリズムが同じ反事実的挙動を示すならば、そのアルゴリズムは、当該の対応関係の下で、ネットワークの「因果的抽象化（causal abstraction）」になっているという証拠が得られたことになる。
+この条件は、両方のモデルに対して「入れ替え介入（interchange intervention）」を行うことで検証できる（3.2.2節）。ネットワークに、左側のペアが一致しない「ベース入力」を与えて実行したとしよう。このとき、\(Y_1\)をエンコードしていると仮定される活性化値を、左側のペアが一致する「ソース入力」を実行した際の活性化値に置き換える（図10）。図において、この介入（パッチ）は、\(Y_1\) とラベル付けされたユニットのペアを(0, 0)に設定する。一方、アルゴリズムの側では、これに対応する操作として \(Y_1\) を「真（True）」に設定する。するとネットワークの出力は0に変化する。これは、アルゴリズムにおいて \(Y_1\) を「真」に設定した際の出力である「同じ（Same）」に対応する。もし出力が、あたかも \(Y_1\) が変化したかのように変化し、かつ、さまざまな入力ペアに対して体系的に同様の挙動を示すのであれば、それらの活性化値は、ネットワークの計算において \(Y_1\) と同じ因果的役割を果たしていると推論できる。もし、対応関係を揃えた入れ替え介入の下で、ネットワークと高レベルのアルゴリズムが同じ反事実的挙動を示すならば、そのアルゴリズムは、当該の対応関係の下で、ネットワークの「因果的抽象化（causal abstraction）」になっているという証拠が得られたことになる。
 </span>
 </p>
 
@@ -800,7 +800,7 @@ to generalize, the label was probably wrong, and with it the variable
 we posited.
 
 <br><span style="color:blue;">
-したがって、変数の意味的解釈は、反証可能な経験的仮説として扱うべきである。ある変数 $Y$ が特性 $Z$ をエンコードしているという仮説は、以下の2点を予測する。すなわち、他の候補となる特性を固定したまま $Z$ だけを変化させるように構成された入力に対して $Y$ が反応すること、そして、$Y$ に介入を加えた際に、あたかも $Z$ が変化したかのようにモデルの出力が変化することである。感情（センチメント）に関する仮説を例にとると、評価を表す形容詞を含まないにもかかわらず明らかに肯定的である入力（例：「すでに2回観るためのチケットを予約した」）を用いれば、$Y$ が依然として活性化するかどうかを検証できる。また、肯定的な形容詞が肯定的な感情を伴わない入力（例：イギリスの観客が映画『キャッツ』を冷ややかに「素晴らしい（brilliant）」と評するような場合）を用いれば、$Y$ が活性化しないままであるかどうかを検証できる。信頼できる特性ラベルであれば、こうした制御条件下においても正しい予測を示すはずである。もしその予測が一般化しないのであれば、そのラベルは誤りであり、ひいては我々が想定した変数も誤りであったということになる。
+したがって、変数の意味的解釈は、反証可能な経験的仮説として扱うべきである。ある変数 \(Y\) が特性 \(Z\) をエンコードしているという仮説は、以下の2点を予測する。すなわち、他の候補となる特性を固定したまま \(Z\) だけを変化させるように構成された入力に対して \(Y\) が反応すること、そして、\(Y\) に介入を加えた際に、あたかも \(Z\) が変化したかのようにモデルの出力が変化することである。感情（センチメント）に関する仮説を例にとると、評価を表す形容詞を含まないにもかかわらず明らかに肯定的である入力（例：「すでに2回観るためのチケットを予約した」）を用いれば、\(Y\) が依然として活性化するかどうかを検証できる。また、肯定的な形容詞が肯定的な感情を伴わない入力（例：イギリスの観客が映画『キャッツ』を冷ややかに「素晴らしい（brilliant）」と評するような場合）を用いれば、\(Y\) が活性化しないままであるかどうかを検証できる。信頼できる特性ラベルであれば、こうした制御条件下においても正しい予測を示すはずである。もしその予測が一般化しないのであれば、そのラベルは誤りであり、ひいては我々が想定した変数も誤りであったということになる。
 </span>
 </p>
 
@@ -812,18 +812,18 @@ from Geiger et al., 2025). A simple but real neural network (left-hand side) tak
 inputs the numbers of sides of four polygons. Each unit beyond the input layer
 outputs the weighted sum of the units below it, or 0 if that sum is negative. As a
 result, each outlined pair of units records how far each of its two inputs exceeds
-the other, and is (0, 0) exactly when its shapes match. The map 𝜏 translates
+the other, and is (0, 0) exactly when its shapes match. The map \(𝜏\) translates
 activation values of the network into values of the aligned variables (shaded
 bands) of a candidate algorithm (right-hand side). Before intervention, the source
 run (top row) and the base run (gray values, bottom row) both output Different.
-An interchange intervention patches the 𝑌1 pair with its values from the source
-run; under the intervention map 𝜔, this corresponds to setting 𝑌1 to True. After
+An interchange intervention patches the \(𝑌_1\) pair with its values from the source
+run; under the intervention map 𝜔, this corresponds to setting \(𝑌_1\) to True. After
 intervention, both models output Same. Under the translation 𝜏, the models
-agree in every band for every input and every interchange intervention on 𝑌1, 𝑌2,
+agree in every band for every input and every interchange intervention on \(𝑌_1, 𝑌_2,\)
 or both, so the algorithm is a causal abstraction of the network.
 
 <br><span style="color:blue;">
-図10. 「階層的等価性課題（Hierarchical Equality Task）」における因果的抽象化（Geiger et al., 2025を基に一部改変）。単純ながらも実際のニューラルネットワーク（左側）は、4つの多角形の辺の数を入力として受け取る。入力層より先の各ユニットは、下位ユニットの重み付き和を出力する。ただし、その和が負の場合は0を出力する。その結果、枠で囲まれた各ユニット対は、2つの入力値の差（一方が他方をどれだけ上回っているか）を記録することになり、図形が一致する場合にのみ(0, 0)となる。写像𝜏は、ニューラルネットワークの活性化値を、アルゴリズム候補における対応変数（網掛けされた帯状の部分）の値へと変換する（右側）。介入前は、ソース実行（上段）とベース実行（下段、灰色で表示）のいずれも「異なる（Different）」と出力する。交換介入（interchange intervention）によって、ユニット対$Y_1$の値をソース実行時の値に置き換える。介入写像𝜔の下では、これは$Y_1$を「真（True）」に設定することに相当する。介入後、両モデルとも「同じ（Same）」と出力する。変換写像𝜏の下では、あらゆる入力、および$Y_1$、$Y_2$、あるいはその両方に対するあらゆる交換介入において、モデルはすべての帯状の変数で一致する。したがって、このアルゴリズムは当該ニューラルネットワークの因果的抽象化となっている。
+図10. 「階層的等価性課題（Hierarchical Equality Task）」における因果的抽象化（Geiger et al., 2025を基に一部改変）。単純ながらも実際のニューラルネットワーク（左側）は、4つの多角形の辺の数を入力として受け取る。入力層より先の各ユニットは、下位ユニットの重み付き和を出力する。ただし、その和が負の場合は0を出力する。その結果、枠で囲まれた各ユニット対は、2つの入力値の差（一方が他方をどれだけ上回っているか）を記録することになり、図形が一致する場合にのみ(0, 0)となる。写像𝜏は、ニューラルネットワークの活性化値を、アルゴリズム候補における対応変数（網掛けされた帯状の部分）の値へと変換する（右側）。介入前は、ソース実行（上段）とベース実行（下段、灰色で表示）のいずれも「異なる（Different）」と出力する。交換介入（interchange intervention）によって、ユニット対 \(Y_1\) の値をソース実行時の値に置き換える。介入写像𝜔の下では、これは \(Y_1\) を「真（True）」に設定することに相当する。介入後、両モデルとも「同じ（Same）」と出力する。変換写像 \(𝜏\) の下では、あらゆる入力、および \(Y_1、Y_2\)、あるいはその両方に対するあらゆる交換介入において、モデルはすべての帯状の変数で一致する。したがって、このアルゴリズムは当該ニューラルネットワークの因果的抽象化となっている。
 </span>
 </p><p>
 
@@ -862,13 +862,13 @@ label tracks a behaviorally relevant mediator rather than an epiphenomenal corre
 </span>
 </p><p>
 
-In this section, when we say that an internal variable “represents 𝑍,”
+In this section, when we say that an internal variable “represents \(𝑍\),”
 we mean it in a deliberately minimal and methodologically tractable
-sense: the variable carries information about 𝑍, and the system uses that
+sense: the variable carries information about \(𝑍\), and the system uses that
 information under admissible interventions. Whether such variables
 qualify as representations in a stronger philosophical sense is a further
 question. As Section 4.1.2 discusses, mainstream theories of representation typically involve a normative dimension: the system must also have
-the function of tracking 𝑍, so that cases in which it fails to do so can
+the function of tracking \(𝑍\), so that cases in which it fails to do so can
 be treated as representation errors (misrepresentations) rather than
 evidence that we assigned the wrong content. Causal interventions can
 help identify candidate representational vehicles (the internal states
@@ -877,7 +877,7 @@ as the system’s learning history, selection pressures, and/or the norms
 implicit in the system’s task.
 
 <br><span style="color:blue;">
-本節において、ある内部変数が「$Z$を表現している」と言う場合、それは意図的に最小限かつ方法論的に扱いやすい意味で用いられている。すなわち、その変数は$Z$に関する情報を保持しており、システムは許容される介入の下でその情報を利用している、ということである。こうした変数が、より厳密な哲学的意味における「表現」と見なせるかどうかは、また別の問題である。4.1.2節で論じるように、表現に関する主流の理論には、通常、規範的な側面が含まれている。つまり、システムには$Z$を追跡する機能が備わっていなければならない。そうであれば、$Z$の追跡に失敗した事例を、単に我々が誤った内容を割り当てた証拠としてではなく、表現上の誤り（誤表現）として扱うことが可能になるからである。因果的な介入は、表現の担い手となり得るもの（表現を担う内部状態）やその内容を特定する助けにはなるが、それらがより厳密な意味での「表現」と言えるかどうかは、システムの学習履歴、選択圧、あるいはシステムが遂行する課題に内在する規範といった、さらなる要因に依存する可能性がある。
+本節において、ある内部変数が「\(Z\) を表現している」と言う場合、それは意図的に最小限かつ方法論的に扱いやすい意味で用いられている。すなわち、その変数は \(Z\) に関する情報を保持しており、システムは許容される介入の下でその情報を利用している、ということである。こうした変数が、より厳密な哲学的意味における「表現」と見なせるかどうかは、また別の問題である。4.1.2節で論じるように、表現に関する主流の理論には、通常、規範的な側面が含まれている。つまり、システムには \(Z\) を追跡する機能が備わっていなければならない。そうであれば、\(Z\) の追跡に失敗した事例を、単に我々が誤った内容を割り当てた証拠としてではなく、表現上の誤り（誤表現）として扱うことが可能になるからである。因果的な介入は、表現の担い手となり得るもの（表現を担う内部状態）やその内容を特定する助けにはなるが、それらがより厳密な意味での「表現」と言えるかどうかは、システムの学習履歴、選択圧、あるいはシステムが遂行する課題に内在する規範といった、さらなる要因に依存する可能性がある。
 </span>
 </p>
 
@@ -909,8 +909,8 @@ The original axes correspond to individual units. A rotation changes
 nothing in the network. It gives the coordinates of the same activation
 state along new axes, still at right angles to one another, each of which
 is a weighted combination of units. The rotation is chosen so that the
-direction that carries a high-level variable (such as 𝑌1 in the Hierarchical
-Equality Task) becomes one of the new axes. 𝜏 can then read 𝑌1 off
+direction that carries a high-level variable (such as \(𝑌_1\) in the Hierarchical
+Equality Task) becomes one of the new axes. 𝜏 can then read \(𝑌_1\) off
 that coordinate, and an interchange intervention can set that coordinate independently from the others (without interference). However,
 nothing in the framework of causal abstraction limits 𝜏 to rotations.
 Sutter, Minder, Hofmann, and Pimentel (2025) prove that, under mild
@@ -932,8 +932,8 @@ Section 3.2.3. Without some such assumption about how the network
 encodes information, causal abstraction risks being vacuous.
 
 <br><span style="color:blue;">
-前述の通り、因果的抽象化（causal abstraction）にはこの要件が組み込まれている。なぜなら、「交換介入（interchange intervention）」を行うと、ネットワークは自律的な動作では到達し得ない状態へと強制的に移行させられるからである。しかし、パトナム（Putnam）が物理的状態から計算状態への写像において活用した柔軟性は、変換写像 $\tau$ を通じて再び導入することが可能である。
-ここで、「特徴（feature）」とは、一般的に活性化空間（activation space）におけるある方向、すなわち単一のユニットではなく、多数のユニットを重み付けして組み合わせたものとして捉えられることを思い出してほしい。これに対応するため、通常、$\tau$ には活性化空間の軸を回転させることが許容される。元の軸は個々のユニットに対応しているが、回転を行ってもネットワークの動作自体は何も変わらない。回転によって、同一の活性化状態が新たな軸に沿った座標として表現されることになる。これらの新しい軸も互いに直交しており、それぞれがユニットの重み付けされた組み合わせとなっている。この回転は、高レベルの変数（「階層的等価性タスク（Hierarchical Equality Task）」における $Y_1$ など）に対応する方向が、新たな軸の一つと一致するように選択される。こうすれば、$\tau$ はその座標から $Y_1$ の値を読み取ることができ、交換介入によって、他の変数とは独立して（干渉を受けることなく）その座標値を設定することが可能になる。ただし、因果的抽象化の枠組みにおいて、$\tau$ が回転のみに限定されるという制約は存在しない。
+前述の通り、因果的抽象化（causal abstraction）にはこの要件が組み込まれている。なぜなら、「交換介入（interchange intervention）」を行うと、ネットワークは自律的な動作では到達し得ない状態へと強制的に移行させられるからである。しかし、パトナム（Putnam）が物理的状態から計算状態への写像において活用した柔軟性は、変換写像 \(\tau\)  を通じて再び導入することが可能である。
+ここで、「特徴（feature）」とは、一般的に活性化空間（activation space）におけるある方向、すなわち単一のユニットではなく、多数のユニットを重み付けして組み合わせたものとして捉えられることを思い出してほしい。これに対応するため、通常、\(\tau\) には活性化空間の軸を回転させることが許容される。元の軸は個々のユニットに対応しているが、回転を行ってもネットワークの動作自体は何も変わらない。回転によって、同一の活性化状態が新たな軸に沿った座標として表現されることになる。これらの新しい軸も互いに直交しており、それぞれがユニットの重み付けされた組み合わせとなっている。この回転は、高レベルの変数（「階層的等価性タスク（Hierarchical Equality Task）」における \(Y_1\) など）に対応する方向が、新たな軸の一つと一致するように選択される。こうすれば、\(\tau\) はその座標から \(Y_1\) の値を読み取ることができ、交換介入によって、他の変数とは独立して（干渉を受けることなく）その座標値を設定することが可能になる。ただし、因果的抽象化の枠組みにおいて、\(\tau\) が回転のみに限定されるという制約は存在しない。
 Sutter, Minder, Hofmann, and Pimentel (2025) は、穏当な仮定の下であれば、十分に複雑な変換を用いることで、ほぼあらゆるネットワークを、ほぼあらゆるアルゴリズムを実装しているものと見なせることを証明した。彼らはさらに、ランダムに初期化された言語モデルであっても、本来実行不可能なタスクに対して、交換介入テストをパスするように構成できることを示した。彼らの手法は、ある層の活性化状態が入力に含まれるすべての情報を保持しているという仮定に基づいている。活性化状態から任意の情報を計算できるような変換写像があれば、ネットワークが実際にその変数を計算しているかどうかにかかわらず、アルゴリズム上のあらゆる変数の値を、変換写像自身が導き出すことができる。さらに、介入後に逆方向に処理を行うことで、ネットワークがアルゴリズムの求める出力を生成するように、活性化状態を調整することも可能である。一方、回転にはそのような能力はない。回転における各軸はユニットの重み付けされた組み合わせに過ぎないため、ネットワークが線形的な方向に沿ってエンコードしている変数しか読み取ることができないからである。したがって、𝜏を回転に限定すればこの構成は阻止されるが、それには「ネットワークが変数をこのように符号化している」という仮定が必要となる。これが、3.2.3節で述べた「線形表現仮説」である。ネットワークがいかに情報を符号化するかについて何らかの仮定を置かなければ、因果的抽象化は無意味なものになりかねない。
 </span>
 </p><p>

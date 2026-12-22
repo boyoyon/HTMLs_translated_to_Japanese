@@ -489,23 +489,23 @@ far from it.
 </p><p>
 
 We can elucidate this notion of distance in the language of probability distributions. The training data can be thought of as drawn from
-a distribution 𝑃train and the test data (the new inputs on which we
-evaluate the model) from a distribution 𝑃test. In the standard evaluation
+a distribution \(𝑃_{train}\) and the test data (the new inputs on which we
+evaluate the model) from a distribution \(𝑃_{test}\). In the standard evaluation
 setting, training and test examples are assumed to be independent and
 identically distributed (i.i.d.). “Independent” means that drawing one example does not affect which others are drawn; “identically distributed”
-means, formally, that 𝑃train = 𝑃test. The test set is simply a different
+means, formally, that \(𝑃_{train} = 𝑃_{test}\). The test set is simply a different
 sample drawn from the same population that the model has not seen
 during training. If a model performs well on it, we can presume that it
 has learned the underlying patterns of that distribution, as opposed to
 overfitting the training data (i.e., fitting the idiosyncrasies of the specific
 examples it was trained on). The hardest forms of generalization arise
-when the test scenarios differ systematically from the training environment. This is called a distributional shift, where 𝑃train ≠ 𝑃test. The
+when the test scenarios differ systematically from the training environment. This is called a distributional shift, where \(𝑃_{train} ≠ 𝑃_{test}\). The
 nature and magnitude of the distributional shift between training and
 testing determine the significance and difficulty of the generalization
 challenge.
 
 <br><span style="color:blue;">
-この「距離」という概念は、確率分布の言葉を用いて説明することができる。学習データは、ある分布 $P_{\text{train}}$ から抽出されたものと考えることができ、テストデータ（モデルの評価に用いる新たな入力）は、別の分布 $P_{\text{test}}$ から抽出されたものと考えることができる。標準的な評価設定では、学習データとテストデータは「独立かつ同一の分布に従う（i.i.d.）」と仮定される。「独立」とは、あるデータが抽出されたことが、他のデータが抽出される過程に影響を与えないことを意味する。また「同一の分布に従う」とは、厳密には $P_{\text{train}} = P_{\text{test}}$ であることを意味する。テストセットとは、モデルが学習時に目にしていない、同一の母集団から抽出された別のサンプルに過ぎない。もしモデルがテストセットに対して良好な性能を示すならば、それは学習データに対して過学習（すなわち、学習に用いた個々のデータ特有の性質に過剰に適合してしまうこと）を起こしているのではなく、その分布の根底にあるパターンを学習できていると推測できる。最も困難な汎化の課題は、テスト時のシナリオが学習環境と体系的に異なる場合に生じる。これを「分布シフト（distributional shift）」と呼び、この場合 $P_{\text{train}} \neq P_{\text{test}}$ となる。学習時とテスト時の間における分布シフトの性質や大きさによって、汎化という課題の重要性や難易度が決まる。
+この「距離」という概念は、確率分布の言葉を用いて説明することができる。学習データは、ある分布 \(P_{train}\) から抽出されたものと考えることができ、テストデータ（モデルの評価に用いる新たな入力）は、別の分布 \(P_{test}\) から抽出されたものと考えることができる。標準的な評価設定では、学習データとテストデータは「独立かつ同一の分布に従う（i.i.d.）」と仮定される。「独立」とは、あるデータが抽出されたことが、他のデータが抽出される過程に影響を与えないことを意味する。また「同一の分布に従う」とは、厳密には \(P_{train} = P_{test}\) であることを意味する。テストセットとは、モデルが学習時に目にしていない、同一の母集団から抽出された別のサンプルに過ぎない。もしモデルがテストセットに対して良好な性能を示すならば、それは学習データに対して過学習（すなわち、学習に用いた個々のデータ特有の性質に過剰に適合してしまうこと）を起こしているのではなく、その分布の根底にあるパターンを学習できていると推測できる。最も困難な汎化の課題は、テスト時のシナリオが学習環境と体系的に異なる場合に生じる。これを「分布シフト（distributional shift）」と呼び、この場合 \(P_{train} \neq P_{test}\) となる。学習時とテスト時の間における分布シフトの性質や大きさによって、汎化という課題の重要性や難易度が決まる。
 </span>
 </p>
 

@@ -386,13 +386,13 @@ labels) and many other tasks.
 Discriminative vs. Generative AI <span style="color:blue;">識別型AIと生成型AI</span>
 <br><br>
 Discriminative and generative methods aim to model different probability
-distributions. Let 𝑥 stand for an input (e.g., an image or a text string) and
-𝑦 for its target (e.g., a label such as “cat” or a score). A dataset consists
+distributions. Let \(𝑥\) stand for an input (e.g., an image or a text string) and
+\(𝑦\) for its target (e.g., a label such as “cat” or a score). A dataset consists
 of pairs \((𝑥, 𝑦)\) sampled from the joint distribution of inputs and targets
 (i.e., how probable each pairing is).
 
 <br><span style="color:blue;">
-識別的手法と生成的手法は、それぞれ異なる確率分布をモデル化することを目指すものである。$x$を入力（画像や文字列など）とし、$y$をそのターゲット（「猫」といったラベルやスコアなど）とする。データセットは、入力とターゲットの同時分布（すなわち、各組み合わせが生じる確率）からサンプリングされたペア $(x, y)$ によって構成される。
+識別的手法と生成的手法は、それぞれ異なる確率分布をモデル化することを目指すものである。\(x\)を入力（画像や文字列など）とし、\(y\)をそのターゲット（「猫」といったラベルやスコアなど）とする。データセットは、入力とターゲットの同時分布（すなわち、各組み合わせが生じる確率）からサンプリングされたペア \((x, y)\) によって構成される。
 </span>
 <br><br>
 
@@ -782,8 +782,8 @@ signal. In pre-training, the model is trained on vast amounts of text
 from books, news articles, web pages, and computer code. The text
 is first tokenized, or converted into discrete tokens. The model is then
 repeatedly shown sequences of tokens from the training data and asked
-to predict the next token. If we write the tokens as 𝑥1, 𝑥2, . . . , then
-after seeing the first 𝑡 tokens, which we write 𝑥1:𝑡
+to predict the next token. If we write the tokens as \(𝑥_1, 𝑥_2, . . .\) , then
+after seeing the first \(𝑡\) tokens, which we write \(𝑥_{1:𝑡}\)
 , the model outputs a
 probability distribution over its vocabulary for the next token 𝑥𝑡+1. Its
 parameters are then updated so that, in similar contexts, it will assign
@@ -795,7 +795,7 @@ humans to label the data by hand. This is what allows pre-training to
 scale to gigantic datasets including much of the open web.
 
 <br><span style="color:blue;">
-大規模言語モデル（LLM）の学習は、「事前学習」と「事後学習」という2つの段階に分けられます。これらは学習の目的や、学習の指針となるデータの性質が異なります。事前学習では、書籍、ニュース記事、ウェブページ、コンピュータコードなど、膨大な量のテキストデータを用いてモデルを学習させます。まず、テキストは「トークン」と呼ばれる個別の単位に分割（トークン化）されます。次に、学習データに含まれるトークンの並びをモデルに繰り返し提示し、その続きとなる次のトークンを予測させます。トークンを $x_1, x_2, \dots$ と表す場合、最初の $t$ 個のトークン（$x_{1:t}$ と表記）を入力すると、モデルは語彙全体に対して、次のトークン $x_{t+1}$ が出現する確率分布を出力します。そして、同様の文脈において、実際に現れたトークンに対してより高い確率が割り当てられるよう、モデルのパラメータが更新されます。この学習目的は「次トークン予測」と呼ばれ、「自己教師あり学習」の一形態です。自己教師あり学習では、人間が手作業でデータにラベルを付与する必要はなく、学習データ自体が（各シーケンスの次に続くトークンという形で）予測の正解（ターゲット）を提供します。この仕組みがあるからこそ、事前学習において、オープンなウェブ上の膨大なデータを含む、極めて巨大なデータセットを活用することが可能になるのです。
+大規模言語モデル（LLM）の学習は、「事前学習」と「事後学習」という2つの段階に分けられます。これらは学習の目的や、学習の指針となるデータの性質が異なります。事前学習では、書籍、ニュース記事、ウェブページ、コンピュータコードなど、膨大な量のテキストデータを用いてモデルを学習させます。まず、テキストは「トークン」と呼ばれる個別の単位に分割（トークン化）されます。次に、学習データに含まれるトークンの並びをモデルに繰り返し提示し、その続きとなる次のトークンを予測させます。トークンを \(x_1, x_2, \dots\) と表す場合、最初の \(t\) 個のトークン（\(x_{1:t}\) と表記）を入力すると、モデルは語彙全体に対して、次のトークン \(x_{t+1}\) が出現する確率分布を出力します。そして、同様の文脈において、実際に現れたトークンに対してより高い確率が割り当てられるよう、モデルのパラメータが更新されます。この学習目的は「次トークン予測」と呼ばれ、「自己教師あり学習」の一形態です。自己教師あり学習では、人間が手作業でデータにラベルを付与する必要はなく、学習データ自体が（各シーケンスの次に続くトークンという形で）予測の正解（ターゲット）を提供します。この仕組みがあるからこそ、事前学習において、オープンなウェブ上の膨大なデータを含む、極めて巨大なデータセットを活用することが可能になるのです。
 </span>
 </p><p>
 
@@ -1064,7 +1064,7 @@ Diffusion Models <span style="color:blue;">拡散モデル</span>
 <br><br>
 The idea behind diffusion models is that learning to remove noise from a
 corrupted input is enough to learn to generate continuous data. Write
-𝑥0 for a training image, say a photograph of a dog. During training,
+\(𝑥_0\) for a training image, say a photograph of a dog. During training,
 random noise is added to this image in small steps, resulting in noisier
 and noisier versions \(𝑥_1, . . . , 𝑥_𝑇\) ; by the last step, almost nothing of the
 initial dog is left. A model is then trained to predict, from a noisy version
@@ -1078,7 +1078,7 @@ model can be guided by additional information (such as a text prompt)
 toward the desired content.
 
 <br><span style="color:blue;">
-拡散モデルの背後にある考え方は、劣化した入力からノイズを取り除くことを学習すれば、連続的なデータを生成できるようになる、というものです。学習用画像を $x_0$（例えば、犬の写真）とします。学習の過程で、この画像にランダムなノイズが段階的に加えられていき、ノイズが徐々に増していく一連のデータ（$x_1, \dots, x_T$）が生成されます。最終段階では、元の犬の姿はほとんど残っていません。次に、ノイズが加わった状態のデータ（$x_t$）から、ノイズのない元の画像（$x_0$）を予測するようにモデルを学習させます（あるいは、加えられたノイズを予測し、それを差し引くことでも同様の結果が得られます）。学習が完了すると、このプロセスを逆方向に実行します。つまり、ランダムなノイズから生成を開始し、学習済みのノイズ除去操作を繰り返し適用することで、ノイズの中から意味のある画像が浮かび上がってくるようにするのです。拡散モデルは、各学習ステップが単純な予測問題であるため、学習が安定しやすいという特徴があります。また、生成プロセスが多くの段階的なステップを経て進むため、条件付け（制御）も容易です。各ノイズ除去ステップにおいて、モデルに追加情報（テキストプロンプトなど）を与えることで、望ましい内容の画像が生成されるよう誘導することができます。
+拡散モデルの背後にある考え方は、劣化した入力からノイズを取り除くことを学習すれば、連続的なデータを生成できるようになる、というものです。学習用画像を \(x_0\)（例えば、犬の写真）とします。学習の過程で、この画像にランダムなノイズが段階的に加えられていき、ノイズが徐々に増していく一連のデータ（\(x_1, \dots, x_T\)）が生成されます。最終段階では、元の犬の姿はほとんど残っていません。次に、ノイズが加わった状態のデータ（\(x_t\)）から、ノイズのない元の画像（\(x_0\)）を予測するようにモデルを学習させます（あるいは、加えられたノイズを予測し、それを差し引くことでも同様の結果が得られます）。学習が完了すると、このプロセスを逆方向に実行します。つまり、ランダムなノイズから生成を開始し、学習済みのノイズ除去操作を繰り返し適用することで、ノイズの中から意味のある画像が浮かび上がってくるようにするのです。拡散モデルは、各学習ステップが単純な予測問題であるため、学習が安定しやすいという特徴があります。また、生成プロセスが多くの段階的なステップを経て進むため、条件付け（制御）も容易です。各ノイズ除去ステップにおいて、モデルに追加情報（テキストプロンプトなど）を与えることで、望ましい内容の画像が生成されるよう誘導することができます。
 </span>
 </p>
 
