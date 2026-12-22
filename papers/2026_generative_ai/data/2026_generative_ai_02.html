@@ -227,8 +227,11 @@ also generalizes to unseen data.
 単なる記憶の先にある最初のステップは、訓練データと同じ統計的分布から得られる新しい入力に対処する能力です。これは機械学習の評価における標準的な枠組みであり、モデルが学習した内容を、新しいが類似した入力に対して適用できるかどうかを問うものです。Chollet (2019) に倣い、これを「局所的汎化（local generalization）」と呼びます。
 機械学習を「データから関数を学習すること」と捉えると理解しやすくなります。第1節で見たように、ニューラルネットワークには訓練中に更新される調整可能なパラメータが存在し、それらが組み合わさることで、モデルが計算する関数が定義されます。モデルは訓練例を提示されるたびに、関数の出力が学習目的によって指定された結果（LLMの事前学習の場合、その目的は「次のトークンを予測すること」です）に近づくよう、パラメータを調整していきます。したがって、モデル学習の目標とは、訓練例に適合しつつ、未知のデータに対しても汎化できるような関数を学習することであると言えます。
 </span>
-</p><p>
+</p>
 
+<center><img src="images/5.svg"></center>
+
+<p>
 Figure 5 illustrates this for a toy regression task, in which the model
 must learn a function \(𝑦 = 𝑓 (𝑥)\) mapping each input \(𝑥\) to an output
 \(𝑦\). The dashed line represents the true function from which the data
@@ -347,9 +350,11 @@ convex hull of the training data (Balestriero, Pesenti, & LeCun, 2021).
 しかし実際には、大規模な生成モデルにおいて、「補間（interpolation）」と「外挿（extrapolation）」の領域を区別することは議論の的となる。
 補間に関する直感的なイメージ――すなわち、新しい入力データが、学習データの周囲に「張り巡らされた」境界の内部に収まるという考え方――は、低次元空間では妥当だが、現代のモデルが扱うような高次元空間では、「次元の呪い」によって成立しなくなる。次元数が増加するにつれて空間の体積は指数関数的に増大し、その空間内でのデータ点は極めて疎（まばら）になるため、たとえ大規模なデータセットであっても、それは空間全体から見ればごく一部の標本に過ぎなくなる。つまり、高次元のデータセットにおいては、新しいデータ点が学習データの「凸包（convex hull）」の外側に位置する可能性が非常に高いということである（Balestriero, Pesenti, & LeCun, 2021）。
 </span>
-</p><p>
+</p>
 
+<center><img src="images/6.svg"></center>
 
+<p>
 Figure 6. Interpolation on a learned data manifold. (a) A simplified
 three-dimensional view of pixel space (which is actually very high-dimensional).
 According to the manifold hypothesis, natural images in that space tend to lie on a
@@ -392,19 +397,32 @@ that capture the data’s structure.
 <br><span style="color:blue;">
 厳密な幾何学的定義に基づけば、生成モデルは、たとえ見慣れたように見える入力に対してであっても、ほとんどの場合において「外挿」を行っていることになる。こうした状況下で、「補間」という直感的な概念を救い出す一つの方法は、「多様体仮説」（下の囲み記事を参照）に依拠することである。生データが記録される空間（画像における画素値など）は非常に高い次元を持つが、データそのものは、その空間内の、より低次元の曲面上に集中している傾向がある。優れたモデルは、この低次元の曲面を学習していると考えられる。したがって、局所的な汎化とは、学習された低次元多様体上における「補間」として捉え直すことができる。これらの多様体上に投影してみると、ほとんどのテストサンプル（モデルの評価に用いられる新しい入力）は、訓練データの「凸包」の内部に収まる可能性がある。つまり、元の高次元空間では「外挿」にあたるようなケースであっても、モデルの内部では「補間」が行われているということになる（Bonnasse-Gahot, 2022）。これは、「次元の呪い」との間に生じる見かけ上の矛盾を解消してくれるかもしれない。生成モデルは、生データの入力空間という観点から見れば厳密には「外挿」を行っているが、データの構造を捉えた学習済みの表現空間内においては、「補間」を行っている可能性があるのだ。
 </span>
-</p><p>
+</p>
 
-The Manifold Hypothesis
+<p style="background-color:rgb(230,236,244);padding:10px; margin:0;margin-left: 30px;">
+The Manifold Hypothesis <span style="color:blue;">多様体仮説</span>
+<br><br>
 A 256 × 256 color image is a point in a space with 256·256·3 ≈ 200,000
 coordinates, one per pixel color channel. If one were to sample pixel
 values at random in that space, the result would almost certainly look
 like noise rather than a meaningful image.
+
+<br><span style="color:blue;">
+256×256のカラー画像は、256×256×3（約20万）個の座標を持つ空間における1点として表現できる。ここで、各座標は画素ごとの色チャンネルに対応している。もしこの空間から画素値をランダムにサンプリングしたとしたら、その結果は意味のある画像というよりは、ほぼ間違いなくノイズのように見えるはずである。
+</span>
+<br><br>
+
 The manifold hypothesis is the idea that real-world data lies on, or very
 near, a much lower-dimensional curved surface within the input space,
 called a manifold. A manifold is a space that locally looks like ordinary
 Euclidean space. For example, the Earth is spherical but it looks like a
 flat plane from our perspective.
-2.3 Broad Generalization 29
+
+<br><span style="color:blue;">
+多様体仮説とは、現実世界のデータは、入力空間内において、それよりもはるかに低次元の曲面（これを「多様体」と呼ぶ）の上、あるいはその極めて近くに存在しているという考え方である。多様体とは、局所的には通常のユークリッド空間のように見える空間のことである。例えば、地球は球体であるが、我々の視点からは平らな平面のように見える。
+</span>
+<br><br>
+
 Studies in machine learning have found that input data, as well as the
 activations in the intermediate layers of artificial neural networks, occupy
 far fewer dimensions than the spaces in which they are represented
@@ -416,11 +434,25 @@ the viewpoint, the background, etc. If you steered a photograph along
 one of these dimensions smoothly, the resulting image would tend to
 change in a meaningful way (e.g., with the subject rotating their head)
 rather than degenerating into noise.
+
+<br><span style="color:blue;">
+機械学習の研究において、入力データや人工ニューラルネットワークの中間層における活性化は、それらが表現されている空間の次元数よりも、はるかに少ない次元数しか占めていないことが明らかになっている（Ansuini, Laio, Macke, & Zoccolan, 2019; Bonnasse-Gahot, 2022）。こうしたデータを規定する根底にある自由度の数は、「固有次元数（intrinsic dimensionality）」と呼ばれる。例えば写真を例に挙げると、考えられる自由度には、被写体、そのポーズ、照明、視点、背景などが含まれる。もし写真に対して、こうした次元の一つに沿って滑らかに変化を加えたとすれば、その結果得られる画像は、単なるノイズへと崩壊するのではなく、意味のある形で変化する（例えば、被写体が頭を回転させるなど）傾向がある。
+</span>
+<br><br>
+
 Many successful models can be understood as learning a coordinate
 system for (an approximation to) this manifold: a latent space in which
 moving a short distance corresponds to a small change in the output that
 still makes sense (e.g., turning a face slightly to the left).
-2.3 Broad Generalization
+
+<br><span style="color:blue;">
+多くの成功したモデルは、この多様体（の近似）に対する座標系を学習するものとして理解できる。すなわち、その座標系（潜在空間）において、わずかに移動することは、出力における小さな変化に対応しており、かつその変化が（例えば、顔を少し左に向けるといったように）依然として意味をなすものとなっている。
+</span>
+</p>
+
+<h3>2.3 Broad Generalization <span style="color:blue;">広範な汎化</span></h3>
+
+<p>
 Local generalization is the capacity to handle new inputs that resemble
 training examples. Broad generalization, by contrast, is the capacity to
 handle new inputs that differ from those examples in significant ways,
@@ -437,7 +469,12 @@ capture the fact that an input inside the hull can still be far from every
 training example, and one just outside it can lie near a dense cluster of
 training examples. If generalization is a spectrum, it is helpful to think
 about how far a new input lies from the training data.
-30 2 Generation and Generalization
+
+<br><span style="color:blue;">
+局所的な汎化（local generalization）とは、訓練データと類似した新しい入力に対処する能力を指す。対照的に、広範な汎化（broad generalization）とは、訓練データとは大きく異なる新しい入力に対処する能力であり、そこでは単に既存のパターンを組み合わせたり統合したりするだけでは不十分となる（Chollet, 2019を参照）。これには、例えば、学習した規則を新しい文脈に適用すること（10進法での算術を学んだ後に9進法で計算を行うなど）や、訓練中には見ら​​れなかったような構造を持つ問題を解くことなどが含まれる。局所的な汎化と広範な汎化の区別は、概ね「補間（interpolation）」と「外挿（extrapolation）」の区別に対応する。前節で見たように、もし多様体仮説（manifold hypothesis）が正しいとすれば、この区別は高次元空間においても維持される。なぜなら、学習された多様体上では、ほとんどの新しい入力が訓練データの「凸包（convex hull）」の内部に収まる可能性があるからである。しかし、これは二者択一的な区別であり、多様体上であっても、あらゆる入力は凸包の「内側」か「外側」のどちらかに分類されてしまう。これでは、「凸包の内部にあっても、どの訓練データからも遠く離れている可能性がある」という事実や、「凸包のすぐ外側であっても、訓練データが密集している領域の近くに位置している可能性がある」という事実を捉えることができない。もし汎化というものをスペクトル（連続的な広がり）として捉えるならば、新しい入力が訓練データからどれだけ離れているかを考えることが有益である。
+</span>
+</p><p>
+
 In practice, generative models tend to perform more reliably when
 a test input is close to several training examples in the learned representation space, where they can match and blend known patterns (i.e.,
 interpolate in a loose sense). Their performance tends to get worse as
@@ -445,6 +482,12 @@ the distance from the training examples increases and more extrapolation is requ
 inputs that seem novel (those that happen to be close to the training
 distribution in latent space), but fail on simple variations that are too
 far from it.
+
+<br><span style="color:blue;">
+実際には、生成モデルは、テスト入力が学習済みの表現空間において複数の学習データに近い場合に、より安定して機能する傾向がある。この場合、モデルは既知のパターンを照合し、それらを組み合わせる（広義には「補間」を行う）ことができるからである。一方、学習データからの距離が遠くなり、より高度な「外挿」が求められるようになると、モデルの性能は低下しがちである。このことは、一見すると新規に見える入力（潜在空間において学習データの分布に近いもの）には対応できても、学習データの分布から大きく離れた、わずかなバリエーションを持つ入力に対しては失敗してしまうという現象を説明している。
+</span>
+</p><p>
+
 We can elucidate this notion of distance in the language of probability distributions. The training data can be thought of as drawn from
 a distribution 𝑃train and the test data (the new inputs on which we
 evaluate the model) from a distribution 𝑃test. In the standard evaluation
@@ -460,6 +503,13 @@ when the test scenarios differ systematically from the training environment. Thi
 nature and magnitude of the distributional shift between training and
 testing determine the significance and difficulty of the generalization
 challenge.
+
+<br><span style="color:blue;">
+この「距離」という概念は、確率分布の言葉を用いて説明することができる。学習データは、ある分布 $P_{\text{train}}$ から抽出されたものと考えることができ、テストデータ（モデルの評価に用いる新たな入力）は、別の分布 $P_{\text{test}}$ から抽出されたものと考えることができる。標準的な評価設定では、学習データとテストデータは「独立かつ同一の分布に従う（i.i.d.）」と仮定される。「独立」とは、あるデータが抽出されたことが、他のデータが抽出される過程に影響を与えないことを意味する。また「同一の分布に従う」とは、厳密には $P_{\text{train}} = P_{\text{test}}$ であることを意味する。テストセットとは、モデルが学習時に目にしていない、同一の母集団から抽出された別のサンプルに過ぎない。もしモデルがテストセットに対して良好な性能を示すならば、それは学習データに対して過学習（すなわち、学習に用いた個々のデータ特有の性質に過剰に適合してしまうこと）を起こしているのではなく、その分布の根底にあるパターンを学習できていると推測できる。最も困難な汎化の課題は、テスト時のシナリオが学習環境と体系的に異なる場合に生じる。これを「分布シフト（distributional shift）」と呼び、この場合 $P_{\text{train}} \neq P_{\text{test}}$ となる。学習時とテスト時の間における分布シフトの性質や大きさによって、汎化という課題の重要性や難易度が決まる。
+</span>
+</p>
+
+<p>
 Figure 7 gives an intuitive example of the distinction. A text-to-image
 model correctly generated an image for the prompt “A pelican riding a
 bicycle” (Figure 7a). This is arguably a form of local generalization: the
@@ -470,27 +520,37 @@ riding a pelican,” defaulting to the same common arrangement of an
 agent riding a vehicle (Figure 7b). The seven-year-old child of one of
 the authors, in contrast, drew the absurd scene without difficulty when
 given the same prompt (Figure 7c). In other words, the model seems
-to have latched onto a strong statistical correlation in its training data
-2.3 Broad Generalization 31
-(a) “A pelican riding a
-bicycle”
-(AI generated)
-(b) “A bicycle riding a
-pelican”
-(AI generated)
-(c) “A bicycle riding a
-pelican”
-(generated by a
-seven-year-old human)
+to have latched onto a strong statistical correlation in its training data (agents ride vehicles, not the other way around), without learning the
+riding relation in a form abstract enough to extrapolate to inputs that
+violate the pattern. These are out-of-distribution inputs, that is, inputs
+subject to the kind of distributional shift just described.
+
+<br><span style="color:blue;">
+図7は、この違いを直感的に示す例である。あるテキストから画像を生成するモデルは、「自転車に乗るペリカン」というプロンプトに対して、適切な画像を生成した（図7a）。これは、いわば「局所的な汎化」の一形態と言える。学習データには、この特定の組み合わせの画像は含まれていなかったかもしれないが、何らかの主体（多くは人間）が自転車に乗っている画像は多数含まれていたはずだからだ。しかし、我々のテストにおいて、このモデルは「ペリカンに乗る自転車」という、主語と目的語を入れ替えたプロンプトに対しては失敗した。モデルは、主体が乗り物に乗るという、学習データにおいて一般的な構成をそのまま適用してしまったのである（図7b）。対照的に、著者の一人の7歳になる子供は、同じプロンプトを与えられた際、その不条理な光景を難なく描き出した（図7c）。言い換えれば、このモデルは学習データに含まれる強力な統計的相関（主体が乗り物に乗るものであり、その逆ではない）に依存してしまっており、「主体が乗り物に乗る」という関係性を、そのパターンから逸脱した入力にまで適用できるほど抽象的な形で学習できていないと考えられる。これらは「分布外（out-of-distribution）」の入力、すなわち、前述したような分布のシフト（変化）が生じている入力である。
+</span>
+</p>
+
+<center><img src="images/7.png"></center>
+<p style="padding-left:4em">
+(a) 「自転車に乗るペリカン」 (AIにより生成された)<br>
+(b) 「ペリカンに乗る自転車」 (AIにより生成された)<br>
+(c) 「ペリカンに乗る自転車」 (7歳のヒトが描いた)<br>
+</p>
+
+<p>
 Figure 7. The limits of local generalization. Outputs of OpenAI’s text-to-image
 model gpt-image-1, tested in 2025, for the prompt “A pelican riding a bicycle” (a)
 and “A bicycle riding a pelican” (b). A seven-year-old child made a conceptually
 correct drawing for the inverted prompt on the first try (c).
-(agents ride vehicles, not the other way around), without learning the
-riding relation in a form abstract enough to extrapolate to inputs that
-violate the pattern. These are out-of-distribution inputs, that is, inputs
-subject to the kind of distributional shift just described.
-2.3.1 Methodological Challenges with Behavioral Evaluation
+
+<br><span style="color:blue;">
+図7. 局所的な汎化の限界。2025年にテストされたOpenAIのテキストから画像を生成するモデル「gpt-image-1」による出力。「自転車に乗るペリカン」（a）および「ペリカンに乗る自転車」（b）というプロンプトに対する結果である。一方、7歳の子供は、この逆のプロンプト（ペリカンに乗る自転車）に対して、概念的に正しい絵を一度で描き出した（c）。
+</span>
+</p>
+
+<h4>2.3.1 Methodological Challenges with Behavioral Evaluation <span style="color:blue;">行動評価における方法論的課題</span></h4>
+
+<p>
 Whether a model will generalize out-of-distribution is largely an empirical question that can only be settled after training, by testing how
 models perform on challenging tasks. Behavioral evaluation has a long
 history in AI. The Turing test, for example, purports to evaluate whether
@@ -498,12 +558,17 @@ a system is intelligent through conversation alone, without access to its
 internal workings. Today researchers typically assess AI systems with
 benchmarks, standardized tests designed to measure specific capabilities
 and to allow quantitative comparison across systems and over time.
+
+<br><span style="color:blue;">
+モデルが学習データに含まれない未知のデータに対して汎化能力を発揮できるかどうかは、大部分が経験的な問題であり、学習を終えた後に、困難なタスクに対するモデルの性能をテストすることによってのみ明らかにできるものである。AIの分野において、振る舞いに基づく評価には長い歴史がある。例えばチューリング・テストは、システムの内部構造に立ち入ることなく、対話のみを通じてそのシステムに知能があるかどうかを評価しようとするものだ。今日、研究者たちは一般的に、ベンチマークを用いてAIシステムを評価している。ベンチマークとは、特定の能力を測定し、システム間や経時的な比較を定量的に行えるように設計された、標準化されたテストのことである。
+</span>
+</p><p>
+
 When a model performs well on a benchmark designed to assess
-some capacity 𝜙, we might be tempted to conclude that it straightforwardly possesses 𝜙. In fact, several factors can defeat that inference.
+some capacity \(𝜙\), we might be tempted to conclude that it straightforwardly possesses 𝜙. In fact, several factors can defeat that inference.
 First, LLMs are trained on internet-scale datasets that may well include
 benchmark items, their solutions, or closely related material. This leakage of test data into training data, by chance or by design, is known
 as contamination. Contamination allows models to achieve high scores
-32 2 Generation and Generalization
 through memorization or shallow interpolation, rather than by exercising the capacity the benchmark was designed to measure. This can be
 hard to avoid since simple variations of test items, such as paraphrases,
 can evade detection methods based on string matching (S. Yang, Chiang,
@@ -512,6 +577,13 @@ appears to have been contaminated with solutions from the competitive
 programming platform Codeforces, and the model performed considerably worse on problems released after its training cutoff (the date
 after which no new data entered its training set) than on earlier ones
 (Roberts, Thakur, Herlihy, White, & Dooley, 2024).
+
+<br><span style="color:blue;">
+ある能力（\(𝜙\)）を評価するために設計されたベンチマークにおいて、モデルが高い性能を示した場合、そのモデルが単純にその能力𝜙を備えていると結論づけたくなるかもしれない。しかし実際には、そのような推論を成り立たなくさせる要因がいくつか存在する。
+第一に、大規模言語モデル（LLM）はインターネット規模のデータセットを用いて学習されるが、そこにはベンチマークの項目やその解答、あるいはそれらと密接に関連する資料が含まれている可能性がある。このように、偶然か意図的かを問わず、テストデータが学習データに混入してしまう現象は「コンタミネーション（汚染）」と呼ばれる。コンタミネーションが生じると、モデルは本来評価すべき能力を発揮するのではなく、単なる記憶や表面的な補間によって高いスコアを獲得できてしまう。テスト項目を言い換えるといった単純な変更を加えるだけでも、文字列の一致に基づく検出手法をすり抜けることが可能なため、こうした事態を防ぐことは困難である（S. Yang, Chiang, Zheng, Gonzalez, & Stoica, 2023）。例えば、GPT-4の学習データには、競技プログラミングプラットフォーム「Codeforces」の解答が含まれていた（コンタミネーションが生じていた）と見られる。実際、GPT-4は、学習データの収集が打ち切られた時点（それ以降のデータは学習セットに含まれていない時点）よりも後に公開された問題に対して、それ以前の問題と比べて著しく低い性能を示した（Roberts, Thakur, Herlihy, White, & Dooley, 2024）。
+</span>
+</p><p>
+
 Second, competition on leaderboards incentivizes researchers to
 optimize models for benchmark scores rather than for the capacities the
 benchmarks are meant to measure. This is an instance of Goodhart’s
@@ -529,6 +601,12 @@ on high lexical overlap between the premise and the hypothesis. On
 a modified benchmark that controls for these shortcuts, the models’
 performance plummeted, revealing that they were effectively “right for
 the wrong reasons.”
+
+<br><span style="color:blue;">
+第二に、リーダーボード上での競争は、研究者に対し、ベンチマークが本来測定しようとしている能力を高めることよりも、ベンチマークのスコアを最適化するよう動機づけてしまう。これは「グッドハートの法則」の一例である。すなわち、「ある指標が目標となってしまうと、それはもはや優れた指標ではなくなる」というものである（Goodhart, 1984）。こうした「（評価の仕組みを）出し抜くような振る舞い（ゲーミング）」は、ベンチマーク上では優れた成績を収めながらも、本来評価すべき能力は備えていないモデルを生み出すことにつながりかねない。第三に、データ汚染や意図的な最適化が行われていない場合であっても、モデルはデータに含まれる表層的な規則性を利用することで、高い性能を達成してしまうことがある。例えば、自然言語推論のベンチマークは、ある前提文に対して仮説文が「含意」関係にあるか、「矛盾」関係にあるか、あるいは「中立」であるかを判断するモデルの能力を評価するように設計されている。McCoy, Pavlick, and Linzen (2019) は、こうしたベンチマークにおけるモデルの高スコアが、前提文と仮説文の間で語彙の重複が多いといった、表層的なヒューリスティクスに依存している可能性があることを明らかにした。こうした「近道」を排除するように調整されたベンチマークで評価すると、モデルの性能は著しく低下した。これは、モデルが「間違った理由でたまたま正解していた」に過ぎないことを示している。
+</span>
+</p><p>
+
 This relates to the familiar distinction in cognitive science between
 performance and competence (Chomsky, 1965). Performance refers to
 behavior on a specific task, while competence refers to the underlying
@@ -540,12 +618,17 @@ other way. Performance failures are routinely discounted as evidence of
 lacking competence when they can be attributed to interfering factors:
 limits on working memory, attention, or motivation, or task demands
 unrelated to the target capacity. This double dissociation comes with a
-2.3 Broad Generalization 33
 few caveats. First, some cognitive scientists question whether there is an
 absolute gap between performance and competence (Tomasello, 2003).
 Second, hypotheses about performance limitations need independent
 empirical support, lest they be invoked ad hoc to preserve a theory in
 the face of disconfirmation (Theakston, Lieven, Pine, & Rowland, 2001).
+
+<br><span style="color:blue;">
+これは、認知科学においてよく知られている「パフォーマンス（遂行）」と「コンピテンス（能力）」の区別に関連している（Chomsky, 1965）。パフォーマンスとは特定の課題における行動を指し、コンピテンスとは、そのような行動を生み出す根底にある能力を指す。この両者は、どちらの方向においても乖離し得る。先ほど見たように、あるシステムが、本来評価しようとしていたコンピテンスを備えていないにもかかわらず、何らかの別の理由によって課題を遂行できてしまう場合がある。人間心理学においては、この区別は逆の形でも当てはまる。課題の遂行に失敗した場合であっても、その原因が、ワーキングメモリの制限、注意や動機づけの問題、あるいは評価対象の能力とは無関係な課題上の要求といった「妨害要因」に帰せられるのであれば、その失敗は「コンピテンスの欠如」の証拠とはみなされないのが通例である。こうした二重の乖離（ダブル・ディソシエーション）については、いくつか留意すべき点がある。第一に、パフォーマンスとコンピテンスの間に絶対的な隔たりが存在するのかどうかを疑問視する認知科学者もいる（Tomasello, 2003）。第二に、パフォーマンスの制限に関する仮説には、独立した実証的裏付けが必要である。さもなければ、理論が反証された際に、その理論を維持するためだけの「その場しのぎ（ad hoc）」な説明として利用されてしまう恐れがあるからである（Theakston, Lieven, Pine, & Rowland, 2001）。
+</span>
+</p><p>
+
 With that proviso, the dissociation between performance and competence can be applied to AI systems in both directions (Millière &
 Rathkopf, 2026). Just as we should discount successes that stem from
 contamination or shortcuts, we should not conclude from failures alone
@@ -557,6 +640,12 @@ lower measured performance independently of the capacity being assessed, especia
 to the evaluation setting can bring out the missing performance, which
 suggests that the capacity was present but masked by the demands of
 the task.
+
+<br><span style="color:blue;">
+この点を前提とした上で、「パフォーマンス（遂行）」と「コンピテンス（能力）」の乖離という考え方は、AIシステムに対しても双方向から適用できる（Millière & Rathkopf, 2026）。データ汚染やショートカット（近道的な解法）に起因する成功を割り引いて考えるべきであるのと同様に、失敗のみをもって、そのモデルに能力が欠けていると結論づけるべきではない。パフォーマンス上の誤りの中には、評価手法に起因するアーティファクト（評価の枠組みがもたらす歪み）によるものも存在し得る（Firestone, 2020）。例えばHuとFrank（2024）は、評価の形式（モデルが回答を生成しなければならないのか、それとも選択肢から選ぶのか、といった点）が、評価対象の能力とは無関係に、測定されるパフォーマンスを低下させ得ることを示している。これは特に小規模なモデルにおいて顕著である。こうしたケースでは、評価設定をわずかに調整するだけで、それまで見られなかったパフォーマンスを引き出せる場合がある。これは、本来その能力は備わっていたものの、タスクの要求事項によって隠蔽されていたことを示唆している。
+</span>
+</p><p>
+
 Behavioral evidence, then, is generally defeasible: performance on
 benchmarks, successful or not, underdetermines conclusions about competence. The problem is acute for claims of broad generalization in large
 generative models, which are trained on internet-scale datasets (in the
@@ -576,8 +665,15 @@ data. Both aim to create conditions in which success cannot easily be
 attributed to memorization, contamination, or shortcuts, and failure
 is more likely to be due to a real limitation than to an auxiliary task
 demand.
-34 2 Generation and Generalization
-2.3.2 Generalization to Counterfactual Tasks
+
+<br><span style="color:blue;">
+行動に基づく証拠は、一般に覆される可能性がある。ベンチマークにおけるパフォーマンスが良好であれ不良であれ、それだけではモデルの「能力」について確固たる結論を下すには不十分だからである。この問題は、インターネット規模のデータセット（大規模言語モデル〈LLM〉の場合、数兆語に及ぶ）で学習された大規模生成モデルにおいて、広範な汎化能力を主張する際に特に深刻となる。学習過程で事実上あらゆるトピック、問題、問いの形式に触れている可能性のあるモデルに対して、その学習データの分布外（アウト・オブ・ディストリビューション）にあると保証できるタスクを見つけることは困難である。そのようなモデルが新しいタスクで優れた結果を出したとき、それは真に広範な汎化能力の証拠なのだろうか。それとも、包括的な学習データ分布の範囲内における、限定的な汎化に過ぎないのだろうか。柔軟な問題解決のように見えるものも、実際には、見慣れた問題が別の形で提示されたものを認識しているだけかもしれない。
+研究者は、この問題に対処するために二つの戦略をとっている。第一の戦略は、「反事実的」なタスクを設計することである。これは一般的なタスクに似せつつも、モデルが学習データの中で遭遇した可能性が低い新たなバリエーションを導入するものである。第二の戦略は、制御されたデータセットを用いてモデルを一から学習させ、学習データとテストデータの間に意図的な分布のズレ（ディストリビューション・シフト）を設けることである。どちらの戦略も、成功が単なる記憶、データの混入（コンタミネーション）、あるいは「近道（ショートカット）」によるものとは見なされにくい状況を作り出すことを目的としている。また、失敗した場合には、それが付随的なタスク要件によるものではなく、モデルの真の限界に起因する可能性が高まるように設計されている。
+</span>
+</p>
+
+<h4>2.3.2 Generalization to Counterfactual Tasks <span style="color:blue;">反事実的タスクへの汎化</span></h4>
+<p>
 The most straightforward way to test for broad generalization in trained
 models, such as LLMs, is to evaluate them on counterfactual tasks. This
 involves taking a standard task on which models perform well and
@@ -587,6 +683,12 @@ a superficially similar but structurally different variation that requires
 a different procedure. Either variation should leave humans who can
 solve the original task largely unaffected, and a model capable of broad
 generalization should likewise be able to adapt.
+
+<br><span style="color:blue;">
+LLM（大規模言語モデル）をはじめとする学習済みモデルにおいて、広範な汎化能力を検証する最も直接的な方法は、反事実的なタスクを用いて評価することである。具体的には、モデルが十分にこなせる標準的なタスクを対象とし、以下のいずれかの方法でそのタスクに変化を加える。すなわち、(1) 構造は類似しているが見た目が異なるバリエーション（同じ一般的な手順で解くことが可能）、あるいは (2) 見た目は類似しているが構造が異なるバリエーション（異なる手順を必要とする）を作成する。いずれのバリエーションであっても、元のタスクを解ける人間であれば、その変化によって大きく戸惑うことはないはずである。同様に、広範な汎化能力を備えたモデルであれば、こうした変化にも適応できるはずである。
+</span>
+</p><p>
+
 A simple example of the first type is arithmetic. Language models are
 trained on large quantities of text containing calculations in base 10, so
 a counterfactual test might ask them to add in base 9 or base 11 instead,
@@ -602,6 +704,12 @@ standard alphabet. The counterfactual test was to present the same
 problems with a permuted alphabet (e.g., ‘a’ followed by ‘z’, ‘z’ by ‘x’, and
 so on), which leaves the abstract transformation unchanged. Human
 performance stayed high across alphabet variations, while the LLMs’ performance fell sharply as the alphabet departed from the standard one.
+
+<br><span style="color:blue;">
+第一のタイプの単純な例として、算術が挙げられる。言語モデルは、10進法での計算を含む膨大な量のテキストを用いて学習されている。そこで、「反事実的テスト」として、9進法や11進法での加算をモデルに行わせるという手法が考えられる。これらの進法では、加算のルール（繰り上がりなど）は共通しているものの、計算の閾値や使用される記号が異なる。Z. Wuら（2024）の研究によると、GPT-4のような大規模言語モデル（LLM）は、10進法における2桁の加算であればほぼ完璧にこなせるが、9進法になるとその精度は著しく低下する。簡単な理解度チェックの結果から、GPT-4は新しいルールを解析（把握）することはできているものの、それを適用する際の信頼性は大幅に低いことが示唆された。もう一つの例として、類推（アナロジー）による推論が挙げられる。LewisとMitchell（2024）は、「『abc』が『abd』に変化する場合、『ijk』はどう変化するか？」（答えは『ijl』）といった、文字列を用いた類推問題で言語モデルをテストした。GPT-4のようなモデルは、標準的なアルファベットを用いた場合、こうした問題に対してかなりの精度で解答できる。ここで行われた反事実的テストでは、アルファベットの順序を入れ替えた（例えば、『a』の次に『z』が来るといった具合の）設定で同様の問題が出題された。この場合、根底にある抽象的な変換ルールは変わらない。人間の場合、アルファベットの構成が変わっても高いパフォーマンスを維持できたのに対し、LLMのパフォーマンスは、アルファベットが標準的なものから離れるにつれて急激に低下した。
+</span>
+</p><p>
+
 Variations of the second type can be even more revealing, since
 making a problem easier can cause a model to fail. Malek et al. (2025)
 built a dataset of “Unpuzzles” by taking well-known, difficult logic
@@ -612,13 +720,18 @@ reasoning procedure of the original puzzle to the new one and ignored
 the trivial solution that was presented. Another example is the case of
 Theory of Mind (ToM), the capacity to attribute mental states to oneself
 and others and to recognize that these states may differ from one’s
-2.3 Broad Generalization 35
 own. Kosinski (2023) reported that GPT-3.5 performed comparably
 to nine-year-old children on classic false belief tasks adapted from
 developmental psychology. However, Ullman (2023) showed that it
 failed on trivial alterations of the tasks that preserved the requirement
 to track what a character knows in a story but changed whether the
 character’s belief is false.
+
+<br><span style="color:blue;">
+2番目のタイプのバリエーションは、さらに多くのことを明らかにしてくれる可能性がある。というのも、問題を易しくすることが、かえってモデルの失敗を招くことがあるからだ。Malekら（2025）は、よく知られた難解な論理パズルをあえて単純化し、「アンパズル（Unpuzzles）」と呼ぶデータセットを構築した。例えば、パズルの最初の文で答えを明示してしまうといった具合である。元のパズルを解けたモデルであっても、こうした単純化されたバリエーションでは失敗することが多かった。その理由は、モデルが元のパズルで学習した推論手順をそのまま新しい問題に適用してしまい、提示されている単純な答えを無視してしまったからである。もう一つの例として、「心の理論（Theory of Mind: ToM）」が挙げられる。これは、自分や他者の心的な状態を推測し、それらの状態が自分自身のものとは異なる可能性があることを認識する能力のことである。Kosinski（2023）は、発達心理学で用いられる古典的な「誤信念課題」において、GPT-3.5が9歳児と同程度の成績を示したと報告した。しかしUllman（2023）は、この課題にわずかな変更を加えた場合、モデルが失敗することを示した。その変更とは、物語の中の登場人物が何を知っているかを追跡するという要件は維持しつつ、その登場人物の信念が「誤っている」かどうかという点だけを変えるというものだった。
+</span>
+</p><p>
+
 Why do models exhibit these failures? One explanation, developed
 by McCoy, Yao, Friedman, Hardy, and Griffiths (2024a), appeals to
 their training objective, which for pre-trained language models is to
@@ -634,7 +747,14 @@ data, within which it interpolates well and outside which it extrapolates
 poorly. McCoy, Yao, Friedman, Hardy, and Griffiths (2024b) find that
 these sensitivities shrink, but persist, in OpenAI’s o1, a model trained
 specifically for reasoning (see Section 4.2 for discussion).
-2.3.3 Generalization Under Controlled Distributional Shift
+
+<br><span style="color:blue;">
+なぜモデルはこうした失敗を示すのだろうか。McCoy, Yao, Friedman, Hardy, and Griffiths (2024a) による説明の一つは、モデルの学習目的に着目している。事前学習済み言語モデルの学習目的は、膨大なデータセットに含まれる統計的パターンに基づき、シーケンス内の次のトークンを予測することである。学習プロセスは、学習データに照らして確率が高い解決策をモデルに選ばせるようバイアスをかける。一方、反事実的なタスクは、その性質上、確率が極めて低い。アルファベットの順序を入れ替えたもの、9進法による算術、ペリカンに乗る自転車（図7）といった例は、いずれも統計的に極めて稀である。一般的な統計パターンに従うよう最適化されたモデルは、たとえその根底にある論理が単純であっても、そうしたパターンが崩れると対応に苦慮する可能性がある。このことは、生成モデルの能力が学習データの分布と密接に関連していることを示唆している。すなわち、モデルは学習データの分布内であれば適切に補間（interpolation）できるが、その分布外では外挿（extrapolation）がうまくいかないのである。McCoy, Yao, Friedman, Hardy, and Griffiths (2024b) によれば、推論に特化して学習されたOpenAIのモデル「o1」においても、こうした感応性（特定のパターンへの依存性）は軽減されるものの、依然として残存していることが明らかになっている（詳細は第4.2節を参照）。
+</span>
+</p>
+
+<h4>2.3.3 Generalization Under Controlled Distributional Shift <span style="color:blue;">制御された分布シフト下での汎化</span></h4>
+<p>
 Counterfactual tasks provide clues about the limits of generalization
 in large pre-trained models, but a more systematic approach is often
 needed to pin down what a given architecture can and cannot learn
@@ -644,11 +764,16 @@ model has seen, so that they can test it on inputs that differ from the
 training data in a chosen way. Instead of drawing training and test sets at
 random from the same distribution, as in the i.i.d. setting, they partition
 the data so that the split tests a particular kind of generalization.
+
+<br><span style="color:blue;">
+反事実的なタスクは、大規模な事前学習済みモデルにおける汎化の限界についての手がかりを与えてくれる。しかし、特定のアーキテクチャがどのような汎化を学習できて、どのような汎化が学習できないのかを正確に特定するには、より体系的なアプローチが必要となることが多い。2つ目の戦略として、慎重に設計されたデータセットを用いてモデルをゼロから学習させる手法がある。この手法をとれば、モデルが学習時にどのようなデータに触れたかを研究者が制御できるため、学習データとは意図的に異なる入力を用いてモデルをテストすることが可能になる。i.i.d.（独立同分布）の状況下のように、同一の分布から学習データとテストデータをランダムに抽出するのではなく、特定の種類の汎化を検証できるようにデータを分割するのである。
+</span>
+</p><p>
+
 The main target of this research has been compositional generalization, the ability to parse and produce novel combinations of familiar
 elements. In language, the principle of compositionality says that the
 meaning of a complex expression is determined by the meanings of
 its parts and the way they are syntactically combined (Partee, 1984).
-36 2 Generation and Generalization
 The principle helps explain two features of language. The first is productivity: speakers can produce and understand a potentially infinite
 number of novel sentences from a finite stock of words and rules. The
 second is systematicity: any speaker who understands “Jerry loves Paul”
@@ -660,6 +785,12 @@ The failure on the inverted pelican prompt (Figure 7b) can be seen as a
 failure of systematicity: a compositional system would apply its grasp of
 the riding relation to any configuration of relata, however improbable
 the resulting scene.
+
+<br><span style="color:blue;">
+本研究の主な対象は、「構成的汎化（compositional generalization）」、すなわち、馴染みのある要素を組み合わせて、これまでに出会ったことのない新しい表現を解析・生成する能力である。言語学における「構成性の原理（principle of compositionality）」によれば、複雑な表現の意味は、その構成要素の意味と、それらが統語的にどのように組み合わされているかによって決定される（Partee, 1984）。この原理は、言語の二つの特徴を説明する助けとなる。第一は「生産性（productivity）」であり、これは、限られた語彙と規則から、理論上無限の新しい文を生成・理解できるという性質である。第二は「体系性（systematicity）」である。例えば、「ジェリーはポールを愛している（Jerry loves Paul）」という文を理解できる話者は、「ポールはジェリーを愛している（Paul loves Jerry）」という文も理解できる。なぜなら、「ジェリー」や「ポール」といった要素が持つ意味的寄与と、「XはYを愛している」という関係構造を把握していれば、その知識を応用して、行為者（愛する側）と被行為者（愛される側）に別の要素を当てはめることができるからである。図7bに示す「逆向きのペリカン」に関するプロンプトでの失敗は、この「体系性」の欠如と見なすことができる。構成的なシステムであれば、「乗る（riding）」という関係性に関する理解を、対象となる要素のどのような組み合わせに対しても適用できるはずであり、たとえその結果として生じる情景が極めてありそうもないものであったとしても、それは変わらない。
+</span>
+</p><p>
+
 Compositionality has long divided the two main paradigms in AI,
 classical symbolic architectures and connectionism, the approach underlying modern neural networks. Symbolic systems are compositional by
 design, since they manipulate and compose discrete symbols according
@@ -670,6 +801,12 @@ productivity of human language and thought, or, if they do account for
 these properties, it is because they implement a classical architecture.
 The linguistic abilities of modern LLMs have revived the debate over
 whether neural networks achieve genuine compositional generalization.
+
+<br><span style="color:blue;">
+「構成性（compositionality）」は、AIにおける二つの主要なパラダイム、すなわち古典的な記号的アーキテクチャと、現代のニューラルネットワークの基盤となっているコネクショニズムを、長きにわたって分かつ論点となってきた。記号システムは、明示的な統語規則に従って離散的な記号を操作・構成するものであるため、その設計上、構成的である。フォドールとピリシン（Fodor and Pylyshyn, 1988）は、コネクショニズムに対してあるジレンマを突きつけたことで知られている。すなわち、ニューラルネットワークが構成的なアーキテクチャを欠いているのであれば、人間が持つ言語や思考の体系性や生産性を説明することはできない。一方で、もしそれらがこれらの特性を説明できるのだとすれば、それは古典的なアーキテクチャを実装しているからに他ならない、というものである。現代の大規模言語モデル（LLM）が示す言語能力は、ニューラルネットワークが真の意味での「構成的汎化（compositional generalization）」を実現しているのかどうかという議論を、再び呼び起こしている。
+</span>
+</p><p>
+
 To test this, researchers use controlled distributional shifts, often
 with synthetic datasets (Lake & Baroni, 2018). A classic example is SCAN,
 which maps simple commands to action sequences. During training, a
@@ -682,10 +819,15 @@ jump jump has apparently not learned the compositional rule, even
 if it can recombine familiar fragments of the commands seen during
 training. The recurrent networks Lake and Baroni originally tested
 almost entirely failed in this way.
+
+<br><span style="color:blue;">
+これを検証するために、研究者らは（多くの場合、合成データセットを用いて）制御された分布シフトを利用する（Lake & Baroni, 2018）。その典型的な例が「SCAN」であり、これは単純な命令をアクションの系列へと写像するものである。学習中、モデルは「jump（ジャンプ）」という命令に対して「jump」というアクションが対応する例や、「walk twice（2回歩く）」という命令に対して「walk walk」というアクションが対応する例に接するかもしれない。学習後、モデルは「jump twice（2回ジャンプする）」といった、これまでに出現したことのない命令を用いてテストされる。人間にとって、この課題は極めて容易である。私たちは、「jump」に対して「twice」が適用されれば、それは「jump」というアクションを繰り返すことを意味すると、即座に推論できるからだ。もしニューラルネットワークが「jump jump」という出力を生成できないのであれば、たとえ学習時に見聞きした命令の断片を組み替えることができたとしても、そのネットワークは「構成規則」を学習できていないとみなされる。LakeとBaroniが当初検証したリカレントネットワークは、ほぼ例外なく、こうした点で失敗した。
+</span>
+</p><p>
+
 Research on compositional generalization in neural networks has
 since produced mixed results, and their interpretation is debated. We
 can distinguish two aspects of compositional generalization: lexical
-2.3 Broad Generalization 37
 generalization, where known items (e.g., words) are placed in new
 positions within familiar structures (e.g., sentence structures), and
 structural generalization, where known items are presented in new
@@ -708,6 +850,12 @@ were tied to word positions. When these artifacts are neutralized by
 meaning-preserving changes to the logical forms and to the training
 sentences, standard transformers do much better on some structural
 generalization tests.
+
+<br><span style="color:blue;">
+ニューラルネットワークにおける「構成的汎化（compositional generalization）」に関する研究は、これまで一貫しない結果をもたらしており、その解釈をめぐっては議論が続いている。構成的汎化には、大きく分けて2つの側面がある。一つは「語彙的汎化」であり、これは既知の要素（単語など）が、馴染みのある構造（文構造など）の中で新しい位置に配置されるものである。もう一つは「構造的汎化」であり、これは既知の要素が、学習時には見られなかった新しい構造の中に配置されるものである。標準的なTransformerモデルは、人工的なベンチマークを用いた語彙的汎化のテストではほぼ完璧な精度を達成するが、YaoとKoller（2022）の研究によると、BARTやT5といったモデルは、構造的汎化のテストではほとんど全く機能しないことが明らかになった。こうしたベンチマークでは、モデルは各文を、その意味を表す形式的な表現（論理形式）へと変換することが求められる。あるテストでは、学習データに含まれる文において、前置詞句（「テーブルの上で」など）の入れ子構造は最大でも2段階まで（例：「Avaは、テーブルの上のボウルの中にあるボールを見た」）であったのに対し、テストデータでは、より深く入れ子になった文（例：「Avaは、床の上のテーブルの上のボウルの中にあるボールを見た」）が出題された。また別のテストでは、学習データでは前置詞句が目的語にのみ付加されていた（例：「Noahは、皿の上のケーキを食べた」）のに対し、テストデータでは主語にのみ付加されていた（例：「テーブルの上のケーキが燃えた」）。しかし、こうした失敗の結果は誤解を招く可能性がある。Z. Wu、Manning、およびPotts（2023）によれば、こうした失敗が生じるのは、モデルがベンチマークの論理形式に含まれる表面的なアーティファクト（例えば、単語の位置と結びついた変数名など）を拾ってしまっているからである。論理形式や学習データに対して、意味を変えることなくこうしたアーティファクトを取り除くような修正を加えると、標準的なTransformerモデルであっても、一部の構造的汎化テストにおいて大幅に優れた性能を示すようになる。
+</span>
+</p><p>
+
 Other researchers have explored training methods that encourage
 compositional generalization. One such method is meta-learning, or
 learning to learn better by generalizing from exposure to many related learning tasks. Lake and Baroni (2023) report that a standard
@@ -721,14 +869,20 @@ debated, however. Critics argue that the model’s success remains brittle
 (Goodale & Mascarenhas, 2026; Woydt et al., 2025). It fails on trivial
 variations of learned structures, is sensitive to arbitrary features of the
 input (e.g., the specific mapping between labels and meanings), and
-38 2 Generation and Generalization
 cannot generalize beyond the structural constraints of its meta-training
 distribution (e.g., to a greater number of repetitions). In their view,
 these failures show once again that the model has acquired a sophisticated form of pattern matching rather than structure-sensitive rules
 or compositional competence in the classical sense. The debate thus
 turns on whether this kind of pattern matching or idealized rule-like
 competence better characterizes human compositional generalization.
-2.4 Beyond Behavioral Evaluation
+
+<br><span style="color:blue;">
+他の研究者たちは、構成的汎化（compositional generalization）を促進する学習手法を模索してきた。その一つがメタ学習であり、これは多数の関連する学習タスクを経験し、そこから汎化を行うことで「よりうまく学習する方法」を習得する手法である。LakeとBaroni（2023）は、ランダムに生成された多様な構成的タスクの連続（「構成性のためのメタ学習（meta-learning for compositionality）」、略してMLC）を用いて標準的なTransformerを訓練したところ、そのモデルが、わずかな例から新しいミニ言語の構成規則を推論できるようになることを報告している。指示に従う新しいタスクにおいて、MLCで訓練された彼らのモデルは人間の精度と同等の性能を示した。さらに、人間らしい応答データを用いて訓練した場合には、人間特有の帰納的バイアスや誤りのパターンまで再現した。これらは、完全な体系性からは逸脱することもあるものである。しかし、この研究がFodorとPylyshynのジレンマにおける「第一の角（問題の側面）」を回避できているかどうかについては議論がある。批判的な論者たちは、このモデルの成功は依然として脆いものであると指摘している（Goodale & Mascarenhas, 2026; Woydt et al., 2025）。例えば、学習済みの構造に対して些細な変更を加えると失敗してしまうほか、入力の恣意的な特徴（ラベルと意味の特定の対応関係など）に敏感であり、メタ学習時の分布における構造的制約を超えて汎化すること（例えば、繰り返しの回数を増やすといった場合）ができない。彼らの見解では、こうした失敗は、モデルが「構造を捉えた規則」や「古典的な意味での構成的能力」を獲得したのではなく、高度なパターンマッチングの一形態を獲得したに過ぎないことを改めて示している。したがって、この議論の焦点は、人間の構成的汎化をより適切に説明できるのは、こうしたパターンマッチングなのか、それとも理想化された規則的な能力なのか、という点にある。
+</span>
+</p>
+
+<h3>2.4 Beyond Behavioral Evaluation <span style="color:blue;">行動評価のその先へ</span></h3>
+<p>
 Counterfactual tasks and controlled distributional shifts improve on
 naive benchmarks, since they minimize contamination and expose shortcuts, but they may still have blind spots. For example, success on a welldesigned counterfactual task provides stronger evidence of competence
 than success on a standard benchmark, but it cannot conclusively settle
@@ -751,10 +905,15 @@ corroborate claims about emergent ToM in LLMs, for example whether
 abilities linked to ToM in human development, such as understanding
 irony and sarcasm, emerge together with false belief performance across
 successive stages of an LLM’s training.
+
+<br><span style="color:blue;">
+反事実的課題や制御された分布シフトは、汚染（データの混入）を最小限に抑え、ショートカット（安易な解法）を露呈させるため、単純なベンチマークよりも優れている。しかし、それでもなお死角が存在する可能性がある。例えば、適切に設計された反事実的課題における成功は、標準的なベンチマークでの成功よりも高い能力の証拠となるが、その背後にあるプロセスがどのようなものかという点について、決定的な結論を下せるわけではない。Hu, Sosa, and Ullman (2025) は、たとえ大規模言語モデル（LLM）が、古典的な「心の理論（ToM）」課題の難易度の高いバリエーションにおいて人間と同等の成績を収めたとしても、それをもってLLMが人間と同様のToMプロセスを行っていると結論づけることはできない、と論じている。人間のToMには、他者の心のシミュレーションや因果モデリングが含まれている可能性があり、こうしたプロセスは未知の状況に対しても柔軟に適用できるものである。一方、生成モデルであれば、原理的には、学習データ内のパターンを記憶し、それらを補間することで、同じ課題成績を達成することが可能である。第2.1節で論じた「ブロックヘッド（Blockhead）」の議論と同様に、ToMテストの構成概念妥当性（測定しようとしているものを実際に測定できているかという点）は、単に入力と出力の対応関係だけでなく、その出力を生成するアルゴリズムや表現に依存する。人間においてToMを中核的な社会認知能力とみなすべき根拠は他にも存在する。例えば、ToMが発達の早い段階で現れることや、多くの見解において、それがエージェント（主体）に特有の能力であり、かつ一般的な知能とは切り離し可能であることなどが挙げられる。Huら (2025) が示唆するように、LLMにToMが創発したという主張を裏付けるためには、同様の証拠が必要となるかもしれない。具体的には、人間の発達過程においてToMと関連している能力（皮肉や嫌味の理解など）が、LLMの学習が進むにつれて、「誤信念（false belief）」課題の成績向上と同時に現れるかどうか、といった検証が求められるだろう。
+</span>
+</p><p>
+
 A related strategy, the signature-testing approach, examines distinctive patterns of failure as well as success. It comes from comparative
 and developmental psychology, where characteristic patterns of error
 and bias (“signatures”) are used to compare psychological capacities
-2.4 Beyond Behavioral Evaluation 39
 across species and, increasingly, across biological and artificial systems
 (Taylor, Bastos, Brown, & Allen, 2022). When a model is trained only on
 successful task performance, the spontaneous emergence of distinctive
@@ -763,6 +922,12 @@ underlying process. But LLM pre-training includes ample examples of
 characteristic human errors, to which model performance is implicitly
 fit, so the reproduction of human biases is at best weak evidence that
 LLMs use the processes that generate those errors in human judgment.
+
+<br><span style="color:blue;">
+これに関連する手法として、「シグネチャー・テスティング（特徴的パターン検証）」というアプローチがある。これは、成功だけでなく、失敗に見られる独特なパターンを検討するものである。この手法は比較心理学や発達心理学に由来しており、そこでは誤りやバイアスの特徴的なパターン（「シグネチャー」）を用いて、種間における心理的能力が比較されてきた。近年では、生物学的システムと人工システムの間で比較を行う際にも、この手法が用いられるようになっている（Taylor, Bastos, Brown, & Allen, 2022）。もしモデルがタスクの「成功」のみに基づいて学習されたのであれば、そこから独特な誤りが自発的に生じることは、そのモデルと人間が根底にあるプロセスを共有していることの強力な証拠となり得る。しかし、大規模言語モデル（LLM）の事前学習には、人間特有の誤りの例が豊富に含まれており、モデルの性能はそれらに暗黙のうちに適合させられている。したがって、人間が示すバイアスがモデルによって再現されたとしても、それは、LLMが人間の判断において誤りを生み出すのと同じプロセスを用いていることを示す証拠としては、極めて弱いものに過ぎない。
+</span>
+</p><p>
+
 Most of these limitations are inherent to behavioral evaluation as
 such. Behavioral evidence, even when combined with careful reasoning
 about training data and architectural constraints, is often insufficient
@@ -773,6 +938,9 @@ model’s performance. Answering that question requires looking “inside”
 the model; this is the goal of mechanistic interpretability, which is the
 subject of our next section.
 
+<br><span style="color:blue;">
+こうした制約の多くは、行動評価という手法そのものに内在するものです。行動に関する証拠は、たとえ学習データやアーキテクチャ上の制約に関する慎重な考察と組み合わせたとしても、LLM（大規模言語モデル）ベースのシステムに何が可能で何が不可能かという本質的な問いに決着をつけるには、不十分であることが少なくありません。入出力パターンのみから能力を推測するのではなく、モデルのパフォーマンスの背後にどのような表現や計算が存在するのかを問うことができます。この問いに答えるには、モデルの「内部」を覗き見る必要があります。これこそが「メカニスティックな解釈可能性（mechanistic interpretability）」の目指すところであり、次のセクションではこのテーマを取り上げます。
+</span>
 </p>
     </body>
 </html>

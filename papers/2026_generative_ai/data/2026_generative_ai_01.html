@@ -83,7 +83,7 @@ closely through mechanisms that are both unlike our own and more
 brittle (we return to this view in Section 2.2).
 
 <br><span style="color:blue;">
-人工知能研究は、それまで生物学的（とりわけ人間）な知能を必要としていた問題を解決できる計算システムを構築することを目指している。このプロジェクトの起源は1940年代のアラン・チューリングの研究にまで遡り、現代的な形としては、人工知能という学問分野を確立した1956年のダートマス・ワークショップに端を発する。同ワークショップの提案書には、「機械に言語を使わせ、抽象概念や概念を形成させ、現在では人間にしかできないような問題を解決させ、さらには機械自身を改善させる」という野心的な目標が掲げられていた（McCarthy, Minsky, Rochester, & Shannon, 2006）。これらの目標に向けた研究の進展は一様ではなく、途中でいくつかの大きな挫折も経験してきた。しかし、ここ10年ほどの間には、かつてないほどの進歩を遂げたと言えるだろう。一方で、こうした成果がダートマス・ワークショップで掲げられた野心的な目標に向けた真の進歩を反映しているのか、それとも単に、人間とは異なるメカニズムを用い、かつ人間よりも脆い（壊れやすい）手法によって、力技で人間の行動をより精巧に模倣しているに過ぎないのか、という疑問を呈する声もある（この見解については、2.2節で改めて論じる）。
+人工知能研究は、それまで生物学的（とりわけ人間）な知能を必要としていた問題を解決できる計算システムを構築することを目指している。このプロジェクトの起源は1940年代のアラン・チューリングの研究にまで遡り、現代的な形としては、人工知能という学問分野を確立した1956年のダートマス・ワークショップに端を発する。同ワークショップの<a href="https://boyoyon.github.io/HTMLs_translated_to_Japanese/papers/1955_DARTMOUTH_SUMMER_RESEARCH/1955_A_PROPOSAL_FOR_THE_DARTMOUTH_SUMMER_RESEARCH_PROJECT_ON_ARTIFICIAL_INTELLIGENCE.html">提案書</a>には、「機械に言語を使わせ、抽象概念や概念を形成させ、現在では人間にしかできないような問題を解決させ、さらには機械自身を改善させる」という野心的な目標が掲げられていた（McCarthy, Minsky, Rochester, & Shannon, 2006）。これらの目標に向けた研究の進展は一様ではなく、途中でいくつかの大きな挫折も経験してきた。しかし、ここ10年ほどの間には、かつてないほどの進歩を遂げたと言えるだろう。一方で、こうした成果がダートマス・ワークショップで掲げられた野心的な目標に向けた真の進歩を反映しているのか、それとも単に、人間とは異なるメカニズムを用い、かつ人間よりも脆い（壊れやすい）手法によって、力技で人間の行動をより精巧に模倣しているに過ぎないのか、という疑問を呈する声もある（この見解については、2.2節で改めて論じる）。
 </span>
 </p><p>
 
@@ -183,9 +183,11 @@ that the image shows the letter T rather than the letter L.
 多くの研究者は、脳の情報処理の仕組みを何らかの抽象度で模倣することによって、進歩がもたらされるのではないかと期待していた。
 現代の機械学習において主流となっている手法は、生物の神経系から着想を得た（ただし、あくまで大まかな着想に過ぎない）「人工ニューラルネットワーク（ANN）」を用いるものである（図1）。ニューラルネットワークは、入力（画像や文章など）を出力（ラベルや数値による推定値など）へと変換するための、層状のシステムである。各層には、数値としての「活性値」を持つ単純なユニットが多数配置されている。ある層のユニットは、その活性値を次の層のユニットへと伝達する。このとき、各活性値がどの程度重視されるかは、接続の「重み」によって決まる。入力層は、入力を数値の形に符号化する。図1の例では、3×3ピクセルの画像に対して、1ピクセルにつき1つずつ、計9個のユニットが割り当てられている。1つまたは複数の中間層（「隠れ層」とも呼ばれる）では、前の層から送られてきた活性値に対して重み付けを行い、それらの総和が計算される。さらに通常、この重み付けされた総和に対して「非線形変換」が適用される。これは、総和の値を修正する単純な操作であり、例えば負の値を抑制したり、非常に大きな値を圧縮したりといった処理を行う。（重み付けされた総和のみに基づく操作は「線形」と呼ばれる。重み付けされた総和をさらに重み付けして合計しても、結局は単なる重み付けされた総和にしかならない。そのため、非線形な操作を伴わない場合、入力層と出力層の間にどれだけ多くの中間層を積み重ねたとしても、ネットワーク全体としては単一の層と同じ計算しか行えないことになる。）最後に、出力層が最終的な活性値を予測結果へと変換する。この例で言えば、入力された画像が「L」ではなく「T」である確率、といった形である。
 </span>
-</p><p>
+</p>
 
+<center><img src="images/1.svg"></center>
 
+<p>
 Figure 1. A simple discriminative neural network classifying a 3 × 3 grayscale
 image as the letter T or the letter L. Each pixel value in the input image (0 = black,
 1 = white) is mapped to the activation of one unit in the network’s input layer. This
@@ -221,8 +223,11 @@ that lowers the loss the fastest.
 <br><span style="color:blue;">
 ネットワークが「学習する」とは、その重み（およびその他の調整可能なパラメータ）が、出力がタスクにより適合するように調整されることを指す。この間、ネットワークのアーキテクチャ――すなわち層、ユニット、および接続の数や配置――は固定されたままである。この調整プロセスは、「損失関数」と呼ばれる規則に基づいて行われる。損失関数は、ネットワークの現在の回答が正解からどれだけ離れているかを数値化するものである。図1に示す画像分類器の例で言えば、これは、誤った文字に対してネットワークがどれだけの確率を割り当ててしまったか、ということに概ね相当する。学習の過程では、この損失が平均的に小さくなるよう、ネットワークのパラメータが段階的に調整されていく。現代のニューラルネットワークでは、このプロセスに「勾配降下法」が用いられる。具体的には、「バックプロパゲーション（誤差逆伝播法）」と呼ばれる手順に従い、出力層から各層を遡る形で、各重みをわずかに変化させたときに損失がどう変化するか（これを「勾配」と呼ぶ）を計算する（Rumelhart, McClelland, & the PDP Research Group, 1986）。そして、損失を最も急速に減少させる方向へ、各重みが少しずつ修正されるのである。
 </span>
-</p><p>
+</p>
 
+<center><img src="images/2.svg"></center>
+
+<p>
 Figure 2. A simplified loss landscape with two parameters. Higher loss is
 depicted with darker shading. (a) The loss drawn as a 3D landscape where height
 represents the error for each setting of the two parameters. Gradient descent
@@ -374,7 +379,9 @@ labels) and many other tasks.
 <br><span style="color:blue;">
 つい最近まで、ニューラルネットワークの多くは識別タスクのために構築されてきた。これは、画像（画素値のグリッドとして表現されるものなど）が入力された際、あらかじめ定められた選択肢の中から正しいラベルを割り当てるようにネットワークを訓練するものである（図1）。一方、生成ネットワークはこれとは異なる種類のタスクに向けて訓練される。入力に対してラベルを割り当てるのではなく、訓練データの構造――すなわち、対象とする領域において何が、どのようなバリエーションで一般的に生じるのか――を学習する。これにより、同じ統計的分布に従う、新しい、もっともらしいデータを生成できるようになる。例えば大規模言語モデル（LLM）は、ある要素の並び（シーケンス）が与えられたとき、その次に続く要素（おおまかに言えば次の単語）を予測するように訓練される。そして、この予測を繰り返すことで、一貫性のあるテキストを生成する。また画像生成モデルの場合は、純粋なノイズ（ランダムな画素値の集合）から出発し、段階的にノイズを取り除いていくことで、そのノイズの中から意味のある画像を作り出すように訓練されることがある。機械学習の歴史において、現実的かつ多様な出力を生成できるほど複雑なデータをモデル化することは、分類タスクを行うことよりもはるかに困難であった。しかし今日では、生成モデルは極めて汎用性が高く、それ自体を（ラベルを生成させることで）分類タスクや、その他多くのタスクに利用することが可能となっている。
 </span>
-</p><p>
+</p>
+
+<p style="background-color:rgb(230,236,244);padding:10px; margin:0;margin-left: 30px;">
 
 Discriminative vs. Generative AI <span style="color:blue;">識別型AIと生成型AI</span>
 <br><br>
@@ -402,12 +409,12 @@ inputs 𝑥 are generated, or how common different kinds of input are.
 
 Generative models are trained to learn a distribution over the data themselves: either the marginal distribution \(𝑝(𝑥)\), how the inputs are distributed; or the joint distribution \(𝑝(𝑥, 𝑦)\), how inputs and targets covary.
 Generative models can also be used for prediction or classification because
-a joint distribution determines a conditional one, but their distinctive capability is the synthesis of new data: having learned \(𝑝(𝑥)\( (or \(𝑝(𝑥, 𝑦)\)), they
-can generate a new 𝑥 that resembles those in their training distribution.
+a joint distribution determines a conditional one, but their distinctive capability is the synthesis of new data: having learned \(𝑝(𝑥)\)(or \(𝑝(𝑥, 𝑦)\)), they
+can generate a new \(𝑥\) that resembles those in their training distribution.
 
 <br><span style="color:blue;">
-生成モデルは、データそのものの分布を学習するように訓練される。具体的には、入力がどのように分布しているかを示す周辺分布 $p(x)$、あるいは入力とターゲットがどのように共変動するかを示す同時分布 $p(x, y)$ を学習する。
-同時分布は条件付き分布を決定するため、生成モデルは予測や分類にも利用できる。しかし、生成モデルの際立った能力は、新しいデータを合成できる点にある。すなわち、$p(x)$（あるいは $p(x, y)$）を学習することで、訓練データの分布に含まれるものと類似した、新たな $x$ を生成できるのである。
+生成モデルは、データそのものの分布を学習するように訓練される。具体的には、入力がどのように分布しているかを示す周辺分布 \(p(x)\)、あるいは入力とターゲットがどのように共変動するかを示す同時分布 \(p(x, y)\) を学習する。
+同時分布は条件付き分布を決定するため、生成モデルは予測や分類にも利用できる。しかし、生成モデルの際立った能力は、新しいデータを合成できる点にある。すなわち、\(p(x)\)（あるいは \(p(x, y)\)）を学習することで、訓練データの分布に含まれるものと類似した、新たな \(x\) を生成できるのである。
 </span>
 <br><br>
 
@@ -449,8 +456,11 @@ their patterns of use.
 今日の言語モデルは、言語モデリングに対する確率的なアプローチという長い伝統の流れを汲むものである。その先駆けとして、クロード・シャノン（Claude Shannon）が1948年に発表した、文字や単語の統計を用いて英語を近似する試みが挙げられる。
 この伝統において、言語モデルは言語単位の並びに対して確率を割り当てる。その手法は一般的に、コーパス（言語データ集）に基づき、ある言語単位の直前に現れる要素を考慮した上で、その単位が出現する確率を推定するというものである。例えば、音声認識の分野で長年用いられてきた「nグラムモデル」（Jelinek, 1997）では、直前の限られた範囲の単語（トライグラムモデルであれば直前の2単語など）のみを参照して確率を近似し、コーパス内での各並びの出現頻度を数え上げることで、条件付き確率を推定する。20世紀半ばの言語学には、これに関連する考え方として「分布仮説（distributional hypothesis）」が登場した。ゼリグ・ハリス（Zellig Harris, 1954）やJ. R. ファース（J. R. Firth）らは、単語の意味の重要な側面は、その「分布特性」、すなわちその単語が出現する文脈から推論できると論じた。ファース（Firth, 1957）は、この考え方を「単語は、それと共に現れる語によって知ることができる（You shall know a word by the company it keeps!）」という格言で巧みに表現した。この考え方は、膨大なテキストデータにおける共起パターンを通じて、意味的な関係性を経験的に研究するアプローチの根拠となっている。さらに、こうした「分布」に関する情報は、幾何学的に表現することも可能である。具体的には、単語を多次元空間上のベクトル（数値の並びであり、空間内の点の座標と見なせるもの）として符号化することで、単語の使われ方のパターンが似ているほど、空間上での距離が近くなるように配置できるのである。
 </span>
-</p><p>
+</p>
 
+<center><img src="images/3.svg"></center>
+
+<p>
 Figure 3. Words as vectors. In this toy example, each word is embedded as a
 two-dimensional vector. (a) Words from a text corpus are represented as vectors.
 (b) The same vectors drawn as arrows in a vector space. Similar words point in
@@ -482,7 +492,9 @@ while walking − walked + swam lies close to swimming.
 <br><span style="color:blue;">
 こうした考え方は、文脈から単語を予測するために各単語のベクトル表現を学習する、いわゆる「単語埋め込み（word embedding）」モデルの核心となりました。その初期の重要な例として、Bengioら（2003）によるニューラル確率言語モデルが挙げられます。このモデルは、各単語のベクトルを学習すると同時に、直前の固定数の単語のベクトルから次の単語を予測するニューラルネットワークを構築するものでした。このようなモデルでは、単語を離散的な記号として扱うのではなく、数万から数十万語に及ぶ語彙数に対して比較的小さな次元数を持つベクトル（すなわち「埋め込み」）として各単語を表現します（図3）。その後の研究により、こうした学習された表現には興味深い幾何学的な規則性が存在することが明らかになりました。単語埋め込みモデルのベクトル空間において、意味的あるいは統語的な関係の一部が、ベクトル間の一定の差分（オフセット）として現れるのです（Mikolov, Yih, & Zweig, 2013）。Mikolovら（2013）が提案した「Word2Vec」モデルは、こうした表現を大規模かつ低コストで学習することを可能にしました。さらに同モデルは、単純なベクトル演算によって、こうした規則性の多くを抽出できることを示しました。例えば、「king（王）− man（男）＋ woman（女）」のベクトルは「queen（女王）」のベクトルに近く、「walking（歩いている）− walked（歩いた）＋ swam（泳いだ）」のベクトルは「swimming（泳いでいる）」のベクトルに近い、といった具合です。
 </span>
-</p><p>
+</p>
+
+<p style="background-color:rgb(230,236,244);padding:10px; margin:0;margin-left: 30px;">
 
 Vector Embeddings and Vector Spaces <span style="color:blue;">ベクトル埋め込みとベクトル空間</span>
 <br><br>
@@ -595,7 +607,33 @@ architectures had to pass all contextual dependencies, see Jurafsky & Martin, 20
 </span>
 </p>
 
+<center><img src="images/4.svg"></center>
+
 <p>
+Figure 4. Transformer architecture and self-attention. (a) Each token in the input
+sequence is encoded as a vector that is progressively updated as it passes through
+a stack of layers or transformer blocks, each containing a self-attention component
+and a fully connected network (or MLP) that update the vector at each token
+position. The vector carried from one layer to the next, accumulating these
+changes, is called the residual stream. One block is shown in detail for the final
+token (bold); the corresponding vectors at the other token positions are truncated
+for clarity. After the final block, the unembedding layer converts the final vector
+into scores for possible next tokens, and a softmax function converts these scores
+into probabilities. (b) Schematic attention weights for one self-attention head (one
+of several attention mechanisms that run side by side in each block) when
+processing the current token “of.” Arcs connect it to the tokens it attends to, with
+thicker arcs indicating greater weight; here, the greatest weights fall on the earlier
+“times” and “of.” Unlike the fixed weights in Figure 1, these attention weights are
+computed anew for each input.
+
+
+<br><span style="color:blue;">
+図4. Transformerアーキテクチャとセルフアテンション。(a) 入力シーケンス内の各トークンはベクトルとしてエンコードされる。このベクトルは、層（またはTransformerブロック）が積み重なった構造を通過する過程で段階的に更新されていく。各ブロックにはセルフアテンション・コンポーネントと全結合ネットワーク（MLP）が含まれており、これらが各トークン位置におけるベクトルを更新する。層から層へと受け渡され、こうした変化が蓄積されていくベクトルは「残差ストリーム（residual stream）」と呼ばれる。図では、最後のトークン（太字）に対応するブロックが詳細に示されており、他のトークン位置におけるベクトルは、図を見やすくするために省略されている。最後のブロックを通過した後、アンエンベディング（unembedding）層が最終的なベクトルを「次に続く可能性のあるトークン」のスコアへと変換し、さらにソフトマックス関数がそれらのスコアを確率へと変換する。(b) 現在のトークン「of」を処理する際の、セルフアテンション・ヘッド（各ブロック内で並列に動作する複数のアテンション機構の一つ）におけるアテンション重みの模式図。アテンションが向けられているトークンとの間が弧（線）で結ばれており、線が太いほど重みが大きいことを示す。この例では、より前方に位置する「times」や「of」に対して大きな重みが割り当てられている。図1の固定された重みとは異なり、これらのアテンション重みは入力ごとに新たに計算される。
+</span>
+</p>
+
+
+<p style="background-color:rgb(230,236,244);padding:10px; margin:0;margin-left: 30px;">
 Transformer Architecture <span style="color:blue;">トランスフォーマー・アーキテクチャー</span>
 
 <br><br>
@@ -623,7 +661,7 @@ token (top). The signal passes through three stages:
 このモデルはトークンの列（下部）を読み取り、次のトークン（上部）を予測する。信号は3つの段階を経て伝わる。
 </span>
 </p><p>
-<div class="styleBullet">
+<div class="styleBullet" style="background-color:rgb(230,236,244);padding:10px; margin:0;margin-left: 30px;">
 <ul><li>
 
 1. The embedding layer converts each token from the input sequence
@@ -661,7 +699,7 @@ of syntactic or semantic dependencies between tokens. Their contributions are th
 vector.
 
 <br><span style="color:blue;">
-
+マルチヘッド・セルフアテンションは、トークン位置をまたいで情報が伝達されるようにするためのメカニズムである。各トークン位置において、モデルは先行するトークンとの関連性を計算し、そのスコアに基づいて、それらのトークンから情報を抽出・統合して、現在のトークンのベクトルに取り込む。この処理を行う個々のメカニズムを「セルフアテンション・ヘッド」と呼ぶ。各ブロック内には複数のヘッドが並列して配置される（これが「マルチヘッド」の由来である）。すべてのアテンション・ヘッドは同一のコンテキストを参照するが、各ヘッドは、何が現在のトークンに関連しているか、そして他のトークンから何を抽出するかを判断するための独自の学習を行う。その結果、それぞれのアテンション・ヘッドが、トークン間の異なる種類の統語的あるいは意味的な依存関係に特化することが可能となる。そして、各ヘッドによる寄与が統合され、各トークンのベクトルを更新するための単一の要素としてまとめられる。
 </span>
 </li><br><li>
 
@@ -673,7 +711,7 @@ token’s own representation gets refined.
 
 
 <br><span style="color:blue;">
-
+フィードフォワードコンポーネントは、図1に示すような全結合ネットワークであり、多層パーセプトロン（MLP）とも呼ばれます。これは、各トークンのベクトルを独立して処理するものです。セルフアテンションがトークン間での情報交換を担う仕組みであるのに対し、MLPは、各トークン自身の表現を洗練させるための仕組みだと言えます。
 </span>
 </li></ul>
 </li><br><li>
@@ -687,19 +725,22 @@ the figure, predicting “times”).
 
 
 <br><span style="color:blue;">
-
+最後のトランスフォーマーブロックを通過した後、各位置のベクトルはアンエンベディング層に入力されます。この層では、（重み付き和を通じて）語彙に含まれるトークンごとに1つのスコアが算出されます。続いて、「ソフトマックス」と呼ばれる正規化のステップを経て、これらのスコアが確率に変換されます。テキスト生成時には、モデルは入力シーケンスの最後のトークン位置における確率を用いて、シーケンスに続く次のトークンを選択します（図の例では、「times」というトークンが予測されています）。
 </span>
 </li></ul></div>
 </p>
-<p>
+<p style="background-color:rgb(230,236,244);padding:10px; margin:0;margin-left: 30px;">
 
-(b) Self-attention
+(b) Self-attention <span style="color:blue;">自己注意</span>
 <br><br>
 A single self-attention head updates the representation at each token
 position by combining information from earlier token positions. This
 involves two steps:
 
-<div class="styleBullet">
+<br><span style="color:blue;">
+単一のセルフアテンションヘッドは、それより前のトークン位置からの情報を組み合わせることで、各トークン位置における表現を更新します。これには2つのステップが含まれます。
+</span>
+<div class="styleBullet" style="background-color:rgb(230,236,244);padding:10px; margin:0;margin-left: 30px;">
 <ul><li>
 • Deciding where to look (information routing). For the current token,
 the attention head assigns a relevance score to every earlier token
@@ -708,7 +749,7 @@ attention weights that add up to one, so the head must divide a fixed
 amount of attention among the earlier tokens.
 
 <br><span style="color:blue;">
-
+どこに注目すべきかを決定する（情報ルーティング）。アテンションヘッドは、現在のトークンに対して、入力シーケンス内のそれ以前のすべてのトークンに「関連度スコア」を割り当てる。ソフトマックス関数によって、これらのスコアは合計が1になる「アテンション重み」に変換される。つまり、アテンションヘッドは、限られた量のアテンションを、それ以前の各トークンに分配しなければならないということである。
 </span>
 </li><br><li>
 
@@ -719,37 +760,18 @@ these transformed signals, and adds the result back into the current
 token’s vector (i.e., the residual stream).
 
 <br><span style="color:blue;">
-
+何を移動させるか（情報の転移）を決定する。入力シーケンス内の各先行トークンは、まず学習済みの線形変換を介して処理される。この変換によって、アテンションヘッドがそのトークンから抽出できる情報の種類が選択され、その形式が調整される。続いて、アテンションヘッドは、こうして変換された各信号の重み付き和を計算し、その結果を現在のトークンのベクトル（すなわち、残差ストリーム）に加算する。
 </span>
 </li></ul></div>
 </p>
 
-<p>
+<p style="background-color:rgb(230,236,244);padding:10px; margin:0;margin-left: 30px;">
 In the example shown, the token “of ” places most weight on the earlier
 tokens “times” and “of,” which helps the model continue the parallel
 structure of “best of times . . . worst of . . . ”.
-</p>
-
-<p>
-Figure 4. Transformer architecture and self-attention. (a) Each token in the input
-sequence is encoded as a vector that is progressively updated as it passes through
-a stack of layers or transformer blocks, each containing a self-attention component
-and a fully connected network (or MLP) that update the vector at each token
-position. The vector carried from one layer to the next, accumulating these
-changes, is called the residual stream. One block is shown in detail for the final
-token (bold); the corresponding vectors at the other token positions are truncated
-for clarity. After the final block, the unembedding layer converts the final vector
-into scores for possible next tokens, and a softmax function converts these scores
-into probabilities. (b) Schematic attention weights for one self-attention head (one
-of several attention mechanisms that run side by side in each block) when
-processing the current token “of.” Arcs connect it to the tokens it attends to, with
-thicker arcs indicating greater weight; here, the greatest weights fall on the earlier
-“times” and “of.” Unlike the fixed weights in Figure 1, these attention weights are
-computed anew for each input.
-
 
 <br><span style="color:blue;">
-
+示されている例では、トークン「of」が、それより前に現れたトークン「times」や「of」に最も大きな重みを置いています。これにより、モデルは「best of times . . . worst of . . . 」という並列構造を維持し続けることができています。
 </span>
 </p>
 
@@ -773,7 +795,7 @@ humans to label the data by hand. This is what allows pre-training to
 scale to gigantic datasets including much of the open web.
 
 <br><span style="color:blue;">
-
+大規模言語モデル（LLM）の学習は、「事前学習」と「事後学習」という2つの段階に分けられます。これらは学習の目的や、学習の指針となるデータの性質が異なります。事前学習では、書籍、ニュース記事、ウェブページ、コンピュータコードなど、膨大な量のテキストデータを用いてモデルを学習させます。まず、テキストは「トークン」と呼ばれる個別の単位に分割（トークン化）されます。次に、学習データに含まれるトークンの並びをモデルに繰り返し提示し、その続きとなる次のトークンを予測させます。トークンを $x_1, x_2, \dots$ と表す場合、最初の $t$ 個のトークン（$x_{1:t}$ と表記）を入力すると、モデルは語彙全体に対して、次のトークン $x_{t+1}$ が出現する確率分布を出力します。そして、同様の文脈において、実際に現れたトークンに対してより高い確率が割り当てられるよう、モデルのパラメータが更新されます。この学習目的は「次トークン予測」と呼ばれ、「自己教師あり学習」の一形態です。自己教師あり学習では、人間が手作業でデータにラベルを付与する必要はなく、学習データ自体が（各シーケンスの次に続くトークンという形で）予測の正解（ターゲット）を提供します。この仕組みがあるからこそ、事前学習において、オープンなウェブ上の膨大なデータを含む、極めて巨大なデータセットを活用することが可能になるのです。
 </span>
 </p><p>
 
@@ -791,20 +813,21 @@ can often generate fluent text and respond sensibly to many prompts
 statistical patterns in language: spelling and syntax, regularities of
 style and discourse, and some associations that reflect facts in their
 training data. During “inference,” that is, when the trained model is
-used, the prompt provides the context 𝑥1:𝑡
+used, the prompt provides the context \(𝑥_{1:𝑡}\)
 . The model selects a likely
-continuation token 𝑥𝑡+1, appends it to the context, and repeats the
-process on the extended sequence 𝑥1:𝑡+1, producing text (or code) that
+continuation token \(𝑥_{𝑡+1}\), appends it to the context, and repeats the
+process on the extended sequence \(𝑥_{1:𝑡+1}\), producing text (or code) that
 is statistically plausible given the prompt. This iterative procedure is
 known as autoregression, since the model takes its own previous outputs
 as input to predict the next one.
 
 <br><span style="color:blue;">
-
+例えば、モデルに「the cat is on the」というトークン列が与えられ、データセットにおける次のトークンが「mat」であると仮定します。モデルが次のトークンとして「mat」に割り当てた確率が低いほど、モデルが受けるペナルティ（損失）は大きくなります。モデルのパラメータは最初はランダムに設定されるため、初期の予測精度は偶然当たる程度に過ぎません。学習の過程で、勾配降下法を用いてパラメータを少しずつ調整することで、学習データ全体にわたってこうしたペナルティを減少させていきます。数兆回に及ぶ「次のトークンを予測する」という学習プロセスを繰り返すことで、「ベースモデル」と呼ばれるものが構築されます。ベースモデルは、言語における統計的なパターン（綴りや構文、文体や談話の規則性、学習データ内の事実を反映した関連性など）を学習しているため、流暢な文章を生成したり、プロンプト（モデルに入力されるテキスト）に対して適切な応答を返したりすることが可能です。「推論」、すなわち学習済みのモデルを使用する段階では、プロンプトがコンテキスト \(𝑥_{1:𝑡}\) として機能します。モデルは、続くトークンとして可能性の高い \(𝑥_{𝑡+1}\) を選択してコンテキストに追加し、拡張されたシーケンス \(𝑥_{1:𝑡+1}\) に対して同じ処理を繰り返します。これにより、プロンプトに基づいた、統計的に妥当なテキスト（またはコード）が生成されます。モデルが自身の過去の出力を入力として次の予測を行うこの反復的な手順は、「自己回帰（autoregression）」と呼ばれます。
 </span>
-</p><p>
+</p>
 
-Vocabulary and Tokenization
+<p>
+Vocabulary and Tokenization <span style="color:blue;">語彙とトークン化</span>
 <br><br>
 Language models process discrete units called tokens, which need not
 map onto whole words or individual characters. The model’s vocabulary
@@ -812,27 +835,70 @@ is its fixed list of allowed tokens, each paired with an integer called a
 token ID. Tokenization is the procedure that splits a text string into tokens
 from the vocabulary and maps each to its ID, so that a language model
 can process it.
+
+
+<br><span style="color:blue;">
+言語モデルは「トークン」と呼ばれる離散的な単位を処理する。これらのトークンは、必ずしも単語全体や個々の文字と一対一で対応しているわけではない。言語モデルにおける「語彙（ボキャブラリー）」とは、使用可能なトークンをまとめた固定のリストであり、各トークンには「トークンID」と呼ばれる整数が割り当てられている。テキスト文字列を語彙に含まれるトークンへと分割し、それぞれを対応するIDに変換する手順を「トークン化」と呼び、これによって言語モデルはテキストを処理できるようになる。
+</span>
 <br><br>
 Suppose a tokenizer’s vocabulary contains tokens like the, ␣cat (where
 ␣ marks a preceding space), ␣is, and ␣on, each with a token ID. Then
 the text
-the cat is on the mat
+
+<br><span style="color:blue;">
+トークナイザーの語彙に、the、␣cat（␣は前のスペースを表す）、␣is、␣onなどのトークンがあり、それぞれにトークンIDが割り当てられているとします。すると、
+テキストは
+</span>
+
+\[
+\text{the cat is on the mat}
+\]
+
 might be tokenized as:
-the → 314, ␣cat → 9274, ␣is → 318,
-␣on → 389, ␣the → 262, ␣mat → 15623.
+<br><span style="color:blue;">
+次のようにトークン化される可能性がある：
+</span>
+
+\[
+\text{the → 314, ␣cat → 9274, ␣is → 318,}
+\]
+
+\[
+\text{␣on → 389, ␣the → 262, ␣mat → 15623.}
+\]
+
 What the model’s embedding layer receives is the integer sequence
+
+<br><span style="color:blue;">
+モデルの埋め込み層が受け取るのは、整数のシーケンスである。
+</span>
+
+\[
 [314, 9274, 318, 389, 262, 15623].
+\]
+
 These token IDs are then mapped to vectors in a high-dimensional embedding space. Training and inference operate on these token embeddings
 rather than on the integers themselves: given the embeddings of the
-tokens in the sequence 𝑥1:𝑡
+tokens in the sequence \(𝑥_{1:𝑡}\)
 , the model produces a probability distribution
-over the next token 𝑥𝑡+1.
+over the next token \(𝑥_{𝑡+1}\).
+
+<br><span style="color:blue;">
+これらのトークンIDは、高次元の埋め込み空間におけるベクトルへとマッピングされます。学習および推論は、整数そのものではなく、こうしたトークンの埋め込みに基づいて行われます。すなわち、シーケンス \(x_{1:t}\) 内の各トークンの埋め込みが与えられると、モデルは次のトークン \(x_{t+1}\) に関する確率分布を出力します。
+</span>
+<br><br>
 Modern tokenizers learn to merge frequent character sequences into
 larger chunks, so that common words are processed as single tokens while
 rare words are split into multiple tokens. For example, the tokenizer of
 GPT-5 from OpenAI uses a vocabulary of about 200,000 tokens; it treats
 the word “thinking” as a single token, but splits “philosophy” into three
 tokens when the word begins a text: ph, ilos, and ophy.
+
+<br><span style="color:blue;">
+現代のトークナイザーは、頻出する文字の並びをより大きな塊へと統合するように学習します。その結果、一般的な単語は単一のトークンとして処理される一方、出現頻度の低い単語は複数のトークンに分割されます。例えば、OpenAIのGPT-5のトークナイザーは約20万個のトークンからなる語彙セットを使用しており、「thinking」という単語は単一のトークンとして扱いますが、「philosophy」という単語がテキストの先頭に来る場合には、「ph」、「ilos」、「ophy」という3つのトークンに分割します。
+</span>
+<br><br>
+
 Because the model receives a word as a sequence of opaque token units
 (ph, ilos, ophy), each mapped to an embedding vector, rather than as
 a string of letters, it has no direct access to the spelling of the word.
@@ -840,9 +906,14 @@ This helps explain why some language models can struggle with simple
 character-level tasks (“How many r’s are there in the word strawberry?”).
 It also bears on arithmetic tasks: GPT-5’s tokenizer splits 12345 into 123
 and 45, chunks that ignore place value.
-Base models have no intrinsic preference for truthful, useful, or inoffensive completions. This is because the next-token prediction objective
-1.4 Generative AI Beyond Text 17
-simply rewards predictive accuracy on the training distribution (i.e.,
+
+<br><span style="color:blue;">
+このモデルは、単語を文字の連なりとしてではなく、それぞれが埋め込みベクトルにマッピングされた「トークン」と呼ばれる（それ自体では意味をなさない）単位の列として受け取るため、単語の綴りに直接アクセスすることができません。このことが、一部の言語モデルが「『strawberry』という単語には『r』がいくつ含まれているか？」といった、文字単位の単純な課題に苦戦する理由の一端を説明しています。また、これは算術的な課題にも関わってきます。例えば、GPT-5のトークナイザーは「12345」という数値を「123」と「45」に分割しますが、これら分割された塊は、本来の数値における「桁の重み（位取り）」を無視したものとなっています。
+</span>
+</p>
+
+<p>
+Base models have no intrinsic preference for truthful, useful, or inoffensive completions. This is because the next-token prediction objective simply rewards predictive accuracy on the training distribution (i.e.,
 generating plausible text from that distribution given the input), rather
 than the normative goals that humans may care about in deployed
 AI systems. A base model may therefore produce statements that are
@@ -850,6 +921,12 @@ misleading, unsafe, or simply unhelpful, especially where the training
 data are of mixed quality. Post-training refers to the training steps that
 follow pre-training and modify the base model so that it performs well
 in real applications, such as chatbots like ChatGPT.
+
+<br><span style="color:blue;">
+ベースモデルには、真実かつ有用で、不快感を与えない回答を生成しようとする本来的な傾向はありません。その理由は、次トークン予測という学習目的が、人間がAIシステムの実運用において重視するような規範的な目標ではなく、単に学習データ分布に対する予測精度（すなわち、入力が与えられた際に、その分布に基づいて妥当なテキストを生成すること）を評価基準としているためです。したがって、特に学習データの品質が混在している場合、ベースモデルは誤解を招くような内容や、安全ではない内容、あるいは単に役に立たない内容を出力する可能性があります。「ポストトレーニング（学習後調整）」とは、事前学習の後に続く学習段階を指し、ChatGPTのようなチャットボットをはじめとする実際のアプリケーションにおいて、ベースモデルが適切に機能するように調整を行う工程のことです。
+</span>
+</p><p>
+
 A common first step in post-training is supervised fine-tuning, further
 training of the base model on curated prompt-response pairs in which
 roles are designated for users and for an “assistant” that the system
@@ -871,13 +948,26 @@ Post-training also often includes reinforcement learning on tasks whose
 answers can be checked automatically, such as mathematics, programming, or using computers; this additional step rewards correct solutions
 rather than agreement with human preferences (we return to this in
 Section 4.2).
-1.4 Generative AI Beyond Text
+
+<br><span style="color:blue;">
+ポストトレーニング（追加学習）の一般的な第一段階として、「教師ありファインチューニング（supervised fine-tuning）」があります。これは、ユーザーと「アシスタント」という役割が明確に定義された、精選されたプロンプトと応答のペアを用いてベースモデルをさらに学習させる手法です。モデルは、指示に対して、人間が作成した（あるいは他の言語モデルによって生成され、品質が確認された）質の高い応答を返すように学習されます。この段階を経て、モデルの振る舞いは、指示に従うことや、役に立つようなトーンを用いることといった、会話の慣習に沿ったものへと調整されます。多くの学習プロセスでは、さらに「選好に基づく最適化（preference-based optimization）」を用いてモデルの振る舞いを洗練させます。この手法では、人間による選好に基づいて順位付けされた応答のペアやセットを用いてモデルを学習させます。その代表的な手法が、人間からのフィードバックに基づく強化学習（Reinforcement Learning from Human Feedback、略称：RLHF）（Christiano et al., 2017）です。RLHFでは、まず、モデルが出力した2つの応答のうち、どちらを人間が好むかを予測するための「報酬モデル」を別途学習させます。その後、報酬モデルから高いスコアを得られるような応答を生成できるように、試行錯誤を通じてモデルを調整します（これが「強化学習」と呼ばれる所以です。つまり、ラベル付けされた正解例に従うのではなく、結果に対する報酬を通じて振る舞いが形成されるのです）。RLHFのような選好に基づく最適化手法は、モデルの振る舞いを、「役に立つ（helpfulness）」「無害である（harmlessness）」「誠実である（honesty）」といった規範的な基準（これらは「HHH」基準と呼ばれます；Askell et al., 2021）に適合させることを目的としています。また、ポストトレーニングには、数学、プログラミング、コンピュータ操作など、回答の正誤を自動的に検証できるタスクに対する強化学習が含まれることもあります。この追加的なステップでは、人間の選好との一致ではなく、正しい解法に対して報酬が与えられます（これについては第4.2節で改めて触れます）。
+</span>
+</p>
+
+<h3>1.4 Generative AI Beyond Text <span style="color:blue;">テキストの枠を超えた生成AI</span></h3>
+
+<p>
 The generative turn in AI is not limited to language. Generative models
 can also produce or modify images, audio, video, structured scientific
 objects such as molecules and proteins, and even sequences of actions
-18 1 The Generative Turn in AI
 for controlling robots. Many AI systems are now multimodal, able to
 handle more than one kind of data.
+
+<br><span style="color:blue;">
+AIにおける「生成」への転換は、言語にとどまるものではありません。生成モデルは、画像、音声、動画、分子やタンパク質といった構造化された科学的対象、さらにはロボットを制御するための一連の動作までも生成したり、修正したりすることが可能です。現在、多くのAIシステムはマルチモーダル化しており、複数種類のデータを扱うことができます。
+</span>
+</p><p>
+
 Describing a model as “multimodal” can mean a few different things.
 The first concerns what goes in and what comes out. Some systems
 process non-text inputs and produce text, as in speech recognition and
@@ -888,6 +978,12 @@ the image) or a non-text output (an edited version of the image). Since
 later philosophical questions turn on which of these capacities a system
 has, it is helpful to keep this distinction between input and output
 modalities in mind.
+
+<br><span style="color:blue;">
+あるモデルを「マルチモーダル」と呼ぶ場合、それにはいくつかの異なる意味が含まれ得る。第一の側面は、何を入力し、何を出力するかという点に関わる。音声認識や画像キャプション生成のように、テキスト以外の入力を処理してテキストを出力するシステムもあれば、テキストを入力として受け取り、画像や動画、あるいは音声を出力するシステムもある。また、テキストのプロンプトと画像といった複合的な入力を受け取り、それに対してテキスト（画像に関する問いへの回答など）や、テキスト以外の形式（編集された画像など）を出力できるシステムも存在する。後述する哲学的な問いは、そのシステムがどのような能力を備えているかという点に左右されるため、入力と出力のモダリティ（様式）に関するこうした区別を念頭に置いておくことは有益である。
+</span>
+</p><p>
+
 A second distinction concerns how systems represent non-text data
 internally. Written text is discrete: it can be broken into a sequence of
 tokens from a fixed vocabulary. Images and sounds, by contrast, are
@@ -908,17 +1004,22 @@ compressed space, and a decoder turns its output back into pixels or
 a waveform. Continuous representations are often preferred when an
 efficient discretization of the input would lose detail that people can
 see or hear.
+
+<br><span style="color:blue;">
+2つ目の違いは、システムが非テキストデータを内部でどのように表現するかという点に関わります。書き言葉は離散的であり、固定された語彙からなるトークンの列へと分解可能です。対照的に、画像や音声は連続的かつ高次元なものです。例えば、512×512ピクセルのカラー写真は、786,432個の相互に関連する数値からなるグリッドであり、各ピクセルには赤・緑・青のチャンネルに対応する3つの数値が含まれています。（仮にピクセル全体を1つの離散的なトークンとして扱ったとしても、この低解像度の写真でさえ262,144個のトークンの列としてエンコードされることになります。これは、『白鯨（Moby-Dick）』の全テキストをエンコードするのに必要なトークン数とほぼ同等です！）こうした違いは、出力の「単位」をどう定義すべきか、モデルの学習を助けるためのデータに関する前提（帰納バイアスと呼ばれます）をどう設定すべきか、そしてどのような学習目的関数が安定かつ効率的かといった点に影響を及ぼします。画像や音声を離散化し、トークンの列へと変換するシステムもあります。この場合、モデルは言語モデルがテキストを処理するのと同様の手法でデータを処理できます。一方、データを生の信号よりもモデル化しやすい連続的な表現へと圧縮するシステムもあります。この場合、モデルは圧縮された空間内で生成を行い、デコーダーがその出力をピクセルや波形へと変換します。入力データを効率的に離散化しようとすると、人間が視覚や聴覚で捉えられるような詳細情報が失われてしまう場合があるため、そのような状況では連続的な表現が好まれることがよくあります。
+</span>
+</p><p>
+
 A third distinction regards how outputs are generated. A language
 model, as we saw in Section 1.3, typically generates text autoregressively:
 given a sequence of tokens, it selects a likely next token, appends it to
 the sequence, and repeats. For images, audio, and video, a widely used
 alternative is diffusion (Ho, Jain, & Abbeel, 2020). Generation starts
-1.4 Generative AI Beyond Text 19
 from pure noise and repeatedly applies a learned denoising step until a
 coherent sample emerges (see the box below).<sup>3</sup>
 
 <br><span style="color:blue;">
-
+3つ目の違いは、出力がどのように生成されるかという点に関するものです。第1.3節で見たように、言語モデルは通常、自己回帰的にテキストを生成します。すなわち、トークンの系列が与えられると、次に続く可能性の高いトークンを選択して系列に追加し、このプロセスを繰り返すのです。画像、音声、動画の生成においては、「拡散（ディフュージョン）」という手法が広く用いられています（Ho, Jain, & Abbeel, 2020）。この手法では、純粋なノイズから生成を開始し、学習済みのノイズ除去ステップを繰り返し適用することで、整合性のあるサンプルを作り出します（下の囲み記事を参照）。<sup>3</sup>
 </span>
 </p><p style="padding-left:4em;">
 
@@ -958,7 +1059,7 @@ labor.
 </span>
 </p>
 
-<p>
+<p style="background-color:rgb(230,236,244);padding:10px; margin:0;margin-left: 30px;">
 Diffusion Models <span style="color:blue;">拡散モデル</span>
 <br><br>
 The idea behind diffusion models is that learning to remove noise from a

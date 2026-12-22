@@ -432,8 +432,11 @@ controversial (Coelho Mollo & Millière, 2026; I. Williams, 2026).
 <br><span style="color:blue;">
 Transformer（ひいてはLLM）がこの最小限の定義を満たし得ることを示す最も説得力のある証拠は、厳密な制約のある領域で学習されたモデルから得られる。「Othello-GPT」は、Liら（2023）が自然言語の代わりにボードゲーム「オセロ」の着手手順（棋譜）を用いて学習させた、小規模な言語モデルのようなシステムである。学習後、このモデルはルール上許容される着手をほぼ完璧な精度で予測するようになった。Nanda, Lee, and Wattenberg（2023）は、モデルの活性化状態から、盤上の各マスがどのような状態にあるか（現在のプレイヤーの石があるか、相手の石があるか、あるいは空いているか）を、線形プローブを用いて読み取れることを明らかにした（図11a）。さらに、盤上の特定のマスに対応する内部表現を「反転」させる介入を行ったところ、モデルによる次の一手の予測が変化し、その結果は、仮想的に変更された盤面においてもルール上妥当なものとなっていた（図11b）。したがってOthello-GPTは、この最小限の意味における「世界モデル」を獲得したシステムの一例として興味深い。なぜなら、このモデルがルールに沿った着手を行えるかどうかは、その内部に保持された盤面の地図が正確であるかどうかに依存しているからである。一方、LLMが現実世界の構造との構造的な対応関係を活用できるかどうかについては、議論が分かれている（Coelho Mollo & Millière, 2026; I. Williams, 2026）。
 </span>
-</p><p>
+</p>
 
+<center><img src="images/11.svg"></center>
+
+<p>
 Figure 11. Othello-GPT’s internal board (adapted from Nanda et al., 2023). (a) The
 model receives only a sequence of six move tokens as input; a linear probe on its
 activations recovers the state of the board, classifying each square relative to the
@@ -890,8 +893,11 @@ representations and computations in brains and ANNs alike.
 <br><span style="color:blue;">
 Transformerが内容に依存しない回路を学習するというメカニズム上の証拠は、「思考の連鎖（chains of thought）」が可能にする逐次的な計算と相まって、人工ニューラルネットワーク（ANN）が古典的アーキテクチャをどの程度近似できるかという、従来の前提を再検討するよう促すものである。フォドールとピリシン（Fodor and Pylyshyn, 1988）がコネクショニズムに対して突きつけたジレンマ（第2.3.3節）を思い出してほしい。すなわち、ANNには再結合可能な構成要素構造が欠けているため思考の体系性や生産性を説明できないか、あるいは、そうした構造を備えているとしても、それは古典的アーキテクチャを実装することによってのみ実現されている、というジレンマである。「急進的」なコネクショニストは、認知科学は古典的な前提を完全に放棄すべきだと主張した。一方、より穏健なコネクショニストは、それらの前提には示唆に富む側面があるものの、脳やANNにおける表現や計算に対しては、あくまで近似的に正しいに過ぎないと論じている。
 </span>
-</p><p>
+</p>
 
+<center><img src="images/12.png"></center>
+
+<p>
 Figure 12. An instance of broad generalization via explicit reasoning. ChatGPT in
 reasoning mode (GPT-5 Thinking) was given the prompt “A bicycle riding a pelican.”
 It wrote a description of the scene with the bicycle as rider, and passed it to the
@@ -899,7 +905,7 @@ same image generator as the one tested in Figure 7 (gpt-image-1); this time, it
 produced a correct output.
 
 <br><span style="color:blue;">
-図12. 明示的な推論を通じた広範な一般化の例。推論モード（GPT-5 Thinking）のChatGPTに対し、「自転車に乗るペリカン」というプロンプトが与えられた。ChatGPTは自転車が乗り手となっている場面の描写を作成し、それを図7で検証したものと同じ画像生成モデル（gpt-image-1）に渡したところ、今回は正しい出力が得られた。
+図12. 明示的な推論を通じた広範な一般化の例。推論モード（GPT-5 Thinking）のChatGPTに対し、「ペリカンに乗る自転車」というプロンプトが与えられた。ChatGPTは自転車が乗り手となっている場面の描写を作成し、それを図7で検証したものと同じ画像生成モデル（gpt-image-1）に渡したところ、今回は正しい出力が得られた。
 </span>
 </p><p>
 
