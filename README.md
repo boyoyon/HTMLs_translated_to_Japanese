@@ -10,8 +10,9 @@
         </p>
         <h2>更新項目</h2>
         <p>
-            <a href="https://boyoyon.github.io/HTMLs_translated_to_Japanese/papers/2026_generative_ai/2026_generative_ai.html">2026　生成AI</a><br>
+            <a href="https://boyoyon.github.io/HTMLs_translated_to_Japanese/papers/2026_Schrödingers_Legacy.html">2026 シュレーディンガーの遺産――波動関数と量子実在</a><br>
             ---<br>
+            <a href="https://boyoyon.github.io/HTMLs_translated_to_Japanese/papers/2026_generative_ai/2026_generative_ai.html">2026　生成AI</a><br>
             <a href="https://boyoyon.github.io/HTMLs_translated_to_Japanese/papers/1863_darwin_among_the_machines.html">1863　機械の中のダーウィン</a><br>
             <a href="https://boyoyon.github.io/HTMLs_translated_to_Japanese/papers/2026_Bernhard_Riemann_Reflections_on_a_Bicentennial.html">2026 ベルンハルト・リーマン：生誕200年を振り返って</a><br>
             <a href="https://boyoyon.github.io/HTMLs_translated_to_Japanese/papers/1983_ironies_of_automation.html">1983　自動化の皮肉</a><br>
