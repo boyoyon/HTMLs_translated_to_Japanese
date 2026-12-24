@@ -1,0 +1,2347 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        <meta charset="utf-8" />
+        <title>Schr&ouml;dinger’s Legacy</title>
+        <style type="text/css">
+            p
+            {
+                padding-left: 2em;
+            }
+           .margin-abstract {
+               margin-left: 60px; /* 左マージンを広くする */
+               margin-right: 60px; /* 右マージンを広くする */
+           }
+        </style>
+    <style>
+        .styleRef { 
+            text-indent: -40px; /* 最初の行の字下げを逆方向に */
+            margin-left: 10px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+    <style>
+        .styleBullet { 
+            text-indent: -20px; /* 最初の行の字下げを逆方向に */
+            margin-left: 30px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+<style>
+.container {
+  display: flex;
+  flex-wrap: wrap;
+}
+.column {
+  flex: 0.50%; /* 幅を50%に設定して2列に */
+  box-sizing: border-box;
+  padding: 10px;
+}
+</style>
+
+    </head>
+    <body>
+        <h1><center>Schr&ouml;dinger’s Legacy: The Wave Function and Quantum Reality<br><span style="color:blue;">シュレーディンガーの遺産――波動関数と量子実在</span></center></h1>
+
+<center>DAVIDE ROMANO　MASSIMILIANO BADINO</center>
+<br>
+<center>Forthcoming in R. Arroyo & M. Morganti (eds.), Quantum Dilemmas:</center>
+<center>Philosophical Issues in Quantum Theory after One Century, Springer.
+<br><span style="color:blue;">
+R. アロヨ、M. モルガンティ（編）『量子ジレンマ：1世紀を経た量子論における哲学的諸問題』（シュプリンガー社）に掲載予定。
+</span>
+</center>
+
+<p class="margin-abstract">
+ABSTRACT. The article discusses how Schrödinger arrived at the formulation of
+wave mechanics and his legacy on the philosophy of quantum mechanics, focusing
+in particular on the metaphysics of the wave function. Schrödinger’s interpretation
+of the wave function as electron charge density is generally dismissed or presented
+only as a curious historical example in the literature. On a closer look, however,
+while this interpretation was eventually abandoned in favor of Born’s statistical
+interpretation, Schrödinger’s idea survived in modern realist approaches to the
+wave function, such as the mass-density approach and the multi-field interpretation. It also proved to be of great utility in modern techniques and approximations
+in quantum chemistry to compute the shape of atoms and molecules. Overall,
+Schrödinger’s interpretation of the wave function and his realist understanding of
+quantum mechanics paved the way to modern attempts to define a clear ontology
+of the microscopic world, a tradition that survived the Copenhagen interpretation
+of Bohr and Heisenberg and that is still present today.
+
+<br><span style="color:blue;">
+要旨　本稿では、シュレーディンガーがいかにして波動力学の定式化に至ったか、そして彼が量子力学の哲学に残した遺産について論じる。特に、波動関数の形而上学に焦点を当てる。波動関数を電子の電荷密度と見なすシュレーディンガーの解釈は、一般には否定されるか、あるいは文献において単なる興味深い歴史的事例として言及されるにとどまることが多い。しかし詳しく検討してみると、この解釈は最終的にボルンの統計的解釈に取って代わられたものの、その着想は、質量密度アプローチや多重場解釈といった、波動関数に対する現代の実在論的アプローチの中に生き続けていることがわかる。また、この考え方は、原子や分子の形状を計算するための量子化学における現代的な手法や近似法においても、極めて有用であることが証明されている。総じて、波動関数に対するシュレーディンガーの解釈と、量子力学に対する彼の実在論的な理解は、微視的世界の明確な存在論を定義しようとする現代の試みへの道を開いた。この伝統は、ボーアやハイゼンベルクによるコペンハーゲン解釈を乗り越えて存続し、今日においてもなお息づいている。
+</span>
+</p>
+
+<h2>1 INTRODUCTION <span style="color:blue;">はじめに</span></h2>
+
+<p>
+Erwin Schrödinger is one of the founding fathers of quantum mechanics. From his
+early works on quantum theory, he attempted to find an alternative formulation
+with respect to the matrix mechanics developed by Heisenberg, Born and Jordan
+in 1925.<sup>1</sup> Schrödinger’s motivation for such an attempt was to search for a
+theory in continuity with classical mechanics, a theory describing continuous
+processes in space and that did not force us to abandon entirely the ontology of
+the microscopic world. He developed such an alternative formulation, known
+as wave mechanics, in four papers in 1926. In these works, he derived the central
+dynamical equation of quantum mechanics, i.e. the Schrödinger equation, and the
+wave function as the mathematical representation of a quantum system. Right from
+the beginning, Schrödinger realized that the newly developed wave mechanics
+was not as intuitive as he sought, certainly not as intuitive as wave optics or
+classical mechanics. The main difference with previous classical theories was
+the nature of the wave function: this new entity was mathematically defined in
+the system’s configuration space and, for a many-particle system (described by a n-particle entangled state), could not be factorized without losing information on
+the system state. In other words, even if wave mechanics looked like a theory
+of real waves, there were no waves in three-dimensional space, or at least no
+classical waves. The wave function was something new in the ontology of physics.
+Still, Schrödinger believed that the wave function had to be part of the ontology
+of physics, or (in more modern terms) he was a realist on the wave function.
+To this end, he proposed to regard the absolute square of the wave function
+multiplied by the charge of the electron<sup>2</sup>:
+
+<br><span style="color:blue;">
+エルヴィン・シュレーディンガーは、量子力学の創始者の一人である。彼は量子論に関する初期の研究において、1925年にハイゼンベルク、ボルン、ヨルダンによって構築された行列力学とは異なる定式化を見出そうと試みた。<sup>1</sup> シュレーディンガーがこのような試みを行った動機は、古典力学と連続性を持つ理論、すなわち空間内における連続的な過程を記述し、微視的世界の存在論を完全に放棄することを強いないような理論を模索することにあった。彼は1926年に発表した4本の論文の中で、「波動力学」として知られるこうした代替的な定式化を展開した。これらの研究において、彼は量子力学の中心的な力学方程式である「シュレーディンガー方程式」を導き出し、量子系を数学的に表現するものとして「波動関数」を導入した。シュレーディンガーは当初から、新たに構築された波動力学が、自身が求めていたほど直感的ではないこと――少なくとも波動光学や古典力学ほど直感的ではないこと――に気づいていた。従来の古典理論との主な違いは、波動関数の性質にあった。この新たな対象は、系の「配置空間」において数学的に定義されるものであり、多粒子系（n個の粒子が絡み合った状態にある系）の場合、系の状態に関する情報を失うことなく因数分解することができないのである。言い換えれば、波動力学はあたかも実在する「波」を扱う理論のように見えたかもしれないが、そこには三次元空間における波、少なくとも古典的な意味での波は存在しなかった。波動関数は、物理学の存在論において全く新しいものだったのである。それでもなお、シュレーディンガーは波動関数が物理学の存在論の一部をなすはずだと考えていた。現代的な言葉で言えば、彼は波動関数に対して実在論的な立場をとっていたのである。この目的のために、彼は波動関数の絶対値の二乗に電子の電荷を掛け合わせたものを、ある物理的実体と見なすことを提案した。<sup>2</sup>
+</span>
+
+\[
+−e|ψ|^2 \tag{1}
+\]
+
+as the electron charge density or equivalently the density of electricity. Both for
+one particle and many particle systems, the electron charge density was defined
+in three-dimensional space, and taken to be the ontology associated with the
+wave function (the latter being just a formal tool to compute the real charge
+density). This kind of interpretation was abandoned however in favor of the
+statistical interpretation proposed by Born, which became part of the postulates
+of quantum mechanics (intertwined with the collapse postulate). Nevertheless,
+the “battle for the ontology” was not lost, or not entirely: Schrödinger’s idea
+to connect the wave function to a physical entity in three-dimensional space
+survived and in recent times has been used in various occasions, such as the
+notion of mass-density introduced by Ghirardi et al. (1995) in the spontaneous
+collapse models or the multi-field interpretation in Bohm’s theory (Forrest 1988;
+Belot 2012; Hubert & Romano 2018).
+
+<br><span style="color:blue;">
+これは電子電荷密度、すなわち電気の密度に相当するものである。単一粒子系であれ多粒子系であれ、電子電荷密度は3次元空間におけるものとして定義され、波動関数に関連する「存在論的実体」と見なされていた（波動関数自体は、実際の電荷密度を計算するための単なる形式的な道具に過ぎないという位置づけである）。しかし、こうした解釈は、ボルンが提唱した統計的解釈に取って代わられる形で放棄されることとなった。この統計的解釈は、（状態の収縮に関する公理と結びついた形で）量子力学の公理系の一部を成すに至ったのである。とはいえ、「存在論をめぐる戦い」が終わったわけではない――少なくとも、完全には終わっていない。波動関数を3次元空間内の物理的実体と結びつけようとするシュレーディンガーの着想は生き残り、近年では様々な文脈で活用されている。例えば、自発的収縮モデルにおいてギラルディら（1995）が導入した「質量密度」という概念や、ボームの理論における「多重場解釈（multi-field interpretation）」などがその好例である（Forrest 1988; Belot 2012; Hubert & Romano 2018）。
+</span>
+</p><p style="padding-left:4em;">
+
+<sup>1</sup> Heisenberg (1925); Born and Jordan (1925); Born, Heisenberg and Jordan (1926).
+
+</p><p style="padding-left:4em;">
+
+<sup>2</sup> Schrödinger considers the charge as a property and the electron as a specific particle. Probably
+this was just an initial case study to see whether the interpretation was feasible. In the letter of
+June 6 to Lorentz he explicitly states to consider “a certain property of the particle”. This suggests
+he had in mind to generalize this definition.
+
+<br><span style="color:blue;">
+シュレーディンガーは、電荷を一つの性質とみなし、電子を特定の粒子とみなしている。おそらくこれは、その解釈が可能かどうかを検討するための、初期の事例研究に過ぎなかったのだろう。6月6日付のローレンツ宛ての書簡の中で、彼は「粒子の特定の性質」を考慮する旨を明言している。このことは、彼がこの定義を一般化しようと考えていたことを示唆している。
+</span>
+</p><p>
+
+The article is divided into two parts: the first part (section 2) discusses the
+historical context and the principal achievements of early quantum mechanics
+(sect. 2.1) which prepares the route to the formulation of wave mechanics developed by Schrödinger in a series of four articles published in 1926 (sect. 2.2).
+The second part (sections 3, 4, 5) discusses Schrödinger’s interpretation of the
+wave function and the early Lorentz objections (sect. 3); the importance of such
+an interpretation for techniques and approximations in quantum chemistry (sect.
+4) and the “red line” connecting Schrödinger’s charge density interpretation with
+modern realist interpretations of the wave function (sect. 5).
+
+<br><span style="color:blue;">
+本稿は2部構成となっている。第1部（第2節）では、初期量子力学の歴史的背景と主要な成果について論じる（第2.1節）。これは、シュレーディンガーが1926年に発表した一連の4本の論文において展開した、波動力学の定式化へと至る道筋を準備するものである（第2.2節）。第2部（第3節、第4節、第5節）では、波動関数に対するシュレーディンガーの解釈と、それに対するローレンツの初期の反論（第3節）、量子化学における手法や近似法にとってのそうした解釈の重要性（第4節）、そして、シュレーディンガーによる「電荷密度」解釈と、現代における波動関数の実在論的解釈とを結びつける「一貫した流れ（red line）」（第5節）について論じる。
+</span>
+</p>
+
+<h2>2 THE ROAD TO WAVE MECHANICS <span style="color:blue;">波動力学への道</span></h2>
+<h3>2.1 Preparing Wave Mechanics <span style="color:blue;">波動力学の準備</span></h3>
+<p>
+The analysis of Schrödinger’s route to wave mechanics has long constituted a
+central and enduring problem for historians of modern physics. From the late
+1970s onward, scholars have undertaken extensive efforts to assemble and critically examine both published writings and archival materials—correspondence, notebooks, draft manuscripts—to reconstruct the conceptual path that culminated in one of the most unexpected and transformative theoretical achievements
+of twentieth-century science.<sup>3</sup> While important interpretive disagreements persist, and certain documentary lacunae remain, a broad consensus has gradually
+emerged regarding the principal stages and intellectual influences that shaped
+Schrödinger’s breakthrough.
+
+<br><span style="color:blue;">
+シュレーディンガーがいかにして波動力学に至ったかという過程の分析は、現代物理学史の研究者たちにとって、長きにわたり中心的かつ永続的な課題であり続けてきた。1970年代後半以降、研究者たちは、公刊された著作のみならず、書簡、ノート、草稿といったアーカイブ資料を収集し、批判的に検討する作業に精力的に取り組んできた。その目的は、20世紀科学において最も予期せぬ、かつ変革をもたらした理論的成果の一つへと至る、概念的な道筋を再構築することにある。<sup>3</sup> 解釈をめぐる重要な意見の相違や、資料上の欠落は依然として存在するものの、シュレーディンガーの画期的な業績を形作った主要な段階や知的影響については、次第に広範な合意が得られるようになってきた。
+</span>
+</p><p style="padding-left:4em;">
+
+<sup3</sup> Within the huge literature, we will especially refer to Hanle (1977), Wessels (1979), Mehra and
+Rechenberg (1987a, 1987b), Joas and Lehner (2009) and Duncan and Janssen (2023).
+
+<br><span style="color:blue;">
+膨大な文献の中でも、特にHanle (1977)、Wessels (1979)、Mehra and Rechenberg (1987a, 1987b)、Joas and Lehner (2009)、そしてDuncan and Janssen (2023)を参照する。
+</span>
+</p><p>
+
+
+In this introductory discussion, we distinguish between two analytically
+separable yet historically intertwined moments in this development. First, we
+examine the constellation of sources—conceptual, technical, and philosophical—
+that arguably guided Schrödinger toward formulating a wave-based approach
+to quantum phenomena. These include the analysis of Einstein’s theory of
+monoatomic gas, the impact of de Broglie’s matter-wave hypothesis, and the
+formal analogy between classical mechanics and ray optics. In the subsequent
+sections, we turn from genesis to interpretation, focusing on the distinctive
+features of Schrödinger’s understanding of his own formalism.
+
+<br><span style="color:blue;">
+本稿の導入的な議論において、我々は、この発展の過程における二つの側面を区別する。これらは分析上は切り離し可能であるが、歴史的には密接に絡み合っているものである。まず、シュレーディンガーが量子現象に対する「波動に基づくアプローチ」を定式化するに至る道筋を導いたと考えられる、概念的、技術的、そして哲学的な諸源泉の集合を検討する。これには、アインシュタインの単原子気体理論の分析、ド・ブロイの物質波仮説が与えた影響、そして古典力学と幾何光学（光線光学）との間に見られる形式的な類推などが含まれる。続く節では、その「起源」から「解釈」へと議論の焦点を移し、シュレーディンガー自身が自身の定式化をどのように理解していたのか、その際立った特徴に光を当てる。
+</span>
+</p><p>
+
+In 1924, Albert Einstein published a short article that, rather unexpectedly,
+solved a stubborn riddle of the old quantum theory<sup>4</sup>
+. It was well known that
+Planck’s quantum relation could be employed to extend the classical statisticalmechanical treatment of entropy. Yet the derived extensions proved deeply problematic. In particular, they were able to satisfy two crucial requirements—namely,
+the extensivity of entropy and its vanishing (or well-defined limiting behavior)
+at very low temperatures in accordance with Nernst’s theorem—only at the price
+of introducing ad hoc assumptions. Inspired by Bose’s derivation of Planck’s
+radiation law, Einstein recognized that the crux of the matter lay in a fundamental
+revision of the statistical counting of microscopic states. In Boltzmann’s classical
+framework, a microstate is defined by specifying the energy of each individual
+particle, thereby presupposing their distinguishability. Bose, by contrast, counted
+only the number of quanta occupying a given energy level, without regard to
+their individual identities. What mattered was not which particle had a certain
+energy, but how many particles shared it. By replacing Boltzmann’s combinatorial
+procedure with Bose’s new mode of counting, Einstein obtained an expression for
+the gas entropy that automatically satisfied both the requirement of extensivity
+and the low-temperature behavior prescribed by Nernst’s theorem.<sup>5</sup>
+
+<br><span style="color:blue;">
+1924年、アルベルト・アインシュタインは短い論文を発表した。それは、旧量子論における厄介な難問を、思いがけない形で解決するものであった<sup>4</sup>。プランクの量子関係式を用いて、エントロピーに関する古典統計力学的な扱いを拡張できることはよく知られていた。しかし、そうして導かれた拡張には、深刻な問題が伴っていた。特に、エントロピーの「示量性」や、ネルンストの定理に従って極低温でエントロピーが消失する（あるいは明確に定義された極限挙動を示す）といった重要な要件を満たそうとすると、どうしても「その場しのぎの（アドホックな）」仮定を導入せざるを得なかったのである。ボースによるプランクの放射法則の導出に触発されたアインシュタインは、問題の核心が、微視的状態を統計的に数え上げる方法の根本的な見直しにあることを見抜いた。ボルツマンの古典的な枠組みでは、微視的状態（マイクロステート）は個々の粒子のエネルギーを指定することで定義され、そこでは粒子が互いに区別可能であることが前提とされていた。これに対しボースは、個々の粒子の同一性には立ち入らず、特定のエネルギー準位を占める量子の数だけを数え上げた。重要なのは、どの粒子が特定のエネルギーを持っているかではなく、何個の粒子がそのエネルギーを共有しているか、という点であった。アインシュタインは、ボルツマンの組み合わせ的な手法をボースの新しい数え方に置き換えることで、気体のエントロピーを表す式を導き出した。この式は、エントロピーの示量性という要件と、ネルンストの定理が規定する極低温での挙動の双方を、自動的に満たすものであった<sup>5</sup>。
+</span>
+</p><p style="padding-left:4em;">
+
+<sup>4</sup> Einstein (1924); Simon (2006, Doc. 27).
+
+</p><p style="padding-left:4em;">
+
+<sup>5</sup> Einstein (1925, pp. 5–7); Simon (2006, Doc. 28).
+
+</p><p>
+
+Getting the right answer was not enough, though. When Schrödinger read
+Einstein’s first paper on the monoatomic gas, he was, quite understandably, taken
+aback. Formed within the honorable tradition of classical Viennese physics, he
+regarded Boltzmann’s statistics as the “natural” framework for statistical mechanics and tended to view alternative counting procedures as no more than formal or
+calculational devices.<sup>6</sup> For Schrödinger, statistical methods provided a genuine
+window onto microscopic reality, and Boltzmann’s combinatorial scheme carried with it a clear ontological commitment: it presupposed the existence of individual, distinguishable, and independent particles. By contrast, the Bose–Einstein
+counting appeared to relinquish precisely these features, abandoning both individuality and statistical independence at the fundamental level. Troubled by
+these implications, Schrödinger voiced his objections in a letter to Einstein dated
+5 February 1925. Einstein replied on 28 February, arguing in detail the rationale
+of the new statistics but ultimately agreeing with Schrödinger that it required a
+new ontological underpinning (on this exchange, see also Acuña, this volume).
+He pointed Schrödinger to his second paper on gas theory and, in particular,
+to the argument developed in section 8, where he calculated the fluctuations in
+the number of particles within an infinitesimal energy interval using the new
+statistics. The result was striking: the fluctuation term decomposed into two
+contributions, one corpuscular and the other undulatory.<sup>7</sup> According to Einstein,
+the most straightforward way to make sense of this disconcerting outcome was
+“by suitably associating a radiation process with the gas,” a move that “involves
+more than a mere analogy” insofar as it points toward a radically novel ontology. Einstein, therefore, urged Schrödinger to study Louis de Broglie’s thesis8
+carefully, and Schrödinger complied diligently in the weeks that followed.
+
+<br><span style="color:blue;">
+しかし、正しい答えを得るだけでは十分ではなかった。アインシュタインによる単原子気体に関する最初の論文を読んだとき、シュレーディンガーは当然のことながら驚きを隠せなかった。ウィーンの古典的な物理学の伝統の中で学んだ彼は、ボルツマン統計こそが統計力学における「自然な」枠組みであると考えており、それ以外の数え上げ手法は、単なる形式的あるいは計算上の便宜に過ぎないと見なす傾向があった。<sup>6</sup> シュレーディンガーにとって、統計的手法とは微視的な実在を捉えるための真の窓口であり、ボルツマンの組み合わせ論的な枠組みには、明確な存在論的前提――すなわち、個別の、区別可能で、独立した粒子の存在を前提とする――が伴っていた。対照的に、ボース＝アインシュタイン統計による数え上げは、まさにこうした特徴を放棄しているように見え、根本的なレベルにおいて、個体性と統計的独立性の双方を捨て去っているように思われた。こうした含意に困惑したシュレーディンガーは、1925年2月5日付のアインシュタイン宛ての書簡で自身の異論を伝えた。アインシュタインは2月28日に返信し、新しい統計の根拠を詳細に論じたものの、最終的にはシュレーディンガーと同様に、この統計には新たな存在論的基盤が必要であるという見解に同意した（このやり取りについては、本巻に収録されたアクーニャの論考も参照のこと）。アインシュタインはシュレーディンガーに対し、自身の気体理論に関する2番目の論文、とりわけ第8節の議論を参照するよう促した。そこでは、新しい統計を用いて、微小なエネルギー区間内における粒子数のゆらぎが計算されていた。その結果は驚くべきものだった。ゆらぎの項が、粒子的な寄与と波動的な寄与という二つの成分に分解されたのである。<sup>7</sup> アインシュタインによれば、この当惑させるような結果を理解するための最も直接的な方法は、「気体に放射過程を適切に関連づける」ことであった。このアプローチは、単なる類推にとどまるものではなく、根本的に新しい存在論を示唆するものであった。したがってアインシュタインは、ルイ・ド・ブロイの学位論文<sup>8</sup>を注意深く検討するようシュレーディンガーに強く勧めた。シュレーディンガーは、その後の数週間をかけて、熱心にそれに取り組んだ。
+</span>
+</p><p style="padding-left:4em;">
+
+<sup>6</sup> Scott (1967, chap. 2).
+
+</p><p style="padding-left:4em;">
+
+<sup>7</sup> Einstein (1925, pp. 8–11).
+
+</p><p style="padding-left:4em;">
+
+<sup>8</sup> De Broglie (1924).
+
+</p><p>
+
+The reading was a veritable breakthrough. De Broglie’s arguments were
+concise and straightforward.<sup>9</sup> He began with noticing that, for a microscopic
+particle moving at relativistic speed, for example, the electron bound in an atomic
+orbit, its energy can be written in two different ways: the usual relativistic value (\(E = mc^2\)) and the Planck relation (\(E = hν\)). Since both expressions refer to the
+same physical quantity, they can be equated. To de Broglie, this equivalence
+implied that a phase wave could always be associated with a moving particle.
+In turn, such a phase wave must be understood as a “wave packet” composed
+of several monochromatic components, whose superposition gives rise to a
+localized structure. The group velocity of this packet can then be naturally
+identified with the velocity of the moving particle, thereby providing a coherent
+dynamical link between particle motion and wave propagation. In the second
+chapter of his thesis, de Broglie offers a clearer foundation for the phase wave
+concept by rediscovering Hamilton’s optical-mechanical analogy. In 1834–35,
+William Hamilton recognized a profound connection between Fermat’s principle—
+according to which a light ray traveling from point A to point B follows the path of
+shortest optical length—and Maupertuis’s principle, which states that a material
+particle moves along a trajectory that renders the mechanical action stationary.
+Building on the formal analogy between these extremal principles, Hamilton
+developed an elegant reformulation of classical mechanics—later refined by
+Jacobi—in which mechanical trajectories can be interpreted as vectors normal
+to surfaces on which Hamilton’s characteristic function is constant. During
+this analysis, Hamilton also observed that this function possesses the physical
+dimensions of action, thereby strengthening the structural parallel between optics and mechanics.
+
+<br><span style="color:blue;">
+この考察は、まさに画期的な突破口であった。ド・ブロイの議論は簡潔かつ明快なものであった。<sup>9</sup> 彼は、相対論的速度で運動する微視的粒子（例えば、原子軌道に束縛された電子）のエネルギーが、二通りの方法で記述できることに着目した。すなわち、通常の相対論的な値（\(E = mc^2\)）と、プランクの関係式（\(E = hν\)）である。これら二つの式は同一の物理量を指しているため、等置することが可能である。ド・ブロイにとって、この等価性は、運動する粒子には常に「位相波」が伴い得ることを示唆していた。さらに、この位相波は、いくつかの単色成分から構成される「波束」として理解されるべきであり、それらの重ね合わせによって局在化した構造が生じることになる。この波束の群速度は、運動する粒子の速度と自然に同一視できる。こうして、粒子の運動と波の伝播との間に、一貫した力学的な結びつきがもたらされるのである。ド・ブロイは自身の論文の第二章において、ハミルトンの「光学と力学の類推」を再発見することで、位相波の概念に対するより明確な根拠を提示した。1834年から1835年にかけて、ウィリアム・ハミルトンは、フェルマーの原理（光が点Aから点Bへ進む際、光学的長さが最短となる経路をたどるという原理）と、モーペルテュイの原理（物質粒子は、力学的作用が停留値をとるような軌道に沿って運動するという原理）との間に、深い関連性があることを見出した。ハミルトンは、これら極値原理の間の形式的な類推に基づき、古典力学をエレガントに再定式化した（後にヤコビによって洗練された）。この定式化において、力学的な軌道は、ハミルトンの「特性関数」が一定値をとる曲面に対して垂直なベクトルとして解釈できる。この解析の過程で、ハミルトンは、この関数が「作用」の物理的次元を持つことにも気づいており、それによって光学と力学の間の構造的な対応関係がより強固なものとなった。
+</span>
+</p><p style="padding-left:4em;">
+
+<sup>9</sup> For a detailed discussion of de Broglie’s theory, see Duncan and Janssen (2023, pp. 362–371).
+
+<br><span style="color:blue;">
+ド・ブロイの理論に関する詳細な議論については、Duncan and Janssen (2023, pp. 362–371) を参照のこと。
+</span>
+</p><p>
+
+In Chapter 2 of his thesis, de Broglie applies Hamilton’s argument to the motion of the phase wave and the electron, finding, unsurprisingly, the equivalence
+between the two principles: “Fermat’s principle, when applied to the phase wave,
+is identical to Maupertuis’s principle applied to the particle; the dynamically possible trajectories of the particle are identical to the possible rays of the wave.”<sup>10</sup>
+Armed with this analytical framework, de Broglie was able to derive two farreaching results. First, he provided a novel derivation of the Bohr–Sommerfeld
+stability conditions by requiring that an electron moving along a closed orbit can
+remain dynamically stable only if the length of that orbit is “in resonance” with
+its phase wave—that is, only if the wave fits along the orbit in such a way that an
+integer number of wavelengths is completed after one full revolution. Under this
+condition, the phase forms a standing wave along the trajectory. The classical
+image of a continuously variable motion is thereby replaced with a discrete set
+of dynamically admissible orbits, since only certain resonant configurations are
+permitted. In this way, de Broglie was able to recover the quantization rules of
+the Bohr–Sommerfeld theory from a unified wave–particle perspective, rather
+than postulating them independently.
+
+<br><span style="color:blue;">
+ド・ブロイは自身の論文の第2章において、ハミルトンの議論を位相波と電子の運動に適用し、当然のことながら、両原理の間に等価性があることを見出した。すなわち、「位相波に適用されたフェルマーの原理は、粒子に適用されたモーペルテュイの原理と同一である。粒子の力学的に可能な軌道は、波の可能な光線（レイ）と同一である」というものである<sup>10</sup>。この解析的枠組みを用いて、ド・ブロイは極めて重要な二つの成果を導き出した。第一に、彼はボーア＝ゾンマーフェルトの安定条件を新たに導出した。その際、閉軌道上を運動する電子が力学的に安定であり続けるためには、その軌道の長さが位相波と「共鳴」していなければならない、という条件を課した。つまり、軌道に沿って波が収まり、一周したときに波長の整数倍となるような状態である必要があるということである。この条件下では、位相は軌道に沿って定常波を形成する。こうして、連続的に変化する運動という古典的な描像は、力学的に許容される離散的な軌道集合へと置き換えられた。なぜなら、共鳴する特定の構成のみが許容されるからである。このようにしてド・ブロイは、ボーア＝ゾンマーフェルト理論における量子化規則を、それらを独立に仮定するのではなく、波と粒子の統一的な視点から導き出すことに成功したのである。
+</span>
+</p><p style="padding-left:4em;">
+
+<sup>10</sup> De Broglie (1924, p. 56).
+
+</p><p>
+
+Second, in Chapter 7 of his thesis, de Broglie extended this line of reasoning
+beyond atomic structure to the domains of gas statistics and blackbody radiation.
+Here, the guiding idea is both simple and profound: a vessel filled with gas
+molecules must also be understood as a vessel permeated by their associated
+phase waves. The thermodynamic and statistical behavior of the gas can therefore
+no longer be analyzed purely in corpuscular terms. Instead, one must take into
+account the wave phenomena—interference, resonance, and the formation of
+stationary modes—that arise from the superposition of these phase waves:
+
+
+<br><span style="color:blue;">
+第二に、ド・ブロイはその論文の第7章において、この論理の筋道を原子構造の枠を超えて、気体統計や黒体放射の領域にまで拡張した。ここでの指針となる考え方は、単純でありながらも深遠である。すなわち、気体分子で満たされた容器は、それらに付随する「位相波」が充満した容器としても捉えられなければならない、ということである。したがって、気体の熱力学的・統計的挙動を、もはや純粋に粒子的な観点のみから分析することはできない。その代わりに、これらの位相波の重ね合わせから生じる波動現象――干渉、共鳴、そして定常モードの形成――を考慮に入れる必要がある。
+</span>
+</p><p tyle="padding-left:4em;">>
+
+If the motion of gaseous atoms is accompanied by the propagation of waves, the
+vessel containing the gas will be traversed in all directions by these waves. We are
+thus naturally led—much as in the conception of black-body radiation developed
+by Mr. Jeans—to regard the phase waves that form stationary systems (that is, that
+resonate with the dimensions of the enclosure) as the only stable ones. These alone
+would enter into the study of thermodynamic equilibrium.<sup>11</sup>
+
+
+<br><span style="color:blue;">
+気体原子の運動に伴って波が伝播するとすれば、その気体を収めた容器の内部は、あらゆる方向に伝わるこれらの波で満たされることになる。したがって、ジーンズ（Jeans）が黒体放射の概念において展開したのと同様の考え方に従えば、定常系を形成する（すなわち、容器の寸法と共鳴する）位相波こそが、唯一安定な波であると見なすのが自然である。熱力学平衡の考察においては、こうした波のみが対象となるはずである。<sup>11</sup>
+</span>
+</p><p style="padding-left:4em;">
+
+<sup>11</sup> De Broglie (1924, p. 110).
+
+</p><p>
+
+It is precisely the intimate coupling of waves and atoms that gives rise to the
+new Bose–Einstein statistics. If two particles share the same phase wave, then
+they no longer exhibit statistically distinguishable features. In such a case, there
+is no meaningful basis to label or track them as independent entities. From a
+probability theory perspective, they must be counted as one wave configuration,
+not as separate individuals.
+
+
+<br><span style="color:blue;">
+波と原子が密接に結びついていることこそが、新たなボース＝アインシュタイン統計を生み出す源泉である。もし2つの粒子が同一の位相波を共有しているならば、それらは統計的に区別可能な特徴をもはや示さなくなる。そのような場合、それらを独立した実体としてラベル付けしたり追跡したりする妥当な根拠は存在しない。確率論の観点から言えば、それらは個別の存在としてではなく、単一の波の構成として数えられなければならない。
+</span>
+</p><p style="padding-left-4em;">
+
+If two or more atoms have phase waves that exactly overlap—so that one may
+say, consequently, that they are carried by the same wave—their motions can no
+longer be regarded as entirely independent, and these atoms can no longer be
+treated as distinct units in probability calculations. The motion of such atoms “in a
+wave” would thus exhibit a kind of coherence, as a result of interactions that are
+impossible to specify precisely, but probably related to the mechanism that would
+render unstable the motion of atoms whose phase wave is not stationary.<sup>12</sup>
+
+<br><span style="color:blue;">
+2つ以上の原子の位相波が完全に重なり合っている場合――言い換えれば、それらが同一の波によって運ばれていると言えるような場合――、それらの運動はもはや完全に独立したものとは見なせなくなる。また、確率計算において、これらの原子を別個の単位として扱うこともできなくなる。このように「波の中」にある原子の運動は、ある種のコヒーレンス（干渉性）を示すことになる。これは、正確に特定することは不可能だが、おそらく、位相波が定常的でない原子の運動を不安定にするメカニズムと関連していると考えられる相互作用の結果である。<sup>12</sup>
+</span>
+</p><p style="padding-left:4em;">
+
+<sup>12</sup> De Broglie (1924, p. 116).
+
+</p><p>
+
+Counting particles thus becomes equivalent to counting waves, a shift that
+leads de Broglie directly to Bose’s derivation of Planck’s radiation law, where
+the fundamental objects of enumeration are no longer individual corpuscles but
+shared wave modes.
+
+<br><span style="color:blue;">
+したがって、粒子を数えることは波を数えることと同義となる。この転換によって、ド・ブロイはボースによるプランクの放射法則の導出へと直接導かれることになる。そこでは、数え上げの対象となる根本的な要素は、もはや個々の粒子ではなく、共有された波のモードなのである。
+</span>
+</p><p>
+
+From Schrödinger’s perspective, de Broglie’s thesis had the striking effect
+of rendering Einstein’s otherwise puzzling gas statistics conceptually intelligible. What had appeared as an opaque and somewhat formal manipulation of
+combinatorics now acquired a clear physical underpinning through one of the
+most powerful instruments of classical mechanics. De Broglie’s proposal showed
+how the statistical anomalies identified by Einstein could be reinterpreted within
+a framework that was not alien to classical theory but rather emerged from its
+most refined analytical structures.
+
+<br><span style="color:blue;">
+シュレーディンガーの観点から見ると、ド・ブロイの論文には、それまで不可解に思われていたアインシュタインの気体統計を、概念的に理解可能なものへと変えるという驚くべき効果があった。それまで、組み合わせ論の不透明で、どこか形式的な操作にすぎないように見えていたものが、古典力学における最も強力な手法の一つを通じて、明確な物理的根拠を得るに至ったのである。ド・ブロイの提案は、アインシュタインが見出した統計的な異常が、古典理論とは異質なものではなく、むしろ古典理論の最も洗練された解析的構造から導き出される枠組みの中で再解釈できることを示した。
+</span>
+</p><p>
+
+At the heart of this reinterpretation lay a profound ontological reorientation:
+the shift from a particle-centered to a wave-centered conception of physical reality.
+If particles were to be understood as guided or even constituted by waves, then
+the new statistics ceased to be an arbitrary departure from classical reasoning and
+instead appeared as the natural consequence of a deeper dynamical picture. What
+remained to be done, however, was to transform this ontological insight into a
+fully articulated, mathematically coherent mechanics capable of systematically
+accounting for quantum phenomena.
+
+<br><span style="color:blue;">
+この再解釈の核心には、存在論的な視点の根本的な転換があった。すなわち、物理的実在を捉える枠組みが、粒子を中心とするものから、波を中心とするものへと移行したのである。もし粒子が波によって導かれるもの、あるいは波によって構成されるものだと理解されるならば、新たな統計は、古典的な論理からの恣意的な逸脱ではなく、より深遠な力学的描像から導かれる必然的な帰結として現れることになる。しかし、残された課題は、この存在論的な洞察を、量子現象を体系的に説明しうる、十分に構築された数学的に整合性のある力学へと昇華させることであった。
+</span>
+</p>
+
+<h3>2.2 Schrödinger’s 1926 Quadrilogy <span style="color:blue;">シュレーディンガーの1926年の四部作</span></h3>
+
+<p>
+In this section, we examine Schrödinger’s celebrated quadrilogy, concentrating
+on those elements most directly relevant to our argument.
+
+<br><span style="color:blue;">
+本節では、シュレーディンガーの著名な四部作を取り上げ、我々の議論に最も直接的に関連する要素に焦点を当てて検討する。
+</span>
+</p><p>
+
+Schrödinger’s first paper on wave mechanics was received by Annalen der
+Physik on January 27, 1926, and it is dedicated to the Coulombian problem of the
+motion of an electron within the atom.<sup>13</sup> The argument is both straightforward
+and obscure, requiring a deep understanding of de Broglie’s thesis to fully grasp.
+Furthermore, in the previous weeks, Schrödinger had attempted to derive the
+relativistic equation without success. The three-page manuscript containing
+his calculations reveals Schrödinger’s frustration at not getting anywhere with
+the relativistic problem.<sup>14</sup> Thus, Schrödinger begins with the Hamilton-Jacobi
+equation for a charge in a field:
+
+
+<br><span style="color:blue;">
+シュレーディンガーによる波動力学に関する最初の論文は、1926年1月27日に『アナーレン・デア・フィジーク（Annalen der Physik）』誌に受理された。この論文は、原子内における電子の運動というクーロン問題を取り扱っている。<sup>13</sup> その論法は率直であると同時に難解でもあり、完全に理解するにはド・ブロイの論文を深く把握しておく必要がある。さらに、その数週間前、シュレーディンガーは相対論的な方程式を導出しようと試みていたが、成功には至らなかった。計算過程が記された3ページの原稿からは、相対論的な問題に行き詰まったシュレーディンガーの苦悩がうかがえる。<sup>14</sup> そこでシュレーディンガーは、場の中にある電荷に対するハミルトン・ヤコビ方程式を出発点とした。
+</span>
+</p><p style="padding-left:4em;">
+
+<sup>13</sup> Schrödinger (1926a); citations from Schrödinger’s papers are taken from Schrödinger (1928).
+
+<br><span style="color:blue;">
+Schrödinger (1926a)；Schrödingerの論文からの引用は、Schrödinger (1928) に拠る。
+</span>
+</p><p style="padding-left:4em;">
+
+<sup>14</sup> For a discussion of the manuscript, see Duncan and Janssen (2023, pp. 392–405).
+
+<br><span style="color:blue;">
+当該原稿に関する議論については、Duncan and Janssen (2023, pp. 392–405) を参照のこと。
+</span>
+</p><p>
+
+\[
+\frac{1}{2m}|∇S|^2 −\frac{e^2}{r}= E \tag{2}
+\]
+
+</p>
+
+<p>
+The wave function is then introduced by simply assuming that it is an exponential function of Hamilton’s characteristic function:
+
+<br><span style="color:blue;">
+そこで、波動関数を、ハミルトンの特性関数の指数関数であると仮定することによって導入する。
+</span>
+
+\[
+S = K \ln ψ \tag{3}
+\]
+</p>
+
+<p>
+He then substitutes this expression for the wave function into the Hamilton–
+Jacobi equation and observes that, whereas in classical mechanics the equation
+determines a definite trajectory, in the quantum case one must instead consider
+the extremum obtained under small variations of the wave function. The argument is very brief, with no detailed justification in the published text. Yet these
+steps were not improvised: they rest on a series of prior calculations and exploratory derivations that Schrödinger had worked out in his private notebooks.
+The apparent abruptness of the argument in print thus conceals a more gradual
+process of conceptual and mathematical refinement.
+
+<br><span style="color:blue;">
+続いて彼は、波動関数に関するこの式をハミルトン・ヤコビ方程式に代入する。そして、古典力学において同方程式が明確な軌道を決定するのに対し、量子力学の場合には、波動関数をわずかに変化させたときに得られる極値を考慮しなければならない、と指摘する。この議論は非常に簡潔であり、公表された文献の中に詳細な根拠は示されていない。しかし、これらの手順は即興的なものではなく、シュレーディンガーが自身のノートに書き留めていた一連の予備的な計算や試行的な導出に基づいている。したがって、出版物において唐突に見えるこの議論の背後には、概念的かつ数学的な洗練という、より緩やかで段階的なプロセスが隠されているのである。
+</span>
+</p><p>
+
+The central achievement of Schrödinger’s first paper lies in showing that
+the imposition of quantum conditions can indeed be reduced—precisely as the
+title of the series indicates—to a classical eigenvalue problem. Starting from the
+seemingly modest but physically motivated assumption that the wave function
+must be finite, single-valued, and well-behaved throughout configuration space,
+Schrödinger demonstrated that the permissible solutions of his equation form a
+discrete set of harmonics. These discrete modes of vibration can be directly correlated with the familiar quantum numbers of the Bohr–Sommerfeld model. In
+this way, what had previously appeared as a somewhat enigmatic feature of the
+old quantum theory—where quantum numbers entered through case-to-case prescriptions imposed on classical orbits—now emerged as a natural mathematical
+consequence of the boundary conditions on the wave equation. More fundamentally, this approach enabled Schrödinger to recast Bohr’s frequency condition in
+an entirely new light. One striking empirical fact about the old Bohr-Sommerfeld
+atomic model was that the frequency of the radiation emitted during a transition
+between two stationary states does not coincide with the frequency associated
+with either of the individual orbits. In Bohr’s framework, this discrepancy was
+codified in terms of a discontinuous “quantum jump” between distinct energy
+levels—a postulate that, while successful, remained conceptually opaque.
+
+<br><span style="color:blue;">
+シュレーディンガーの最初の論文における中心的な成果は、量子条件の導入が――その一連の論文のタイトルがまさに示唆している通り――古典的な固有値問題へと帰着できることを示した点にある。シュレーディンガーは、「波動関数は構成空間全体にわたって有限かつ一価であり、かつ適切な性質（正則性）を備えていなければならない」という、一見控えめでありながらも物理的な根拠に基づいた仮定から出発し、自身の方程式の許容される解が離散的な調和振動の集合をなすことを証明した。これらの離散的な振動モードは、ボーア＝ゾンマーフェルト模型におけるおなじみの量子数と直接対応づけることができる。こうして、旧量子論においてある種不可解な特徴のように見えていたもの――すなわち、古典軌道に対して個別に課される処方箋を通じて量子数が導入されるという状況――が、波動方程式に対する境界条件から導かれる自然な数学的帰結として浮かび上がることとなった。さらに根本的な点として、このアプローチにより、シュレーディンガーはボーアの振動数条件を全く新しい光の下で捉え直すことが可能となった。旧ボーア＝ゾンマーフェルト原子模型に関する顕著な経験的事実の一つは、二つの定常状態間での遷移の際に放出される放射の振動数が、それぞれの軌道に関連する振動数とは一致しないということであった。ボーアの枠組みにおいて、この不一致は、異なるエネルギー準位間における不連続な「量子跳躍（クォンタム・ジャンプ）」という形で定式化されていた。この仮定は理論として成功を収めたものの、概念的には依然として不明瞭なままであった。
+</span>
+</p><p>
+
+Schrödinger, by contrast, demonstrated that the same phenomenon could be
+understood within a continuous wave picture. If atomic states are described by
+wave functions, then the transition between two such states can be represented as
+the superposition of two undulatory processes. Their interference gives rise to a
+new frequency corresponding to the difference between the original frequencies—
+a beat frequency. In this way, what had appeared as an abrupt and discontinuous
+leap is reinterpreted as a purely wave-theoretical effect, arising naturally from the
+superposition principle and the temporal structure of the wave function itself.<sup>15</sup>
+
+<br><span style="color:blue;">
+対照的にシュレーディンガーは、同じ現象が連続的な波動の描像の枠内で理解できることを示した。原子の状態が波動関数によって記述されるならば、それら二つの状態間の遷移は、二つの波動過程の重ね合わせとして表現できる。それらの干渉によって、元の振動数の差に相当する新たな振動数、すなわち「うなりの振動数」が生じる。このように、かつては突然の不連続な飛躍のように見えたものが、重ね合わせの原理と波動関数そのものの時間的構造から自然に導かれる、純粋に波動理論的な効果として再解釈されるのである。<sup>15</sup>
+</span>
+</p><p style="padding-left:4em;"> 
+
+<sup>15</sup> Schrödinger (1928, p. 10).
+
+</p><p>
+
+However, the real conceptual breakthrough happens in the second paper,
+which was received on February 23, 1926. In the intervening weeks, Schrödinger
+devoted himself with remarkable intensity to the optical–mechanical analogy. His research notebooks from this period testify to sustained and often strenuous
+efforts to clarify the precise conceptual function of the analogy in the construction
+of a new mechanics. Gradually, he came to the conclusion that the analogy, in its
+traditional form, was incomplete and required systematic extension.
+
+
+<br><span style="color:blue;">
+しかし、真の概念的突破口は、1926年2月23日に受理された2本目の論文において開かれることになる。その間の数週間、シュレーディンガーは「光学と力学の類推」という問題に、驚くべき熱意をもって没頭した。この時期の研究ノートには、新しい力学を構築するにあたって、この類推がどのような正確な概念的役割を果たすのかを解明しようとする、粘り強く、時には非常に困難を伴う努力の跡が記されている。やがて彼は、従来の形式のままの類推では不完全であり、体系的な拡張が必要であるという結論に至った。
+</span>
+</p><p>
+
+Fig. 1 Schrödinger’s completion of Hamilton’s analogy (picture adapted from Joas and
+Lehner 2009). When the wavelength is no longer negligible with respect to obstacles
+and distances between material bodies, geometrical optics must be replaced by wave
+optics. Analogously, particle mechanics must be replaced by wave mechanics when the
+wavelength is comparable to atomic distances (see Schrödinger 1928, p. 25).
+
+<br><span style="color:blue;">
+図1 ハミルトンの類推をシュレーディンガーが完成させたもの（図はJoas and Lehner 2009より改変）。障害物や物体間の距離に対して波長が無視できなくなる場合、幾何光学は波動光学に置き換えられなければならない。同様に、波長が原子間距離と同程度になる場合には、粒子力学を波動力学に置き換える必要がある（Schrödinger 1928, p. 25を参照）。
+</span>
+</p><p>
+
+Hamilton’s original formulation had established a correspondence between
+classical mechanics and geometrical optics. Yet geometrical optics itself possesses
+only a restricted domain of validity: the substitution of waves by light rays is
+justified only when diffraction can be neglected, which is not the case in the
+domain of quantum phenomena. The analogy must therefore be carried further.
+If classical mechanics corresponds to geometrical optics, then genuine quantum
+mechanics—conceived as an extension of classical mechanics into the microscopic
+realm—must stand in an analogous relation to wave optics, see Fig. 1, adapted
+from Joas and Lehner (2009, 346).
+
+<br><span style="color:blue;">
+ハミルトンによる当初の定式化は、古典力学と幾何光学の間に対応関係を確立するものであった。しかし、幾何光学そのものの妥当な適用範囲は限定的である。すなわち、波動を光線に置き換えることが正当化されるのは回折を無視できる場合に限られるが、量子現象の領域においては、そのような条件は成り立たない。したがって、この類推をさらに推し進める必要がある。もし古典力学が幾何光学に対応するのであれば、古典力学を微視的世界へと拡張したものとして捉えられる本来の量子力学は、波動光学に対して同様の対応関係にあるはずである（図1を参照。Joas and Lehner (2009, 346) より改変）。
+</span>
+</p><p>
+
+This crucial insight is formulated in the second paper:
+
+<br><span style="color:blue;">
+この重要な洞察は、2本目の論文で提示されている。
+</span>
+</p><p style="padding-left:4em;">
+
+We know to-day, in fact, that our classical mechanics fails for very small dimensions
+of the path and for very great curvatures. Perhaps this failure is in strict analogy
+with the failure of geometrical optics, i.e. “the optics of infinitely small wave
+lengths”, that becomes evident as soon as the obstacles or apertures are no longer
+great compared with the real, finite, wave length. Perhaps our classical mechanics
+is the complete analogy of geometrical optics and as such is wrong and not in
+agreement with reality; it fails whenever the radii of curvature and dimensions of
+the path are no longer great compared with a certain wave length, to which, in
+q-space, a real meaning is attached. Then it becomes a question of searching for
+an undulatory mechanics, and the most obvious way is the working out of the
+Hamiltonian analogy on the lines of undulatory optics.<sup>16</sup>
+
+
+<br><span style="color:blue;">
+今日、我々は、古典力学が、軌道の寸法が極めて小さい場合や、曲率が極めて大きい場合には成立しなくなることを知っている。この不成立は、幾何光学（すなわち「波長が無限に小さい場合の光学」）が成立しなくなる状況と、厳密に類比的であるかもしれない。幾何光学は、障害物や開口部の大きさが、実際の有限な波長と比較して十分に大きくなくなった瞬間に、その限界が露呈するからである。おそらく古典力学は、幾何光学と完全に類比的なものであり、それゆえに誤りであって、現実と合致していないのだろう。すなわち、軌道の曲率半径や寸法が、ある特定の波長（これは「q空間」において実質的な意味を持つものだが）と比較して十分に大きくなくなったとき、古典力学は成立しなくなるのである。そうなると、波動力学を模索することが課題となる。その最も自然なアプローチは、波動光学の考え方に沿って、ハミルトンの類比を発展させていくことである。<sup>16</sup>
+</span>
+</p><p style="padding-left:4em;">
+
+<sup>16</sup> Schrödinger (1928, p. 18).
+
+</p><p>
+
+The second paper is structured in two distinct parts. In the first, Schrödinger
+articulates his reinterpretation of the optical–mechanical analogy and clarifies
+its foundational significance for wave mechanics. In classical mechanics, the
+solutions of the Hamilton–Jacobi equation define surfaces of constant action,
+which in turn determine the possible motions of the system. In this new approach,
+Hamilton’s characteristic function is seen as a phase function, and the surfaces
+of constant action are understood as wave fronts associated with a mechanical
+point.
+
+<br><span style="color:blue;">
+第2論文は、明確に区別される2つの部分から構成されている。第1部において、シュレーディンガーは「光学力学的な類推」に対する自身の再解釈を提示し、それが波動力学にとって持つ根源的な意義を明らかにしている。古典力学において、ハミルトン・ヤコビ方程式の解は「一定作用面」を規定し、それによって系がとり得る運動が決定される。この新たなアプローチでは、ハミルトンの特性関数は位相関数とみなされ、一定作用面は、力学的な点に関連する波面として理解される。
+</span>
+</p><p>
+
+On this basis, Schrödinger reverses the traditional hierarchy between particles and waves. The wave is treated as ontologically primary, while what are
+ordinarily described as particles are reconceived as localized peaks arising from
+the superposition of waves propagating through space. In this way, the optical–
+mechanical analogy is no longer a merely formal correspondence but becomes
+the conceptual bridge toward a fundamentally wave-based account of physical
+reality:
+
+<br><span style="color:blue;">
+このことに基づき、シュレーディンガーは粒子と波の間の伝統的な階層関係を逆転させる。波が「存在論的に根源的なもの」として扱われる一方、通常「粒子」と記述されるものは、空間を伝播する波の重ね合わせから生じる局所的なピークとして再解釈される。こうして、光学と力学の間の類推は、単なる形式的な対応関係にとどまるものではなくなり、物理的現実を根本的に「波」に基づいて説明するための概念的な架け橋となるのである。
+</span>
+</p><p style="padding-left:4em;">
+
+What I now categorically conjecture is the following: The true mechanical process
+is realised or represented in a fitting way by the wave processes in q-space, and not
+by the motion of image points in this space. The study of the motion of image points,
+which is the object of classical mechanics, is only an approximate treatment, and
+has, as such, just as much justification as geometrical or “ray” optics has, compared
+with the true optical process. A macroscopic mechanical process will be portrayed
+as a wave signal of the kind described above, which can approximately enough
+be regarded as confined to a point compared with the geometrical structure of the
+path. We have seen that the same laws of motion hold exactly for such a signal or
+group of waves as are advanced by classical mechanics for the motion of the image
+point. This manner of treatment, however, loses all meaning where the structure
+of the path is no longer very large compared with the wave length or indeed is
+comparable with it. Then we must treat the matter strictly on the wave theory, i.e.,
+we must proceed from the wave equation and not from the fundamental equations
+of mechanics, in order to form a picture of the manifold of the possible processes.
+These latter equations are just as useless for the elucidation of the micro-structure
+of mechanical processes as geometrical optics is for explaining the phenomena of
+diffraction.<sup>17</sup>
+
+
+<br><span style="color:blue;">
+私がここで断言したいのは、次のようなことである。真の力学的過程は、q空間における「像点」の運動によってではなく、同空間における波動過程によって適切に実現（あるいは表現）される。古典力学の対象である像点の運動に関する研究は、あくまで近似的な扱いに過ぎない。それは、真の光学的過程に対する幾何光学（あるいは「光線」光学）の妥当性と同程度の正当性しか持たない。巨視的な力学的過程は、前述のような波動信号として描かれる。この信号は、経路の幾何学的構造と比較すれば、ほぼ一点に局在していると見なすことができる。古典力学が像点の運動に対して提示する運動法則は、こうした波動信号（あるいは波束）に対しても厳密に成立する。しかし、経路の構造が波長に比べて十分に大きくない場合、あるいは波長と同程度の大きさである場合、このような扱いは一切の意味を失う。その際には、波動理論に基づいて厳密に考察しなければならない。すなわち、可能な過程の全体像を把握するためには、力学の基本方程式からではなく、波動方程式から出発する必要がある。力学の基本方程式は、回折現象を説明する上で幾何光学が無力であるのと同様に、力学的過程の微細構造を解明する上では全く役に立たない。<sup>17</sup>
+</span>
+</p><p style="padding-left:4em;">
+
+<sup>17</sup> Schrödinger (1928, p. 25).
+
+</p><p>
+
+At this stage in his intellectual development, Schrödinger attributed a strong
+ontological significance to the emerging formalism. Wave mechanics was, in
+his view, a genuine extension of classical mechanics into the quantum domain.
+Rather than abandoning the conceptual foundations of the classical worldview, he
+sought to preserve and generalize them. In this sense, wave mechanics appeared
+to him as a natural continuation of the classical picture of reality—one capable
+of accommodating quantum phenomena without relinquishing the ideal of a
+coherent, continuous, and intelligible physical world. This view is even more
+apparent when he discusses the status of de Broglie’s phase wave, to which he
+attributes properties very familiar to modern ears:
+
+
+<br><span style="color:blue;">
+自身の知的発展のこの段階において、シュレーディンガーは、現れつつあった形式体系に強力な存在論的意義を見出していた。彼にとって波動力学とは、古典力学を量子領域へと正当に拡張したものであった。彼は古典的世界観の概念的基盤を放棄するのではなく、むしろそれを維持し、一般化しようと試みたのである。この意味で、波動力学は彼にとって、古典的な現実像の自然な延長として映っていた。すなわち、一貫性があり、連続的で、理解可能な物理的世界という理想を捨てることなく、量子現象を包摂しうるものとして捉えられていたのである。この見解は、彼がド・ブロイの「位相波」の地位について論じている箇所において、より一層鮮明に示されている。そこで彼は、現代の我々にとっても非常に馴染み深い性質を、その位相波に帰属させているのである。
+</span>
+</p><p style="padding-left:4em;">
+
+In this sense do I interpret the “phase waves” which, according to de Broglie,
+accompany the path of the electron; in the sense, therefore, that no special meaning
+is to be attached to the electronic path itself (at any rate, in the interior of the atom),
+and still less to the position of the electron on its path. And in this sense I explain
+the conviction, increasingly evident to-day, firstly, that real meaning has to be
+denied to the phase of electronic motions in the atom; secondly, that we can never
+assert that the electron at a definite instant is to be found on any definite one of
+the quantum paths, specialised by the quantum conditions; and thirdly, that the
+true laws of quantum mechanics do not consist of definite rules for the single path,
+but that in these laws the elements of the whole manifold of paths of a system are
+bound together by equations, so that apparently a certain reciprocal action exists
+between the different paths.<sup>18</sup>
+
+
+<br><span style="color:blue;">
+ド・ブロイによれば、電子の軌道には「位相波」が伴うとされるが、私はこの位相波を次のような意味で解釈する。すなわち、電子の軌道そのもの（少なくとも原子内部においては）には特別な意味を見出すべきではなく、ましてやその軌道上の電子の位置に特別な意味を求めることはなおさらできない、ということである。また、今日ますます明らかになりつつある以下の確信も、この観点から説明できる。第一に、原子内における電子運動の「位相」には、実質的な意味を認めることはできない。第二に、ある特定の瞬間において、電子が量子条件によって規定された特定の量子軌道上のどこかに存在していると断定することは、決してできない。そして第三に、量子力学の真の法則とは、単一の軌道に対する具体的な規則から成るものではなく、むしろ系におけるあらゆる可能な軌道の全体集合が方程式によって結びつけられており、それゆえ、異なる軌道間にあたかも相互作用が存在するかのように見える、というものである。<sup>18</sup>
+</span>
+</p><p style="padding-left:4em;">
+
+<sup>18</sup> Schrödinger (1928, p. 26).
+
+</p><p>
+
+In the second part of the article, Schrödinger applies his approach to some
+long-standing problems of old quantum theory, such as Planck’s oscillator, the
+rotator, and the dumbbell model.
+
+<br><span style="color:blue;">
+本稿の第2部において、シュレーディンガーは自身のアプローチを、プランクの振動子、回転子、ダンベル模型といった、旧量子論における長年の諸問題に適用している。
+</span>
+</p><p>
+
+The third paper is devoted primarily to the development and application of
+perturbation theory, which Schrödinger employs to calculate atomic spectra in the
+presence of external electric or magnetic fields. In this context, wave mechanics
+proves its technical power by reproducing and extending results previously
+obtained within the old quantum theory, while offering a more systematic and
+unified method of approximation. For the purposes of our argument, however,
+the fourth paper—received on June 23, 1926—is of greater significance. In this
+final installment of the series, Schrödinger addresses issues that go beyond
+computational technique and bear directly on the conceptual interpretation of
+the new theory. Two elements, in particular, deserve closer attention. First, to
+properly treat the phenomenon of dispersion and to retrieve Kramers’ theory,
+Schrödinger is forced, for the first time, to come to terms with the fact that the
+wave function is complex-valued, i.e. has a real and an imaginary part. In a letter
+to Wilhelm Wien on June 18, 1926, Schrödinger refers to the wave function as a
+“scalar field.” A few days later, in the fourth paper, he presents this interpretation
+as a “heuristic hypothesis,” which entails that the product between the wave
+function and its complex conjugate, multiplied by the charge of the particle (he
+was considering the wave function of an electron), “represents the electrical
+density as a function of the space co-ordinates and the time” (Schrödinger 1928,
+108). Thus, although Schrödinger accepts the complex aspects of his theory, he
+remains determined to maintain contact with the classical picture in space and
+time. This interpretation will be examined in detail in the next section.
+
+<br><span style="color:blue;">
+第3論文は、主に摂動論の展開と応用を扱っている。シュレーディンガーはこれを用いて、外部電場や磁場が存在する状況下での原子スペクトルを計算した。この文脈において、波動力学は、旧量子論ですでに得られていた結果を再現・拡張しつつ、より体系的で統一された近似手法を提供することで、その技術的な威力を証明してみせた。しかし、本稿の議論の観点から見ると、1926年6月23日に受領された第4論文の方が、より重要な意味を持つ。この一連の論文の最終回において、シュレーディンガーは単なる計算技術の枠を超え、新理論の概念的解釈に直接関わる問題を取り上げている。特に、2つの要素に注目する必要がある。第一に、分散現象を適切に扱い、クラマースの理論を導出するために、シュレーディンガーは初めて、波動関数が複素数値をとる――すなわち実部と虚部を持つ――という事実と向き合わざるを得なくなった。1926年6月18日付のヴィルヘルム・ヴィーン宛ての書簡の中で、シュレーディンガーは波動関数を「スカラー場」と呼んでいる。その数日後の第4論文において、彼はこの解釈を「発見的仮説」として提示した。これによれば、波動関数とそれに対する複素共役との積に粒子の電荷（彼は電子の波動関数を考察していた）を掛け合わせたものが、「空間座標と時間の関数としての電荷密度を表す」ことになる（Schrödinger 1928, 108）。つまり、シュレーディンガーは自身の理論における複素数的な側面を受け入れつつも、空間と時間における古典的な描像とのつながりを維持しようと固執していたのである。この解釈については、次節で詳しく検討する。
+</span>
+</p>
+
+<h2>3 SCHRÖDINGER’S VIEW OF THE WAVE FUNCTION <br><span style="color:blue;">　波動関数に対するシュレーディンガーの見解</span></h2>
+
+<p>
+The wave mechanics formulated by Schrödinger in his four communications, in
+contrast with the matrix mechanics developed by Heisenberg, Born and Jordan,
+seemed to bring some insight into the description of the microscopic processes.
+Quantum systems were now described by the wave function, a complex scalar
+field that looked like a physical wave of classical mechanics. In analogy with wave
+optics, Schrödinger interpreted the wave function as a material wave composing
+the microscopic particles.<sup>19</sup> In this view, a microscopic particle evolving in time
+would correspond to a well-localized wave packet moving with group velocity.
+Schrödinger intended, indeed, wave mechanics as a generalization of particle
+mechanics, in analogy with the relation between wave optics and geometrical
+optics (Fig. 1). Following this intuition, it was natural to interpret quantum
+theory as (i) a theory of physical waves propagating in 3D space and (ii) a deeper
+theory with respect to particle mechanics having the latter as a limiting case in
+the appropriate (macroscopic) conditions.
+
+
+<br><span style="color:blue;">
+シュレーディンガーが4本の論文で定式化した波動力学は、ハイゼンベルク、ボルン、ヨルダンによって展開された行列力学とは対照的に、微視的過程の記述に対して新たな洞察をもたらすものと思われた。量子系は、古典力学における物理的な波に似た複素スカラー場である「波動関数」によって記述されるようになった。シュレーディンガーは波動光学との類推から、波動関数を、微視的粒子を構成する「物質波」であると解釈した。<sup>19</sup> この見方によれば、時間とともに変化する微視的粒子は、群速度で移動する、空間的に局在した「波束」に対応することになる。実際、シュレーディンガーは波動力学を、波動光学と幾何光学の関係になぞらえて、粒子力学の一般化として構想していた（図1）。この直感に従えば、量子論を、(i) 3次元空間を伝播する物理的な波の理論であり、かつ (ii) 粒子力学よりも根源的な理論（適切な――すなわち巨視的な――条件下で、粒子力学を極限ケースとして含む理論）であると解釈するのは自然なことであった。
+</span>
+</p><p style="padding-left:4em;">
+
+<sup>19</sup> More precisely, it was the absolute square of the wave function to have a material interpretation,
+as we will analyze later.
+
+<br><span style="color:blue;">
+より正確に言えば、物理的な解釈を持つのは波動関数の絶対二乗であり、
+これについては後ほど分析する。
+</span>
+</p>
+
+<h3>3.1 Lorentz’s objections <span style="color:blue;">ローレンツの異論</span></h3>
+
+<p>
+The first objections to Schrödinger’s realist interpretation of the wave function
+were raised by Lorentz in a lively letter exchange.<sup>20</sup> These can be grouped in two categories:
+
+
+<br><span style="color:blue;">
+シュレーディンガーによる波動関数の実在論的解釈に対する最初の異論は、ローレンツとの活発な書簡のやり取りの中で提起された。<sup>20</sup> これらは二つのカテゴリーに分類できる。
+</span>
+</p><p syle="padding-left:4em;">
+
+<sup>20</sup> The letter exchange between Lorentz and Schrödinger is published in the volume edited by Przibram (1967).
+
+<br><span style="color:blue;">
+ローレンツとシュレーディンガーの間の書簡のやり取りは、プシブラムが編集した巻（1967年）に収録されている。
+</span>
+<div class="styleBullet">
+<ul><li>
+
+1. Contrary to classical waves, the wave function is defined in the system’s
+configuration space. For an n-particle system, this means the wave function
+is defined and evolves in a space of 3n dimensions. This entity cannot be
+thought of as a physical entity.
+
+
+<br><span style="color:blue;">
+古典的な波とは異なり、波動関数は系の配位空間において定義される。n粒子系の場合、これは波動関数が3n次元の空間で定義され、その空間内で時間発展することを意味する。この対象を、物理的な実体とみなすことはできない。
+</span>
+</li><br><li>
+
+2. A wave packet is typically unstable and spreads out in a very short time.
+A particle instead is a stable and well-localized entity, thus it cannot be
+thought of as materially composed of the wave function.
+
+
+<br><span style="color:blue;">
+波束は一般に不安定であり、極めて短時間のうちに広がってしまう。一方、粒子は安定した、空間的に明確に局在する実体である。したがって、粒子が波動関数から実質的に構成されていると考えることはできない。
+</span>
+</li></ul></div>
+</p><p>
+
+We note that these two objections, raised by Lorentz in 1926, are still the main
+objections against those approaches which interpret the wave function in terms
+of a physical object.<sup>21</sup>
+
+
+<br><span style="color:blue;">
+1926年にローレンツが提起したこれら2つの反論は、波動関数を物理的対象として解釈するアプローチに対する、依然として主要な反論となっていることに留意されたい。<sup>21</sup>
+</span>
+</p><p style="padding-left:4em;">
+
+<sup>21</sup> Modern solutions to the configuration space problem fall into two groups: one option is to accept that the wave function describes a new object in configuration space, and assign to configuration space the role of fundamental physical space. This option is known as wave function realism (Albert 1996; Ney 2021; see also Calosi, this volume, for a taxonomy of the varieties of wave function realism). A second option is to follow the route initiated by Schrödinger, defining a novel object in three-dimensional space derived from the wave function. This is the case with the mass-density interpretation formulated by Ghirardi et al. (1995) and the polywave/multi-field interpretation originally formulated by Forrest (1988), discussed by Belot (2012) in the context of Bohm’s theory and defended by Hubert & Romano (2018) and Romano (2021) (see also Rusi El Hassani and López, this volume, for a discussion of the multi-field view in connection with separability). We will discuss the mass-density and the multi-field approaches in sect. 5.
+
+<br><span style="color:blue;">
+構成空間（configuration space）の問題に対する現代的な解決策は、大きく2つのグループに分類できる。第一の選択肢は、波動関数が構成空間における新たな対象を描写していると認め、構成空間に「根本的な物理空間」としての役割を与えることである。この立場は「波動関数実在論（wave function realism）」として知られている（Albert 1996; Ney 2021。波動関数実在論の諸形態の分類については、本巻に収録されたCalosiの論考を参照のこと）。第二の選択肢は、シュレーディンガーが切り拓いた道に倣い、波動関数から導出される新たな対象を3次元空間の中に定義することである。これに該当するものとして、Ghirardiら（1995）が定式化した「質量密度解釈（mass-density interpretation）」や、Forrest（1988）が提唱した「多重場解釈（multi-field interpretation）」が挙げられる。後者は、ボーム力学の文脈においてBelot（2012）によって論じられ、Hubert & Romano（2018）やRomano（2021）によって擁護されている（分離可能性との関連における多重場的見解の議論については、本巻に収録されたRusi El HassaniとLópezの論考も参照のこと）。質量密度アプローチおよび多重場アプローチについては、第5節で論じる。
+</span>
+</p><p>
+
+Both objections are raised by Lorentz in the first letter to Schrödinger (27 May
+1926). The problem of configuration space appears at the end of the first page:
+
+<br><span style="color:blue;">
+これら二つの異論は、ローレンツがシュレーディンガーに宛てた最初の手紙（1926年5月27日付）の中で提起されている。構成空間に関する問題は、1ページ目の末尾に現れている。
+</span>
+</p><p style="padding-left:4em;">
+
+If I had to choose now between your wave mechanics and the matrix mechanics, I
+would give the preference to the former, because of its greater intuitive clarity, so
+long as one only has to deal with the three coordinates x, y, z. If, however, there are more
+degrees of freedom, then I cannot interpret the waves and vibrations physically,
+and I must therefore decide in favor of matrix mechanics.<sup>22</sup>
+
+<br><span style="color:blue;">
+もし今、あなたの波動力学と行列力学のどちらかを選ぶとすれば、私は前者の方を支持します。なぜなら、x、y、zという3つの座標だけを扱う限り、波動力学の方が直感的にずっと明快だからです。しかし、自由度が増える場合には、波動や振動を物理的に解釈することができなくなるため、行列力学の方を選ばざるを得ません。<sup>22</sup>
+</span>
+</p><p style="padding-left:4em;">
+
+<sup>22</sup> Przibram (1967), letter 19: Lorentz to Schrödinger (emphasis added).
+
+<br><span style="color:blue;">
+Przibram (1967)、書簡19：ローレンツからシュレーディンガーへ（強調は引用者による）。
+</span>
+</p><p>
+
+According to Lorentz, the fact that the wave function is defined in configuration space is a sign that it cannot be interpreted physically. Thinking of a
+physical entity in configuration space was not a reasonable option at the time
+either for Lorentz or for Schrödinger. If the wave function was a physical object,
+then it had to be defined (somehow) in 3D space (on the debate about the status
+of configuration space in early quantum mechanics, see also Allori, this volume).
+
+<br><span style="color:blue;">
+ローレンツによれば、波動関数が構成空間（コンフィギュレーション空間）において定義されているという事実は、それが物理的に解釈され得ないことを示している。当時、ローレンツにとってもシュレーディンガーにとっても、物理的実体を構成空間の中に想定することは、妥当な選択肢ではなかった。もし波動関数が物理的対象であるならば、それは（何らかの形で）3次元空間において定義されていなければならなかったはずである（初期量子力学における構成空間の地位をめぐる議論については、本巻に収録されたアッローリの論考も参照のこと）。
+</span>
+</p><p>
+
+A few pages later, Lorentz expresses his second objection, concerning the identification of a material particle with a wave packet proposed by Schrödinger:<sup>23</sup>
+
+<br><span style="color:blue;">
+数ページ後、ローレンツは2つ目の反論を述べている。それは、シュレーディンガーが提案した「物質粒子を波束と同一視する」という考え方に関するものである。<sup>23</sup>
+</span>
+</p><p style="padding-left:4em;">
+
+<sup>23</sup> Ibidem.
+
+</p><p style="padding-left:4em;">
+
+Your conjecture that the transformation which our dynamics will have to undergo
+will be similar to the transition from ray optics to wave optics sounds very tempting,
+but I have some doubts about it.
+
+<br><span style="color:blue;">
+我々の力学が経ることになるであろう変革が、幾何光学から波動光学への移行に似たものになるだろうという君の推測は、非常に魅力的に聞こえるが、それにはいくつか疑問がある。
+</span>
+</p><p style="padding-left:4em;">
+
+If I have understood you correctly, then a “particle”, an electron for example, would
+be comparable to a wave packet which moves with the group velocity.
+
+<br><span style="color:blue;">
+私の理解が正しければ、「粒子」（例えば電子）は、群速度で移動する波束に相当するものと言えるでしょう。
+</span>
+</p><p style="padding-left:4em;">
+
+But a wave packet can never stay together and remain confined to a small volume
+in the long run. The slightest dispersion in the medium will pull it apart in the
+direction of propagation, and even without that dispersion it will always spread
+more and more in the transverse direction. Because of this unavoidable blurring
+a wave packet does not seem to me to be very suitable for representing things to
+which we want to ascribe a rather permanent individual existence.
+
+<br><span style="color:blue;">
+しかし、波束は長い目で見れば、まとまりを保ったまま小さな領域に閉じ込められておくことはできない。媒質中にわずかでも分散があれば、波束は伝播方向に引き伸ばされてしまうし、たとえ分散がなかったとしても、横方向には常に広がり続けていく。こうした避けられない「ぼやけ」があるため、ある程度永続的で個別の存在として捉えたい対象を表現するのに、波束はあまり適していないように私には思われる。
+</span>
+</p><p>
+
+The first paragraph of this passage explains why Schrödinger aimed for such
+identification between a microscopic particle and a wave packet. As mentioned
+before, Schrödinger regarded quantum mechanics as a generalization of particle
+mechanics in the microscopic regime. The transition from particle mechanics
+to wave mechanics was, according to Schrödinger, analogous to the transition
+from ray optics to wave optics. As ray optics is a limiting case of wave optics
+when diffraction effects can be neglected, particle mechanics was a limiting case
+of wave mechanics when the “wave effects” could be neglected. That is: when
+the wave function is well-localized and remains well-localized in time, this will
+appear as a discrete and corpuscular object in the macroscopic regime, i.e. it will
+appear as a particle.
+
+<br><span style="color:blue;">
+本節の第1段落では、シュレーディンガーがなぜ微視的な粒子と波束を同一視しようとしたのかが説明されている。前述の通り、シュレーディンガーは量子力学を、微視的領域における粒子力学の一般化と見なしていた。彼によれば、粒子力学から波動力学への移行は、幾何光学から波動光学への移行になぞらえられる。回折効果を無視できる場合、幾何光学は波動光学の極限的なケースとなるのと同様に、「波動効果」を無視できる場合、粒子力学は波動力学の極限的なケースとなるのである。すなわち、波動関数が十分に局在化しており、かつ時間の経過後もその局在性が保たれるならば、それは巨視的領域において離散的かつ粒子的な対象として、つまり「粒子」として現れることになる。
+</span>
+</p><p>
+
+The objection raised by Lorentz was a serious one: even if we can identify
+a “particle” with a wave packet at the initial time, the wave packet will tend to
+spread out and therefore will not maintain a compact structure for a long time
+(the precise time depending on the state and the external potential). This makes
+the identification with the particle difficult to maintain.<sup>24</sup>
+
+<br><span style="color:blue;">
+ローレンツが提起した異論は深刻なものであった。すなわち、初期時刻において「粒子」を波束と同一視できたとしても、その波束は時間の経過とともに広がっていく傾向があるため、長期間にわたってコンパクトな構造を維持することはできない（その正確な時間は、状態や外部ポテンシャルに依存する）。このことは、粒子との同一視を維持することを困難にする。<sup>24</sup>
+</span>
+</p><p style="padding-left:4em;">
+
+<sup>24</sup> There are exceptions: stationary states (atomic orbitals) and coherent states (harmonic oscillator)
+remain well-localized. However, this is not valid in general and typically the wave function
+tends to spread out in time.
+
+<br><span style="color:blue;">
+例外も存在する。定常状態（原子軌道）やコヒーレント状態（調和振動子）は、局在した状態を保ち続ける。しかし、これは一般的に成り立つわけではなく、通常、波動関数は時間とともに広がっていく傾向がある。
+</span>
+</p><p>
+
+In a second passage Lorentz refines his previous objection. This time he is
+concerned that Schrödinger’s interpretation could not explain the experimental
+results coming from the photoelectric effect: when electrons are extracted from
+metals, they concretely appear as discrete particles and not as distributed waves.
+If electrons were to be regarded as physical waves constituting atomic orbitals,
+how was it possible for them to transform into particles when extracted from
+metals?<sup>25</sup>
+
+<br><span style="color:blue;">
+別の箇所で、ローレンツは自身の以前の反論をより精緻なものにしている。今回彼が懸念したのは、シュレーディンガーの解釈では光電効果に関する実験結果を説明できないのではないか、という点である。すなわち、金属から電子が取り出される際、それらは（広がった波としてではなく）明確に離散的な粒子として現れるのである。もし電子を、原子軌道を構成する物理的な波とみなすのなら、それらが金属から取り出される際に、いかにして粒子へと変化しうるのだろうか。<sup>25</sup>
+</span>
+</p><p style="padding-left:4em;">
+
+<sup>25</sup> Ibidem.
+
+</p><p style="padding-left:4em;">
+
+The disadvantage, and it is indeed a serious one, is this: whatever we assume
+about the electron in the hydrogen atom we must also assume for all electrons
+in all atoms: we must replace them all by systems of waves. But then how am
+I to understand the phenomena of photoelectricity and the emission of electrons from
+heated metals? The particles appear here quite clearly and without alteration; once
+dissolved, how could they condense again?
+
+<br><span style="color:blue;">
+欠点がある。それも、実に深刻な欠点である。それは次のようなことだ。水素原子内の電子について仮定するあらゆることは、あらゆる原子内のすべての電子についても仮定しなければならない。つまり、それらすべてを「波の系」に置き換えなければならないということだ。だが、そうなると、光電効果や、加熱された金属から電子が放出される現象を、どう理解すればよいのだろうか？ こうした現象において、電子は明らかに粒子として、しかも何ら変化することなく現れている。一度「波」へと解消されてしまったものが、どうして再び「粒子」として凝縮しうるのだろうか？
+</span>
+</p><p>
+
+This second problem raised by Lorentz can be thought, in modern terms,
+as the problem to describe emergent discrete particles starting from distributed
+waves. In the next subsection we will discuss a possible solution to this problem,
+which involves decoherence theory and non-standard interpretations of quantum mechanics. Lorentz with this objection was pointing at one of the major
+foundational problems of the theory, i.e. the classical limit of quantum mechanics.
+Independently of the specific interpretation of the wave function, in fact, the problem of describing particles or (more generally) classical objects from quantum
+theory in the macroscopic regime is still an open problem in many respects.<sup>26</sup>
+
+<br><span style="color:blue;">
+ローレンツが提起したこの第二の問題は、現代的な用語で言えば、分布した波から創発する離散的な粒子を記述するという問題であると捉えることができる。次節では、この問題に対する一つの解決の可能性について論じる。それには、デコヒーレンス理論や、量子力学の標準的ではない解釈が関わってくる。ローレンツはこの反論を通じて、量子力学の主要な基礎問題の一つ、すなわち量子力学の古典極限という問題を指摘していたのである。実際、波動関数をどのように解釈するかとは無関係に、マクロな領域において量子論から粒子（あるいは、より一般的に言えば古典的な対象）を記述するという課題は、依然として多くの点で未解決のままである。<sup>26</sup>
+</span>
+</p><p style="padding-left:4em;">
+
+<sup>26</sup> Whereas decoherence theory explains much of this transition, it does not explain all. Moreover,
+there is a large consensus nowadays that decoherence should be implemented in realist interpretations of quantum mechanics to provide a classical ontology. The debate on this problem,
+in our opinion, is far from being settled (see Crull 2013 and Schlosshauer 2019 for reviews of
+decoherence theory, Romano 2022 for the limits of decoherence in standard quantum mechanics,
+and Bacciagaluppi 2025 for an overview of decoherence in non-standard theories).
+
+<br><span style="color:blue;">
+デコヒーレンス理論はこの移行の大部分を説明するものの、すべてを説明できるわけではない。さらに、今日では、量子力学の「実在論的解釈」において、古典的な存在論（オントロジー）を提示するためにデコヒーレンスを取り入れるべきだという見解が広く共有されている。しかし、我々の考えでは、この問題をめぐる議論は決着には程遠い状態にある（デコヒーレンス理論の概説についてはCrull 2013およびSchlosshauer 2019を、標準的な量子力学におけるデコヒーレンスの限界についてはRomano 2022を、そして非標準的な理論におけるデコヒーレンスの概観についてはBacciagaluppi 2025を参照のこと）。
+</span>
+</p>
+
+<h3>3.2 Solving the “wave packet” problem <span style="color:blue;"> 「波束」問題の解決</span></h3>
+
+<p>
+Concerning the wave packet problem, Schrödinger was interested most of all in
+describing atomic orbitals, i.e. stationary states. However, Lorentz was correct
+in pointing out that this strategy could not be extended simpliciter to general
+cases. An interesting question is to ask how this problem is solved today. Overall,
+there are two different strategies to attack this problem nowadays: either we use
+decoherence; or non-standard theories (plus decoherence).<sup>27</sup> Authors who are
+inclined to see the problem solved by standard decoherence<sup>28</sup> stress the fact that
+the interaction with the external environment leads to a progressive localization
+in the position basis (for macroscopic systems) and this results in the selection of
+Gaussian pointer states (Zurek et al. 1993). In turn, these selected states can be interpreted as particles in the macroscopic regime (e.g. Zeh (1993)). The localization
+process is mathematically represented by the progressive diagonalization of the
+subsystem’s reduced density matrix,<sup>29</sup> which makes quantum interference (represented by the non-diagonal terms of the matrix) between different subsystem’s
+relative states empirically not detectable.<sup>30</sup> However, the localization process
+of decoherence does not reduce the subsystem to a single localized state, but to
+many localized states,<sup>31</sup> all represented by the diagonal terms of the reduced density matrix.<sup>32</sup> Concretely, if a system is initially described by a superposition of
+two Gaussians (e.g. double-slit experiment), the interaction with the environment
+will reduce the system to two (non-overlapping, non-interfering) Gaussians, not
+one localized Gaussian. Performing a double slit experiment with decoherence,
+we will see the formation of a classical probability distribution of the electrons
+on the photographic plate, but we cannot associate individual trajectories to the
+electrons arriving at the plate (which should be possible instead in case of a real
+reduction of the initial superposition to a unique localized state).
+
+<br><span style="color:blue;">
+波束の問題に関して、シュレーディンガーが何よりも関心を寄せていたのは、原子軌道、すなわち定常状態を記述することであった。しかし、この戦略を一般的な場合にそのまま適用することはできないと指摘したローレンツの考えは正しかった。今日、この問題がどのように解決されているのかという点は興味深い問いである。現在、この問題に取り組むための戦略は大きく分けて二つある。一つは「デコヒーレンス」を用いるもの、もう一つは「非標準的な理論（およびデコヒーレンス）」を用いるものである。<sup>27</sup> 標準的なデコヒーレンスによってこの問題が解決されると考える論者たちは、<sup>28</sup> 外部環境との相互作用が（巨視的系において）位置基底における漸進的な局在化をもたらし、その結果としてガウス型の「ポインター状態」が選択されるという点を強調している（Zurek et al. 1993）。そして、こうして選択された状態は、巨視的な領域における「粒子」として解釈することができる（例えば Zeh (1993)）。この局在化のプロセスは、数学的には部分系の「縮約密度行列」が次第に対角化していくこととして表現される。<sup>29</sup> これにより、部分系の異なる相対状態間における量子干渉（行列の非対角成分によって表される）は、経験的に検出不可能となる。<sup>30</sup> しかし、デコヒーレンスによる局在化プロセスは、部分系を単一の局在状態へと収束させるのではなく、多数の局在状態へと導くものである。<sup>31</sup> これらすべての状態は、縮約密度行列の対角成分によって表現される。<sup>32</sup> 具体的に言えば、ある系が初期状態で二つのガウス分布の重ね合わせとして記述される場合（例えば二重スリット実験など）、環境との相互作用によって、その系は（重なり合わず、干渉もしない）二つのガウス分布へと変化するのであって、単一の局在したガウス分布へと収束するわけではない。デコヒーレンスを伴う二重スリット実験を行うと、写真乾板上には電子の古典的な確率分布が形成されることになるが、乾板に到達した個々の電子に対して特定の軌道を割り当てることはできない（もし初期の重ね合わせが単一の局在状態へと実際に「収縮」するのであれば、そのような軌道の特定が可能であるはずである）。
+</span>
+</p><p style="padding-left:4em;">
+
+<sup>27</sup> By “non-standard theories” we refer here to the GRW theory, Bohm’s theory and Everett theory.
+
+<br><span style="color:blue;">
+ここで「非標準的な理論」とは、GRW理論、ボーム理論、およびエヴェレット理論を指す。
+</span>
+</p><p style="padding-left:4em;">
+
+<sup>28</sup> By “standard decoherence” we refer to decoherence theory in the standard quantum mechanics.
+
+<br><span style="color:blue;">
+「標準的なデコヒーレンス」とは、標準的な量子力学におけるデコヒーレンス理論を指す。
+</span>
+</p><p style="padding-left:4em;">
+
+<sup>29</sup> In decoherence, the system of interest is (after the interaction with the external environment) a
+subsystem of the system-environment entangled state. The subsystem cannot be represented by
+a wave function (being part of a larger entangled state), so it is represented by a reduced density
+matrix. This is a further problem of standard decoherence: there is no wave function for pointer
+states, and no wave function for emergent classical objects.
+
+<br><span style="color:blue;">
+デコヒーレンスにおいて、注目する系は（外部環境との相互作用を経た後では）系と環境が量子もつれ状態にある全体系の一部（部分系）となっている。この部分系は（より大きな量子もつれ状態の一部であるため）波動関数によって記述することができず、代わりに「縮約密度行列」を用いて記述される。ここに、標準的なデコヒーレンス理論におけるさらなる問題がある。すなわち、ポインター状態に対応する波動関数は存在せず、また、創発的に現れる古典的な対象に対応する波動関数も存在しないのである。
+</span>
+</p><p style="padding-left:4em;">
+
+<sup>30</sup> Zurek (1991). Schlosshauer (2007, 2019).
+
+</p><p style="padding-left:4em;">
+
+<sup>31</sup> The term “localization” is a misnomer associated with the decoherence effect. “Localization” is
+intuitively associated with the idea of a unique localized position, while the localization process
+of decoherence leads the (sub)system to a (reduced) state represented by different possible
+localized positions. No one of these positions is truly selected until a measurement is performed.
+A term like “multi-localization” would be more precise.
+
+<br><span style="color:blue;">
+「局在化（localization）」という用語は、デコヒーレンス効果に関連して用いられる場合、不適切な名称である。「局在化」という言葉は、直感的には「唯一の局在した位置」という概念を連想させる。しかし、デコヒーレンスによる局在化のプロセスは、（部分）系を、複数の異なる局在位置の可能性を伴う（縮約された）状態へと導くものである。測定が行われるまでは、これらの位置のどれか一つが実際に選ばれるということはない。したがって、「多重局在化（multi-localization）」といった用語の方が、より正確であろう。
+</span>
+</p><p style="padding-left:4em;">
+
+<sup>32</sup> See e.g. Romano (2022) for an analysis of the localization process and the interpretation of
+decoherence.
+
+<br><span style="color:blue;">
+局所化プロセスおよびデコヒーレンスの解釈に関する分析については、例えばRomano (2022)を参照のこと。
+</span>
+</p><p>
+
+The other strategy to solve the wave packet problem is to opt for a realist
+non-standard theory, that is, one among the spontaneous collapse models (Bassi
+& Ghirardi 2003), Bohm’s theory (Bohm 1952) or the Many Worlds Interpretation
+(Wallace 2012). In particular, both in Bohm’s theory and in the spontaneous
+collapse models the wave function will typically be well-localized in the macroscopic limit or in measurement interactions: in the former theory this is due to
+the effective factorization process,<sup>33</sup> in the latter to the amplification mechanism
+of the spontaneous collapse rate for systems having many degrees of freedom.<sup>34</sup>
+
+<br><span style="color:blue;">
+波束の問題を解決するためのもう一つの戦略は、実在論的な非標準理論を採用することである。具体的には、自発的収縮モデル（Bassi & Ghirardi 2003）、ボームの理論（Bohm 1952）、あるいは多世界解釈（Wallace 2012）などがこれに該当する。特に、ボームの理論と自発的収縮モデルの双方において、波動関数は、巨視的極限や測定相互作用の過程で、典型的には特定の領域に局在化することになる。前者の理論では、これは「実効的な因数分解」のプロセスによるものであり<sup>33</sup>、後者では、自由度の多い系において自発的収縮の頻度が増幅されるメカニズムによるものである<sup>34</sup>。
+</span>
+</p><p style="padding-left:4em;">
+
+<sup>33</sup> See e.g. Bohm et al. (1987), Romano (2023).
+
+<br><span style="color:blue;">
+例えば、Bohm et al. (1987)、Romano (2023) を参照。
+</span>
+
+</p><p style="padding-left:4em;">
+
+<sup>34</sup> Bassi & Ghirardi (2003). This aspect will be analyzed in sect. 5 presenting the mass-density
+interpretation.
+
+<br><span style="color:blue;">
+Bassi & Ghirardi (2003)。この側面については、第5節において、質量密度解釈を提示する形で分析する。
+</span>
+</p>
+
+<h3>3.3 Schrödinger’s electric charge density: solving the configuration space problem <br><span style="color:blue;">シュレーディンガーの電荷密度：配置空間の問題を解く</span></h3>
+
+<p>
+Schrödinger was aware that the wave function, being defined in configuration
+space, could not be directly interpreted as a physical field. Also, he tended to
+regard the wave function as a formal tool, since it is complex-valued. To overcome
+this problem, Schrödinger tried to formulate a new dynamical equation for a realvalued wave function. After various attempts, he ended up with a real-valued,
+fourth order, differential equation formally similar to the equation of a classical
+vibrating plate:
+
+<br><span style="color:blue;">
+シュレーディンガーは、構成空間上で定義される波動関数を、物理的な場として直接解釈することはできないと認識していた。また、波動関数は複素数値をとるものであるため、彼はこれを形式的な道具とみなす傾向があった。この問題を克服するために、シュレーディンガーは実数値の波動関数に対する新たな力学的方程式を定式化しようと試みた。幾多の試行の末、彼は最終的に、古典的な振動板の方程式と形式的に類似した、実数値の4階微分方程式にたどり着いた。
+</span>
+
+\[
+\hbar^2\frac{∂^2ψ}{∂t^2} = −H^2ψ \tag{4}
+\]
+</p>
+
+<p>
+This equation, however, was more difficult to use than the Schrödinger equation for the complex-valued wave function, and presented technical difficulties
+that did not arise in the original equation.<sup>35</sup> For these reasons it was eventually
+abandoned.
+
+<br><span style="color:blue;">
+しかし、この方程式は、複素数値の波動関数を用いるシュレディンガー方程式に比べて扱いが難しく、元の方程式には存在しなかった技術的な困難を伴うものであった。<sup>35</sup> こうした理由から、最終的にこの方程式は放棄された。
+</span>
+</p><p style="padding-left:4em;">
+
+<sup>35</sup> A historical and philosophical analysis of Schrödinger’s fourth order, real-valued, differential
+equation can be found in Callender (2023) and references therein.
+
+<br><span style="color:blue;">
+シュレーディンガーによる4階の実数値微分方程式に関する歴史的・哲学的な分析については、Callender (2023) および同文献内の参考文献を参照のこと。
+</span>
+</p><p>
+
+Even if the wave function was complex-valued, Schrödinger realized that the
+absolute square of the wave function \(ψ^∗ψ = |ψ|^2\) was a real-valued function, thus
+representing a real scalar field. He readily adopted this quantity to specify the
+physical meaning of the wave function. In particular, Schrödinger interpreted
+the absolute square of the wave function multiplied by the charge of an electron,
+i.e. the quantity:
+
+<br><span style="color:blue;">
+たとえ波動関数が複素数値をとるものであったとしても、シュレーディンガーは、その絶対二乗（\(ψ^∗ψ = |ψ|^2\)）が実数値関数であり、したがって実スカラー場を表すものであることに気づいた。彼は、波動関数の物理的意味を規定するものとして、この量を即座に採用した。とりわけシュレーディンガーは、波動関数の絶対二乗に電子の電荷を掛け合わせたもの、すなわち以下の量を、次のように解釈した。
+</span>
+
+\[
+−e|ψ|^2  \tag{1}
+\]
+
+as the electron charge density, i.e. a continuous real-valued scalar field that specified
+the intensity of the charge at each point in 3D space. It was Schrödinger, not Born,
+who first assigned the physical significance of the wave function to its absolute
+square.<sup>36</sup> Moreover, and most importantly, Schrödinger found a way to define
+the electron charge density in 3D space even for n-particle systems. The main
+idea was to think of the total charge density as the sum of the individual charge
+densities of each electron, with the latter mathematically defined in 3D space.
+Schrödinger expresses this idea in a letter to Lorentz (6 June 1926):<sup>37</sup>
+
+
+<br><span style="color:blue;">
+すなわち、3次元空間の各点における電荷の強さを規定する、連続的な実数値スカラー場としての「電子電荷密度」である。波動関数の絶対二乗に物理的意義を見出したのは、ボルンではなくシュレーディンガーであった。<sup>36</sup> さらに重要なことに、シュレーディンガーは、n粒子系であっても3次元空間における電子電荷密度を定義する方法を見出した。その基本的な考え方は、全電荷密度を各電子の電荷密度の総和と見なすというものであり、個々の電子の電荷密度は3次元空間において数学的に定義される。シュレーディンガーは、1926年6月6日付のローレンツ宛ての書簡の中で、この考えを述べている。<sup>37</sup>
+</span>
+</p><p style="padding-left:4em;">
+
+<sup>36</sup> The shift from a realist to an instrumental understanding of quantum mechanics can be largely
+summarized as the transition from the absolute square as a material field as intended by
+Schrödinger to the absolute square as a probability density as intended by Born. When the
+latter interpretation is adopted, the instrumental character of the formalism just follows since the
+wave function ceases to describe anything real before the measurement.
+
+<br><span style="color:blue;">
+量子力学に対する理解が、実在論的なものから道具主義的なものへと移行したことは、概ね次のように要約できる。すなわち、シュレーディンガーが意図した「絶対値の二乗を実在的な場とみなす」考え方から、ボルンが意図した「絶対値の二乗を確率密度とみなす」考え方への移行である。後者の解釈を採用すると、形式体系が道具主義的な性格を帯びることは必然的に導かれる。なぜなら、その場合、波動関数は測定が行われる前のいかなる実在をも記述しなくなるからである。
+</span>
+</p><p style="padding-left:4em;">
+
+<sup>37</sup> Przibram (1967), letter 20: Schrödinger to Lorentz, pp. 61–62.
+
+<br><span style="color:blue;">
+Przibram (1967)、書簡20：シュレーディンガーからローレンツへ、61–62頁。
+</span>
+</p><p style="padding-left:4em;">
+
+You mention the difficulty of projecting the waves in q-space, when there are more
+than three coordinates, into ordinary three-dimensional space and of interpreting
+them physically there. I have been very sensitive to this difficulty for a long time
+but believe that I have now overcome it. I believe [...] that the physical meaning
+belongs not to the quantity itself but rather to a quadratic function of it. There I chose
+the real part of \(ψ\bar{ψ}\), where \(ψ\) is taken to be complex in the obvious way [...] and the
+bar denotes the complex conjugate. Now I want to choose more simply \(ψ\bar{ψ}\), that is,
+the square of the absolute value of the quantity ψ. If we now have to deal with \(N\)
+particles, then \(ψ\bar{ψ}\) (just as \(ψ\) itself) is a function of \(3N\) variables or, as I want to say,
+of \(N\) three dimensional spaces, \(R_1, R_2, . . . , R_N\). Now first let \(R_1\) be identified with
+the real space and integrate \(ψ\bar{ψ}\) over \(R_2, . . . , R_N\); second, identify \(R_2\) with the real
+space and integrate over \(R_1, R_3, . . . , R_N\); and so on. The \(N\) individual results are to
+be added after they have been multiplied by certain constants which characterize
+the particles, (their charges, according to the former theory). I consider the result
+to be the electric charge density in real space.
+
+<br><span style="color:blue;">
+あなたは、3つを超える座標を持つ「q空間」における波動を、通常の3次元空間へと投影し、そこで物理的に解釈することの困難さについて言及されています。私は以前からこの困難さを強く意識してきましたが、今やそれを克服できたと考えています。私は……物理的意味は、その量そのものにあるのではなく、その量の2次関数にあるのだと考えています。以前、私は \(ψ\bar{ψ}\) の実数部を採用しました。ここで \(ψ\) は（当然ながら）複素数であり、バー（\(\bar{ψ}\)）は複素共役を表します。しかし今、私はもっと単純に \(ψ\bar{ψ}\)、すなわち量 \(ψ\) の絶対値の2乗を採用したいと考えています。もし \(N\) 個の粒子を扱う場合、\(ψ\bar{ψ}\) は（\(ψ\) 自身と同様に）\(3N\) 個の変数の関数となります。言い換えれば、\(N\) 個の3次元空間 \(R_1, R_2, \dots, R_N\) に依存する関数と言えるでしょう。ここで、まず \(R_1\) を実空間と同一視して \(ψ\bar{ψ}\) を \(R_2, \dots, R_N\) について積分し、次に \(R_2\) を実空間と同一視して \(R_1, R_3, \dots, R_N\) について積分する……という手順を繰り返します。こうして得られる \(N\) 個の結果に、各粒子を特徴づける定数（従来の理論に従えば、粒子の電荷）をそれぞれ掛け合わせた上で、それらを合計します。私は、この結果こそが実空間における電荷密度であると考えています。
+</span>
+</p><p>
+
+A few weeks later this idea appeared in print in Schrödinger’s fourth communication on wave mechanics: <sup>38</sup>
+
+<br><span style="color:blue;">
+数週間後、この考えは、波動力学に関するシュレーディンガーの第4報において活字として公表された。<sup>38</sup>
+</span>
+</p><p style="padding-left:4em;">
+
+<sup>38</sup> Schrödinger (1928), sect. 7: “On the physical significance of the field scalar”, pp. 120–123.
+
+<br><span style="color:blue;">
+シュレーディンガー (1928)、第7節「場スカラーの物理的意義について」、120–123頁。
+</span>
+</p><p style="padding-left:4em;">
+
+The heuristic hypothesis of the electro-dynamical meaning of the field scalar \(ψ\), previously employed in the one-electron problem, was extended off-hand to an
+arbitrary system of charged particles in § 2, and there a more exhaustive description
+of the procedure was promised. We had calculated the density of electricity at
+an arbitrary point in space as follows. We selected one particle, kept the trio of
+co-ordinates that describes its position in ordinary mechanics fixed; integrated \(ψ\bar{ψ}\) over all the rest of the co-ordinates of the system and multiplied the result by a
+certain constant, the “charge” of the selected particle; we did a similar thing for
+each particle (trio of co-ordinates), in each case giving the selected particle the
+same position, namely, the position of that point of space at which we desired to
+know the electric density. The latter is equal to the algebraic sum of the partial
+results.
+
+<br><span style="color:blue;">
+以前、単一電子の問題において採用された、場におけるスカラー関数 $\psi$ の電気力学的な意味に関する発見的仮説を、第2節では、荷電粒子の任意の系へと直ちに拡張した。同節において、この手順に関するより詳細な説明を行うことを約束していた。我々は、空間内の任意の点における電荷密度を、次のように計算した。まず、ある一つの粒子を選び、通常の力学においてその位置を記述する3つの座標を固定する。次に、系の残りのすべての座標について $\psi\bar{\psi}$ を積分し、その結果に、選んだ粒子の「電荷」にあたる定数を乗じる。この操作を各粒子（それぞれ3つの座標に対応）について同様に行う。その際、どの粒子についても、その位置を、電荷密度を求めたい空間内の特定の点に固定しておく。こうして得られた各粒子の結果を代数的に合計したものが、求める電荷密度となる。
+</span>
+</p><p>
+
+The description of the procedure is clear as it was in the letter to Lorentz:
+computing the “density of electricity” for each particle and summing all the
+partial contributions (the contributions to the total charge given by each particle)
+to calculate the total charge density. What was relevant is that integrating out the
+position coordinates of the other particles when considering a specific particle
+allowed a precise definition of the charge density in 3D space. This was a way to
+connect an abstract complex-valued entity defined in configuration space, the
+wave function, to a physical real-valued entity defined in ordinary 3D space, the
+electron charge density. The latter could then be interpreted as a real continuous
+field composing the microscopic objects.
+
+<br><span style="color:blue;">
+その手順の記述は、ローレンツ宛ての書簡におけるものと同様、明快である。すなわち、各粒子について「電気の密度」を算出し、それらによる寄与（各粒子が全電荷に対して与える寄与）をすべて合計することで、全電荷密度を求めるというものである。ここで重要なのは、特定の粒子に注目する際、他の粒子の位置座標について積分を行うことで、3次元空間における電荷密度を厳密に定義できるという点である。これは、構成空間（コンフィギュレーション空間）上で定義された抽象的かつ複素数値的な対象である「波動関数」を、通常の3次元空間上で定義された物理的かつ実数値的な対象である「電子電荷密度」へと結びつける手段であった。後者は、微視的な対象を構成する、実数値の連続的な場として解釈することが可能となる。
+</span>
+</p><p>
+
+Concerning the wave function per se, it seems to have no meaning other
+than that of a formal tool to compute the real “stuff” in ordinary space, i.e. the
+continuous field of the electric charge density. In many passages Schrödinger
+stresses this point: he does not see the wave function as a real object, but as a
+formal tool to define the electron charge density:<sup>39</sup>
+
+<br><span style="color:blue;">
+波動関数それ自体については、通常の空間における実在的な「もの」――すなわち電荷密度の連続場――を計算するための形式的な道具という以上の意味は持たないようである。シュレーディンガーは多くの箇所でこの点を強調しており、波動関数を実在する対象としてではなく、電子の電荷密度を定義するための形式的な道具と見なしている。<sup>39</sup>
+</span>
+</p><p style="padding-left:4em;">
+
+<sup>39</sup> Schrödinger (1928, p. 120)
+
+</p><p style="padding-left:4em;">
+
+This rule is now equivalent to the following conception, which allows the true
+meaning of \(ψ\) to stand out more clearly. \(ψ\bar{ψ}\) is a kind of weight -function in the
+system’s configuration space. The wave-mechanical configuration of the system is
+a superposition of many, strictly speaking of all, point-mechanical configurations
+kinematically possible. Thus, each point-mechanical configuration contributes
+to the true wave-mechanical configuration with a certain weight, which is given
+precisely by \(ψ\bar{ψ}\). If we like paradoxes, we may say that the system exists, as it were,
+simultaneously in all the positions kinematically imaginable, but not “equally
+strongly” in all.
+
+<br><span style="color:blue;">
+この規則は、以下のような考え方と等価であり、これによって \(ψ\) の真の意味がより明確に浮かび上がってくる。\(ψ\bar{ψ}\) は、系の配置空間における一種の重み関数である。系の波動力学的な配置は、運動学的に可能な多数の（厳密に言えば、あらゆる）点力学的な配置の重ね合わせとなっている。したがって、個々の点力学的な配置は、ある重みをもって真の波動力学的な配置に寄与しており、その重みこそがまさに \(ψ\bar{ψ}\) によって与えられるのである。パラドックスを好む言い方をすれば、系は運動学的に考えうるあらゆる位置に、いわば同時に存在していると言える。ただし、その存在の「強さ」は、すべての位置において等しいわけではない。
+</span>
+</p><p>
+
+There are two important points in this passage:
+
+
+<br><span style="color:blue;">
+この箇所には、重要な点が2つあります。
+</span>
+<div class="styleBullet">
+<ul><li>
+1. The absolute square of the wave function (without the electron charge) is
+interpreted as a weight-function, i.e. a function that “weights” the density
+of electricity for each particle and eventually gives the total density for the
+global (many particle) system. This is in stark contrast with the interpretation of the absolute square as probability density given by Born. Whereas
+the notion of a weight-function indicates something real to which the weight
+is assigned, the notion of probability density is connected to the probabilities of the measurement outcomes, leading the way to an instrumental
+interpretation of quantum mechanics.
+
+<br><span style="color:blue;">
+波動関数の絶対二乗（電子の電荷を除いたもの）は、重み関数として解釈される。すなわち、各粒子の電気密度に「重み」を与え、最終的に系全体（多粒子系）の総密度を導き出す関数である。これは、ボルンが提示した「絶対二乗を確率密度とみなす」という解釈とは対照的である。重み関数という概念が、重みが割り当てられる何らかの「実在」を示唆しているのに対し、確率密度という概念は測定結果の確率と結びついており、量子力学を道具主義的に解釈する道を開くものとなっている。
+</span>
+</li><br><li>
+
+2. Schrödinger describes the total “wave-mechanical configuration” in space
+for an n-particle system as a superposition of different “point-mechanical
+configurations”. Saying that the former is a superposition (in physical
+space) of the latter establishes a precise idea of the relation between configuration space and physical space. That is: configuration space is a formal
+tool to describe real superpositions in physical space.
+
+<br><span style="color:blue;">
+シュレーディンガーは、n粒子系における空間内の全体的な「波動力学的配置」を、異なる「点力学的配置」の重ね合わせとして記述している。前者が（物理空間における）後者の重ね合わせであると述べることは、配置空間と物理空間の間の関係について、厳密な概念を確立するものである。すなわち、配置空間とは、物理空間における現実の重ね合わせを記述するための形式的な道具なのである。
+</span>
+</li></ul></div>
+</p><p>
+
+The interpretation of the wave function proposed by Schrödinger, i.e. to regard \(−e|ψ|^2\) as the electric charge density in 3D space, survived (directly or indirectly)
+into the modern realist approaches to the wave function. We will discuss in
+section 5 two of these interpretations: the mass-density approach proposed by
+Ghirardi et al. (1995) and the polywave/multi-field approach proposed by Forrest
+(1988) and later defended by Hubert & Romano (2018) and Romano (2021). Before
+turning to the realist approaches, however, in the next section we will take a
+detour into quantum chemistry, where Schrödinger’s interpretation still proves
+useful.
+
+<br><span style="color:blue;">
+シュレーディンガーが提案した波動関数の解釈、すなわち \(−e|ψ|^2\) を3次元空間における電荷密度とみなすという考え方は、（直接的あるいは間接的に）波動関数に対する現代の実在論的アプローチへと受け継がれている。本稿の第5節では、こうしたアプローチのうち2つ、すなわちギラルディら（1995）が提案した「質量密度アプローチ」と、フォレスト（1988）が提案し、後にヒューバート＆ロマーノ（2018）やロマーノ（2021）によって擁護された「多重波動／多重場アプローチ」について論じる。ただし、それらの実在論的アプローチを検討する前に、次節では少し寄り道をして、シュレーディンガーの解釈がいまだ有用であり続けている量子化学の分野に目を向けることにする。
+</span>
+</p>
+
+<h2>4 SEBENS: CHARGE DENSITY AND QUANTUM CHEMISTRY <span style="color:blue;">セベンス：電荷密度と量子化学</span></h2>
+
+<p>
+In a recent paper, Sebens (2021) argues that the interpretation of the electron as a
+continuous charge density (rather than a point-like charged particle, as it would
+be suggested by Born’s interpretation) finds strong support in quantum chemistry
+(on this topic, see also Lombardi and Fortin, this volume). The argument is that
+two of the most important techniques used in quantum chemistry to evaluate
+the shape of the molecules, namely the Hartree-Fock method and the Density
+Functional Theory, implicitly interpret the atomic orbitals as a continuous electron
+charge density. More than that, in the calculations that are employed in these
+techniques the atomic orbitals are already described as charge densities.
+
+<br><span style="color:blue;">
+近年の論文において、セベンス（Sebens, 2021）は、電子を（ボルンの解釈が示唆するような点状の荷電粒子としてではなく）連続的な電荷密度として解釈する見方が、量子化学において強力な支持を得ていると論じている（この点については、本巻に収録されているロンバルディとフォルティンの論考も参照のこと）。その論拠は、分子の形状を評価するために量子化学で用いられる最も重要な手法のうちの二つ、すなわちハートリー＝フォック法と密度汎関数理論が、原子軌道を暗黙のうちに「連続的な電子電荷密度」として解釈しているというものである。それどころか、これらの手法で用いられる計算において、原子軌道はすでに電荷密度として記述されているのである。
+</span>
+</p><p>
+
+In particular, the Hartree–Fock method approximates the ground-state potential energy of an atom or a molecule as the sum of five contributions (Sebens
+2021, p. 14):
+
+<br><span style="color:blue;">
+特に、ハートリー＝フォック法では、原子や分子の基底状態におけるポテンシャルエネルギーを、5つの寄与の和として近似する（Sebens 2021, p. 14）。
+</span>
+</p><p>
+
+1. Nucleus-Nucleus Repulsion <span style="color:blue;">原子核間反発</span><br>
+2. Minus Electron-Nucleus Attraction<span style="color:blue;">電子－原子核間引力（負の寄与）</span><br>
+3. Plus Electron Repulsion<span style="color:blue;">電子間反発（正の寄与）</span><br>
+4. Minus Electron Self-Repulsion<span style="color:blue;">電子の自己反発（負の寄与）</span><br>
+5. Minus Exchange Energy<span style="color:blue;">交換エネルギー（負の寄与）</span>
+</p>
+
+<p>
+The first three contributions can be interpreted as the classical electrostatic
+potential energy associated with the continuous electron charge density interacting with the (point-like) nuclei, while the other two contributions describe
+quantum corrections. An objection can be made to the extent that the electron
+charge density per se is not able to explain all contributions to the total energy.
+This is discussed by Sebens in the following passage:<sup>40</sup>
+
+<br><span style="color:blue;">
+最初の3つの寄与は、（点状の）原子核と相互作用する連続的な電子電荷密度に関連した古典的な静電ポテンシャルエネルギーとして解釈できる。一方、残りの2つの寄与は量子補正を表している。ただし、電子電荷密度それ自体だけでは全エネルギーに対するすべての寄与を説明しきれない、という反論も可能である。この点について、セベンス（Sebens）は次のように論じている。<sup>40</sup>
+</span>
+</p><p style="padding-left:4em;">
+
+<sup>40</sup> Sebens (2021, pp. 14–15).
+
+</p><p style="padding-left:4em;">
+
+I think this gives us strong reason to take Schrödinger’s proposal seriously. One
+might respond that Schrödinger’s charge distribution is inadequate because it
+fails to give a classical explanation of all five contributions to the potential energy.
+There are ways the details might be filled in so that it succeeds in doing so [...],
+but I don’t see why it must. It is not surprising that the expression for energy in
+quantum physics is different from classical electromagnetism. The fact that the
+classical energy of Schrödinger’s charge distribution appears as a contribution to
+the total energy makes it appealing to say that we have familiar stuff (spread-out
+matter with charge) obeying new rules (quantum physics).
+
+<br><span style="color:blue;">
+このことは、シュレーディンガーの提案を真剣に検討すべき強力な根拠になると私は考える。これに対して、シュレーディンガーの電荷分布は、ポテンシャルエネルギーに寄与する5つの要素すべてを古典論的に説明できていないため不十分である、という反論があるかもしれない。詳細を補うことで、そうした説明を可能にする道筋は考えられるが……、そもそもなぜそうしなければならないのか、私にはその必然性がわからない。量子物理学におけるエネルギーの表現が、古典電磁気学におけるそれと異なっているとしても、何ら驚くべきことではない。シュレーディンガーの電荷分布に基づく古典的なエネルギーが、全エネルギーへの寄与の一つとして現れるという事実は、「我々になじみ深いもの（電荷を帯びて広がった物質）が、新しい規則（量子物理学）に従っている」と解釈することを魅力的なものにしている。
+</span>
+</p><p>
+
+In other words, if the electrons were point-like charged particles with definite
+but unknown positions, the classical electrostatic interpretation of these energy
+terms would be difficult to make. Instead, in that case (point-like electrons) one
+would have to reinterpret these terms as expectation values over hypothetical
+configurations, which fails to explain why the classical electrostatic structure
+appears so directly in the energy decomposition.
+
+<br><span style="color:blue;">
+言い換えれば、もし電子が、位置は確定しているものの未知であるような点状の荷電粒子であるとすれば、これらのエネルギー項を古典的な静電的解釈によって説明することは困難になるだろう。その場合（電子が点状であると仮定した場合）、これらの項を、仮想的な配置に関する期待値として再解釈せざるを得なくなる。しかし、それでは、なぜ古典的な静電的構造がエネルギー分解の中にこれほど直接的に現れるのかを説明できない。
+</span>
+</p><p>
+
+The Density Functional Theory (DFT), like the Hartree-Fock method, is a
+method used in quantum chemistry to approximate various properties of atoms
+and molecules. In the DFT the total energy of the atom or the molecule is expressed as a functional of the electron charge density (differently interpreted in
+different textbooks), the latter being a function of position. Leaving aside the
+technical details of the method,<sup>41</sup> also in this case some of the terms appearing in
+the equations can be explained (or naturally explained) only interpreting the electrons as a continuous distribution of charge density and not as charged particles.
+The fact that both these techniques employ the notion of electric charge density
+or, more precisely, the fact that some of the contributions in the mathematical
+equations used to calculate the form of the atoms/molecules are naturally interpreted as the result of the electromagnetic potential energy associated with a
+continuous charge density gives support to the original interpretation proposed
+by Schrödinger. Understanding why molecular structure emerges as it does
+requires interpreting |ψ|
+2 not merely as a probability density but as encoding an
+actual distribution of electric charge. Without this interpretation, the classical
+contributions to the atoms and molecules potential energy in Hartree–Fock and
+DFT appear formally coincidental rather than physically explanatory. Sebens
+convincingly concludes that:<sup>42</sup>
+
+<br><span style="color:blue;">
+密度汎関数理論（DFT）は、ハートリー-フォック法と同様に、量子化学において原子や分子の様々な性質を近似するために用いられる手法である。DFTでは、原子や分子の全エネルギーが電子電荷密度の汎関数として表現される（この解釈は教科書によって異なる場合がある）。ここで、電子電荷密度とは位置の関数である。手法の技術的な詳細はさておき<sup>41</sup>、この場合においても、方程式に現れる項のいくつかは、電子を電荷を帯びた粒子としてではなく、電荷密度の連続的な分布として解釈することによってのみ、（自然な形で）説明が可能となる。これら両手法がいずれも電荷密度の概念を採用しているという事実、より正確に言えば、原子や分子の形態を計算するために用いられる数学的方程式において、いくつかの寄与項が、連続的な電荷密度に伴う電磁ポテンシャルエネルギーの結果として自然に解釈できるという事実は、シュレーディンガーが当初提案した解釈を支持するものである。なぜ分子構造が特定の形で現れるのかを理解するには、|ψ|²を単なる確率密度としてではなく、実際の電荷分布を符号化したものとして解釈する必要がある。このような解釈がなければ、ハートリー-フォック法やDFTにおける原子・分子のポテンシャルエネルギーに対する古典的な寄与項は、物理的な説明を与えるものというより、形式的に偶然一致しているだけのように見えてしまう。セベンス（Sebens）は、説得力を持って次のように結論づけている<sup>42</sup>。
+</span>
+</p><p style="padding-left:4em;">
+
+<sup>41</sup> For the interested reader, see Sebens (2021, sect. 3).
+
+<br><span style="color:blue;">
+関心のある読者は、Sebens (2021, 第3節) を参照されたい。
+</span>
+</p><p style="padding-left:4em;">
+
+<sup>42</sup> Sebens (2021, p. 24).
+
+</p><p style="padding-left:4em;">
+
+In approximating the ground state energy and [the] electron structure of atoms and
+molecules, we have seen that both the Hartree-Fock method and density functional theory contain clues that electron charge really is spread-out in the way Schrödinger
+suggested. [...] Seeing how chemists approximate the underlying quantum physics
+of atoms and molecules helps to explain why chemists often apply Schrödinger’s
+role for amplitude-squared even though Born’s role is generally viewed as having
+superseded it.
+
+<br><span style="color:blue;">
+原子や分子の基底状態エネルギーおよび電子構造を近似する際、ハートリー・フォック法と密度汎関数理論の双方が、電子の電荷がシュレーディンガーの示唆した通りに実際に広がっていることを示唆する手がかりを含んでいることが見て取れる。……化学者が原子・分子の根底にある量子物理学をどのように近似しているかを知ることは、ボルンの規則がシュレーディンガーの規則に取って代わったと一般にみなされているにもかかわらず、なぜ化学者が依然として「振幅の二乗」に関するシュレーディンガーの規則を頻繁に用いるのか、その理由を説明する助けとなる。
+</span>
+</p>
+
+<h2>5 FROM THE WAVE FUNCTION TO MATTER IN 3D SPACE <span style="color:blue;">波動関数から3次元空間における物質へ</span></h2>
+
+<p>
+The interpretation of the wave function as a tool for defining a material field in
+3D space has been taken up lately, directly or indirectly, in other realist interpretations of the wave function. Directly with the notion of the mass-density in
+the spontaneous collapse models, which is analogous to Schrödinger’s electron
+charge density but implemented with a different property, the mass of the particles, and in a different framework, which solves the “wave packet” problem.
+Indirectly with the notion of “polywave” proposed by Forrest (1988) in standard
+quantum mechanics and the multi-field view defended by Hubert & Romano
+(2018) in Bohm’s theory. The structure of the polywave/multi-field proposal
+is different in some respect from Schrödinger’s original idea: in the former the
+wave function is not a formal tool to define a physical entity in 3D space, but
+it actually represents a physical entity in 3D space. Still, we believe that also
+this proposal includes an important part of Schrödinger’s insight, i.e. the idea
+that configuration space is just a mathematical space and, whatever exists in the
+ontology according to quantum theory, this must be defined as a physical entity
+in 3D space. We will analyze these two realist interpretations in the next two
+subsections.
+<br><span style="color:blue;">
+波動関数を3次元空間における物質場を定義するための道具とみなす解釈は、近年、波動関数に関する他の実在論的解釈においても、直接的あるいは間接的に取り上げられている。直接的な例としては、「自発的収縮モデル」における「質量密度」の概念が挙げられる。これはシュレーディンガーの「電子電荷密度」の考え方に類似しているが、電荷の代わりに粒子の「質量」という性質を用い、かつ「波束」問題を解決するような異なる枠組みの中で構築されている。間接的な例としては、標準的な量子力学においてフォレスト（Forrest, 1988）が提唱した「多重波動（polywave）」の概念や、ボーム力学においてヒューバートとロマーノ（Hubert & Romano, 2018）が擁護した「多重場（multi-field）」の見解がある。この「多重波動／多重場」という提案の構造は、シュレーディンガーの当初の考え方とはいくつかの点で異なっている。すなわち、前者において波動関数は、3次元空間内の物理的実体を定義するための形式的な道具ではなく、それ自体が3次元空間内の物理的実体そのものを表しているのである。とはいえ、我々は、この提案にもシュレーディンガーの洞察の重要な側面が含まれていると考えている。それは、「配置空間は単なる数学的空間に過ぎず、量子理論の存在論において何が存在するにせよ、それは3次元空間内の物理的実体として定義されなければならない」という考え方である。本稿では、これら二つの実在論的解釈について、続く二つの節で分析を行う。
+</span>
+</p>
+
+<h3>5.1 The mass-density interpretation <span style="color:blue;">質量密度解釈</span></h3>
+
+<p>
+With the term “spontaneous collapse models” of quantum mechanics we include
+a family of theories in which the Schrödinger evolution is modified by non-linear
+and stochastic terms which trigger spontaneous collapses of the wave function
+at random times and random locations.<sup>43</sup> The frequency of the spontaneous collapse depends on the model but in all models it is very unlikely for microscopic
+systems (so as to maintain quantum superpositions) and very likely and effective
+for macroscopic systems (so as to make superpositions disappear in the classical
+regime). The spontaneous collapse can be discrete, as in the Ghirardi-RiminiWeber (GRW) theory (Ghirardi et al. 1986), or continuous as in the Continuous
+Spontaneous Localization (CSL) model (Pearle 1989; Ghirardi, Pearle & Rimini
+1990). The main idea of the spontaneous collapse models is to have a unified
+dynamics for the microscopic and the macroscopic regime (i.e. the same dynamics describing photons or electrons in the microscopic regime gives rise to
+classical behavior when the system considered is composed of many degrees of
+freedom). Moreover, as in Bohm’s and Everett’s theories, also the spontaneous
+collapse models do not have a special postulate for describing measurement
+interactions, and the measurement problem is solved just by the dynamics, which eliminates (through the spontaneous collapse) linear superpositions between
+different macroscopic configurations.
+
+<br><span style="color:blue;">
+量子力学における「自発的収縮モデル（spontaneous collapse models）」とは、シュレディンガー方程式による時間発展を、非線形かつ確率的な項によって修正する一連の理論を指す。これらの項は、ランダムな時刻および場所において、波動関数の「自発的な収縮」を引き起こす。<sup>43</sup> 自発的収縮の頻度はモデルによって異なるが、いずれのモデルにおいても、微視的（ミクロな）系に対しては極めて起こりにくく（そのため量子重ね合わせ状態が維持される）、一方で巨視的（マクロな）系に対しては極めて起こりやすく、かつ効果的に作用する（そのため、古典的な領域において重ね合わせ状態が消失する）。自発的収縮は、Ghirardi-Rimini-Weber (GRW) 理論（Ghirardi et al. 1986）のように離散的なものもあれば、Continuous Spontaneous Localization (CSL) モデル（Pearle 1989; Ghirardi, Pearle & Rimini 1990）のように連続的なものもある。自発的収縮モデルの主要な考え方は、微視的領域と巨視的領域に対して統一的な力学を適用することにある（すなわち、微視的領域における光子や電子を記述するのと同じ力学が、多数の自由度から構成される系においては古典的な振る舞いをもたらすということである）。さらに、ボームの理論やエヴェレットの理論と同様に、自発的収縮モデルにおいても、測定相互作用を記述するための特別な公理は必要とされない。測定問題は力学そのものによって解決されるのであり、（自発的収縮を通じて）異なる巨視的配置間の線形重ね合わせが解消されるのである。
+</span>
+</p><p style="padding-left:4em;">
+
+<sup>43</sup> For a complete presentation of dynamical reduction models see e.g. Bassi & Ghirardi (2003).
+
+<br><span style="color:blue;">
+力学的収縮モデルの包括的な解説については、例えばBassi & Ghirardi (2003)を参照のこと。
+</span>
+</p><p>
+
+The first spontaneous collapse model was introduced by Ghirardi and collaborators in 1986 and is known as the GRW theory. In this theory, a microscopic
+particle evolves linearly most of the time and undergoes a spontaneous collapse
+with frequency \(λ = 10^{−16} s^{−1}\). The spontaneous collapse, described by a “localization operator”, is mathematically represented by a multiplication with a
+Gaussian that localizes the system and eliminates superpositions. The evolution
+of a microscopic system in the GRW theory is thus represented by a linear dynamics interrupted by discrete “hits” or “localizations” at random times. For
+macroscopic systems instead the situation changes drastically, since the frequency
+of the “hits” increases proportionally with the number of particles considered
+(this is known as the “amplification mechanism”). Concretely, for an n-particle
+system the collapse frequency is n \(λ\), so that a macroscopic system composed
+of a number of particles proportional to \(n = 10^{23}\) is always well-localized. If,
+on the one hand, the GRW theory provides a precise dynamics for micro and
+macro systems and solves the measurement problem, on the other hand, it does
+not provide a clear ontology for the microscopic world. The GRW theory, as
+standard quantum mechanics, is fundamentally a theory about the wave function,
+a complex-valued scalar field defined in configuration space.<sup>44</sup> How is this field
+supposed to describe microscopic particles and, eventually, macroscopic objects
+such as tables and chairs in three-dimensional space?
+
+<br><span style="color:blue;">
+最初の「自発的収縮モデル」は、1986年にギラルディ（Ghirardi）らによって導入されたものであり、「GRW理論」として知られている。この理論において、微視的粒子は大部分の時間、線形的に発展するが、頻度 \(\lambda = 10^{-16} \, \text{s}^{-1}\) で「自発的収縮」を起こす。この自発的収縮は「局在化演算子」によって記述され、数学的には、系を局在化させ重ね合わせ状態を解消するようなガウス関数を掛け合わせる操作として表現される。したがって、GRW理論における微視的系の発展は、ランダムなタイミングで生じる離散的な「ヒット（衝突）」あるいは「局在化」によって中断される線形力学として表される。一方、巨視的系においては状況が劇的に変化する。なぜなら、「ヒット」の頻度が、系に含まれる粒子の数に比例して増加するからである（これは「増幅メカニズム」として知られている）。具体的には、\(n\) 個の粒子からなる系における収縮頻度は \(n\lambda\) となるため、\(n \approx 10^{23}\) 個といった膨大な数の粒子から構成される巨視的系は、常に明確に局在化した状態にある。GRW理論は、微視的系および巨視的系に対する厳密な力学を提供し、「測定問題」を解決するものである一方で、微視的世界に対する明確な存在論（オントロジー）を提示してはいない。標準的な量子力学と同様に、GRW理論も基本的には「波動関数」――すなわち、配位空間上で定義された複素数値スカラー場――に関する理論である。<sup>44</sup> では、この場は、三次元空間における微視的粒子、さらにはテーブルや椅子といった巨視的物体を、どのように記述することになるのだろうか。
+</span>
+</p><p style="padding-left:4em;">
+
+<sup>44</sup> To a certain extent also standard quantum mechanics is a theory about the wave function,
+but theories like GRW were formulated exactly to solve the philosophical problems of the
+standard theory, such as the measurement problem and the ontology problem. Not all physicists
+embracing the spontaneous collapse models think however that an explicit ontology should be
+combined with the formalism of GRW, as the theory already presents a precise description of the
+dynamics and all possible interactions between systems. It is mostly thanks to the philosophical
+sensibility of Ghirardi, and his continuous exchange with J. S. Bell, that an explicit ontology for
+the spontaneous collapse models was eventually proposed.
+
+<br><span style="color:blue;">
+標準的な量子力学も、ある程度までは波動関数に関する理論であると言える。しかし、GRW理論のような理論は、測定問題や存在論的問題といった、標準的な理論が抱える哲学的諸問題を解決するためにこそ定式化されたものである。とはいえ、自発的収縮モデルを支持する物理学者のすべてが、GRWの形式体系に明示的な存在論を付け加えるべきだと考えているわけではない。なぜなら、この理論はすでに、力学や、系同士の間に生じうるあらゆる相互作用について、厳密な記述を与えているからである。自発的収縮モデルに対する明示的な存在論が最終的に提案されるに至ったのは、主にジラルディ（Ghirardi）の哲学的感性と、彼がJ. S. ベルと継続的に交わした議論のおかげである。
+</span>
+</p><p>
+
+To solve this problem, Ghirardi and collaborators (Ghirardi et al. 1995) introduced the notion of mass-density, i.e. a model in which matter is described by
+a continuous mass-density field in ordinary 3D space. In particular, the massdensity interpretation is directly implemented in the Continuous Spontaneous
+Localization model in which, differently from the GRW theory, the wave function
+evolves according to a continuous and linear stochastic evolution (eq. (2.6) in
+Ghirardi et al. (1995)). The value of the mass-density at point \(x\) and time \(t\) is
+defined as
+
+<br><span style="color:blue;">
+この問題を解決するために、ギラルディ（Ghirardi）らは（Ghirardi et al. 1995）、「質量密度」という概念を導入した。これは、物質を通常の3次元空間における連続的な質量密度場として記述するモデルである。特に、この質量密度解釈は「連続的自発的局在化（Continuous Spontaneous Localization）」モデルにおいて直接的に採用されている。このモデルでは、GRW理論とは異なり、波動関数は連続的かつ線形な確率的発展に従って変化する（Ghirardi et al. (1995) の式(2.6)を参照）。点 \(x\)、時刻 \(t\) における質量密度の値は、次のように定義される。
+</span>
+
+\[
+m(x, t) = ⟨ψ_t|\hat{M}(x)|ψ_t⟩ \tag{5}
+\]
+
+where \(ψ_t\) is the stochastically evolving wave function and \(\hat{M}(x)\) the mass density
+operator at position \(x\). Written in explicit form, the mass density operator for an
+n-particle system is:
+
+<br><span style="color:blue;">
+ここで、\(ψ_t\) は確率的に時間発展する波動関数であり、\(\hat{M}(x)\) は位置 \(x\) における質量密度演算子である。具体的に書き下すと、\(n\) 粒子系に対する質量密度演算子は以下のようになる。
+</span>
+
+\[
+\hat{M}(x) =\sum_{i=1}^N m_i δ(\hat{x}_i − x) \tag{6}
+\]
+
+where \(m_i\) and \(\hat{x}_i\) are respectively the mass and the position operator of the particle \(i\) and \(δ\) is the Dirac delta function. So the mass-density field becomes:
+
+
+<br><span style="color:blue;">
+ここで、\(m_i\) および \(\hat{x}_i\) はそれぞれ粒子 \(i\) の質量と位置演算子であり、\(δ\) はディラックのデルタ関数である。したがって、質量密度場は次のようになる。
+</span>
+
+\[
+m(x, t) =\sum_{i=1}^N m_i \int|ψ_t(x_1, . . . , x_N)|^2δ(x_i − x) dx_1 . . . dx_N \tag{7}
+\]
+
+which is analogous to the electron charge density defined by Schrödinger (for a
+many particle system of n electrons with wave function \(ψ(x_1, . . . , x_N))\):<sup>45</sup>
+
+
+<br><span style="color:blue;">
+これは、シュレーディンガーが定義した電子電荷密度（波動関数 \(\psi(x_1, \dots, x_N)\) を持つ \(N\) 個の電子からなる多粒子系に対するもの）に相当する。<sup>45</sup>
+</span>
+</p><p style="padding-left:4em;">
+
+<sup>45</sup> For the derivation and definition of the electron charge density in modern mathematical terms
+see e.g. Sebens (2021, pp. 6–7) or Norsen (2017, p. 130, in particular eqs. (5.25)–(5.26)).
+
+<br><span style="color:blue;">
+現代数学的な用語を用いた電子電荷密度の導出および定義については、例えばSebens (2021, pp. 6–7) やNorsen (2017, p. 130、特に式(5.25)–(5.26)) を参照のこと。
+</span>
+
+\[
+ρ_c(x, t) =\sum_{i=1}^N q_i \int |ψ(x_1, . . . , x_N)|^2 δ(x_i − x) dx_1 . . . dx_N \tag{8}
+\]
+
+where \(ρ_c\) is the total electron charge density, and \(q_i = −e\) is the charge of a single
+electron. That is: the notion of mass density is just the original definition by
+Schrödinger but this time implemented with the mass of the particles instead
+of the electric charge. Ghirardi and collaborators explain in the paper that they
+prefer to connect the ontology of the theory to the mass of the particles for some
+important reasons: first of all, the (smeared) mass density operator defines the
+dynamical equation of the CSL model, in this way the mass density becomes an
+integral part of the formalism of the theory and not something added to the wave
+function. Secondly, the authors wanted to connect the stochastic collapses to the
+property of the mass in view of the fact that a deeper origin for the spontaneous
+collapse might be traced back to gravity. Furthermore, the mass-density field is
+generated also by electrically neutral particles. Therefore, the mass density can
+be thought of as a generalization and refinement of the original electric charge
+density:
+
+<br><span style="color:blue;">
+ここで、\(\rho_c\) は全電子電荷密度であり、\(q_i = -e\) は単一の電子の電荷である。つまり、質量密度の概念は、シュレディンガーによる本来の定義を、電荷の代わりに粒子の質量を用いて適用したものと言える。ギラルディ（Ghirardi）らは論文の中で、理論の存在論を粒子の質量と結びつけることを好む理由として、いくつかの重要な点を挙げている。第一に、（空間的に分布した）質量密度演算子がCSLモデルの力学方程式を規定しているため、質量密度は波動関数に付加されるものではなく、理論の形式体系に不可欠な要素となっている。第二に、自発的収縮のより深い起源が重力に遡れる可能性があるという観点から、著者らは確率的な収縮を質量の性質と結びつけようとした。さらに、質量密度場は電気的に中性な粒子によっても生成される。したがって、質量密度は、本来の電荷密度を一般化し、洗練させたものと見なすことができる。
+</span>
+<div class="styleBullet">
+<ul><li>
+• Generalization: since it applies to charged and neutral particles
+
+<br><span style="color:blue;">
+一般化：荷電粒子および中性粒子の双方に適用されるため
+</span>
+</li><br><li>
+
+• Refinement: since the mass-density is implemented in the dynamics of the
+CSL model and the continuous collapse processes keep the mass density
+localized for macroscopic systems, solving the major problem of the original
+proposal
+
+<br><span style="color:blue;">
+精緻化：CSLモデルの力学には質量密度が組み込まれており、連続的な収縮過程によって巨視的系における質量密度が局在化し続けるため、当初の提案が抱えていた主要な問題が解決される。
+</span>
+</li></ul></div>
+</p><p>
+
+According to Ghirardi and collaborators, the mass-density is the ontology
+of the theory: it is what atoms and molecules, tables and chairs are made of,
+what exists in the micro and macro world according to quantum theory. This
+idea, i.e. that the wave function is a formal tool which guides the evolution of
+material “stuff” composing objects in 3D space, has become very influential in the
+philosophical literature after the work of Bell and his insistence on the necessity
+of local beables and Ghirardi’s notion of mass-density. Today this program is well
+known as the primitive ontology approach<sup>46</sup> and to some extent we may say that
+Schrödinger, with his original proposal, was the first primitive ontologist ante
+litteram.
+
+<br><span style="color:blue;">
+ギラルディ（Ghirardi）らによれば、質量密度（mass-density）こそが、この理論の存在論（ontology）をなすものである。すなわち、原子や分子、テーブルや椅子といったものは質量密度から構成されており、量子論の観点から見れば、ミクロな世界であれマクロな世界であれ、そこに存在しているのは質量密度なのである。波動関数を、3次元空間内で物体を構成する物質的な「もの」の発展を導くための形式的な道具とみなすこの考え方は、ベル（Bell）による「局所的な実在要素（local beables）」の必要性の主張や、ギラルディによる質量密度の概念の提示を経て、哲学の文献において大きな影響力を持つようになった。今日、このアプローチは「原始存在論的アプローチ（primitive ontology approach）」<sup>46</sup>として広く知られている。ある意味で、シュレーディンガー（Schrödinger）は、自身の当初の提案において、いわば「先駆的な原始存在論者（primitive ontologist ante litteram）」であったと言えるかもしれない。
+</span>
+</p><p style="padding-left:4em;">
+<sup>46</sup> See e.g. Allori et al. (2008), Allori et al. (2014), Esfeld (2014), Maudlin (2007).
+
+<br><span style="color:blue;">
+たとえば、Allori et al. を参照してください。 (2008)、Allori et al。 （2014）、エスフェルド（2014）、モードリン（2007）。
+</span>
+</p>
+
+<h3>5.2 Polywaves and multi-fields <span style="color:blue;">ポリウェーブと多重場</span></h3>
+
+<p>
+There is a second way through which the wave function can be linked to a 3D
+ontology: this is thinking (or better, re-thinking) of the wave function per se as
+an object in 3D space. The first author to propose such an interpretation has been
+the metaphysician Peter Forrest in his book Quantum Metaphysics (Forrest 1988).
+In short, Forrest proposes to interpret the wave function as a novel kind of field
+in 3D space. He calls this interpretation “polywave” since in his view the wave
+function gives rise to a generalized notion of a classical wave. While a classical
+field assigns a precise value to each point of space, the polywave (for an n-particle
+system) assigns a precise value to an ordered n-tuple of points in 3D space. This
+can be done by interpreting configuration space just as a mathematical space, and
+the position coordinates of the wave function \(ψ(x_1, . . . , x_N)\) as the corresponding
+positions of the n particles in 3D space.<sup>47</sup> One remark is in order, however: since
+in standard quantum mechanics there are no fixed/actual particles’ positions
+beyond the wave function, the wave function \(ψ(x_1, . . . , x_N)\) will define an infinite
+set of polywaves, each one corresponding to a possible configuration of the \(n\) position coordinates \((x_1, . . . , x_N)\) of the system. This is how Forrest defines the notion of polywave:<sup>48</sup>
+
+<br><span style="color:blue;">
+波動関数を3次元の存在論と結びつけるための、もう一つの方法がある。それは、波動関数それ自体を3次元空間内の対象として捉える（あるいは、捉え直す）というものである。このような解釈を最初に提案したのは、形而上学者のピーター・フォレストであり、その著書『量子形而上学（Quantum Metaphysics）』（Forrest 1988）において論じられている。要するに、フォレストは波動関数を、3次元空間における新しい種類の場として解釈することを提案している。彼はこの解釈を「ポリウェーブ（polywave）」と呼んでいる。というのも、彼の見解では、波動関数は古典的な波動の概念を一般化したものを生み出すからである。古典的な場が空間の各点に対して確定した値を割り当てるのに対し、「ポリウェーブ」（n粒子系の場合）は、3次元空間内の点の順序付けられたn個の組（n組）に対して確定した値を割り当てる。これは、配位空間を単なる数学的な空間として解釈し、波動関数 \(\psi(x_1, \dots, x_N)\) における位置座標を、3次元空間内にあるn個の粒子のそれぞれの位置として解釈することによって可能となる。<sup>47</sup> ただし、一つ注意しておくべきことがある。標準的な量子力学においては、波動関数とは別に粒子の固定された（あるいは現実の）位置というものは存在しない。そのため、波動関数 \(\psi(x_1, \dots, x_N)\) は無限個の「ポリウェーブ」の集合を定義することになる。そのそれぞれは、系におけるn個の位置座標 \((x_1, \dots, x_N)\) の可能な配位の一つに対応している。フォレストは「ポリウェーブ」の概念を次のように定義している。<sup>48</sup>
+</span>
+</p><p style="padding-left:4em;">
+
+<sup>47</sup> A simple way to understand the procedure is to think of configuration space as the space of
+configuration of the particles in 3D space, which is exactly how configuration space is built for
+an n-particle system in classical mechanics. The difference with quantum mechanics is that in
+the latter theory we cannot divide configuration space into factorized states of three coordinates.
+This does not imply however that we cannot think of those variables as describing positions in
+3D space, rather it does imply that the position of the n particles will be non-locally connected
+with each other, as we expect from quantum entanglement.
+
+<br><span style="color:blue;">
+この手順を理解する簡単な方法は、構成空間を「3次元空間内における粒子配置の空間」と見なすことである。これは、古典力学におけるn粒子系の構成空間の構築の仕方そのものである。量子力学との違いは、量子力学においては、構成空間を3つの座標に対応する状態の積（因子化された状態）へと分割することができないという点にある。とはいえ、これは、それらの変数を3次元空間内の位置を表すものとして捉えることができないという意味ではない。むしろ、量子もつれから予想される通り、n個の粒子の位置が互いに非局所的に結びついていることを意味しているのである。
+</span>
+</p><p style="padding-left:4em;">
+
+<sup>48</sup> Forrest (1988, p. 155).
+
+</p><p style="padding-left:4em;">
+
+I posit polywaves, which are disturbances to polyadic fields. The familiar
+monowaves (monadic waves) are assignments to each location of some member of
+the set of possible field-values for that location. Likewise an [N]-adic polywave
+is an assignment to each ordered n-tuple of locations of a member of the set of
+possible field-values for that [N]-tuple of locations. The integer [N] is just the
+“number of particles”. And the possible field-values are [N]-adic relations (Forrest
+1988, p. 155).
+
+<br><span style="color:blue;">
+私は「ポリウェーブ（多重波）」という概念を提唱する。これは、多項的（ポリヤディック）場に対する擾乱である。よく知られたモノウェーブ（単項波）とは、各位置に対して、その位置で取りうる場値の集合から何らかの要素を割り当てるものである。同様に、[N]項的なポリウェーブとは、位置の順序付き[N]組（n-タプル）のそれぞれに対して、その位置の[N]組において取りうる場値の集合から要素を割り当てるものである。ここで整数[N]は、単に「粒子の数」に相当する。そして、取りうる場値とは、[N]項的な関係（[N]-adic relations）のことである（Forrest 1988, p. 155）。
+</span>
+</p><p>
+
+The problem with this view, in our opinion, is that the notion of polywave
+is not anchored to anything in 3D space, if not an abstract relation between
+\(n\) position coordinates. The risk is to dissolve the object in an infinite set of relations between “empty” position coordinates.<sup>49</sup> One solution to this problem is to transport Forrest’s polywave interpretation in a framework in which the \(n\) position coordinates correspond to the position of n real particles in 3D space.
+This can naturally be done in Bohm’s theory, where an n-particle system is
+mathematically described by the n-particle wave function \(ψ(x_1, . . . , x_N)\) and the
+position coordinates of \(n\) actual particles \(q = (q_1, . . . , q_N)\). Since in Bohm’s theory
+there is only one actual configuration of the particles at any instant of time, the wave function will define one polywave at a time, the polywave corresponding
+to the actual location of the Bohmian particles \((q_1, . . . , q_N)\). This strategy was first
+formulated, and criticized, by Belot (2012),<sup>50</sup> who gave it the name of multi-field,
+and later revived and defended by Hubert & Romano (2018). In short, the multifield view regards the wave function as a new kind of field in 3D space, a field
+that assigns (for an n-particle system), at any instant of time, a precise complex
+value c to the ordered n-tuple of position coordinates corresponding to the actual
+position of the Bohmian particles:<sup>51</sup>
+
+<br><span style="color:blue;">
+この見解の問題点は、我々の考えでは、「多重波動（polywave）」という概念が、\(n\) 個の位置座標の間の抽象的な関係を除けば、3次元空間内の何ものにも根ざしていないことにある。これでは、対象が「空の」位置座標の間の無限の集合的な関係へと解消されてしまう危険性がある。<sup>49</sup> この問題に対する解決策の一つは、フォレスト（Forrest）による多重波動の解釈を、\(n\) 個の位置座標が3次元空間における \(n\) 個の現実の粒子の位置に対応するような枠組みへと移行させることである。
+これはボーム（Bohm）の理論において自然に行うことができる。ボームの理論では、\(n\) 粒子系は、\(n\) 粒子波動関数 \(\psi(x_1, \dots, x_N)\) と、\(n\) 個の現実の粒子の位置座標 \(q = (q_1, \dots, q_N)\) によって数学的に記述されるからである。ボームの理論においては、どの瞬間をとっても粒子にはただ一つの現実の配置しか存在しないため、波動関数は一度に一つの「多重波動」を規定することになる。すなわち、ボーム力学的な粒子たちの現実の位置 \((q_1, \dots, q_N)\) に対応する多重波動である。このアプローチは、ベロット（Belot, 2012）<sup>50</sup> によって初めて定式化され、同時に批判もなされたものである。ベロットはこれを「多重場（multi-field）」と名付けた。その後、ヒューバートとロマーノ（Hubert & Romano, 2018）によって再び取り上げられ、擁護されるに至った。要するに、「多重場」という見解では、波動関数を3次元空間における新しい種類の場とみなす。この場は（\(n\) 粒子系に対して）、ある瞬間において、ボーム力学的な粒子たちの現実の位置に対応する位置座標の順序付けられた \(n\) 組（\(n\)-tuple）に対して、特定の複素数値 \(c\) を割り当てるものである。<sup>51</sup>
+</span>
+
+\[
+ψ(q_1, . . . , q_N) = c \tag{9}
+\]
+
+</p><p style="padding-left:4em;">
+
+<sup>49</sup> This interpretation may be well suited, however, within an ontic structuralist approach to the
+wave function.
+
+<br><span style="color:blue;">
+しかし、波動関数に対する存在論的構造主義のアプローチにおいては、この解釈は非常に適しているかもしれない。
+</span>
+</p><p style="padding-left:4em;">
+
+<sup>50</sup> Belot dismisses the multi-field view (mostly) for the back reaction problem: while the multi-field
+acts on the Bohmian particles, the latter do not act back on the multi-field, contrary to the
+field-particle interplay that characterizes classical fields. This is correct, but we do not see why
+the multi-field should behave like a classical field. The main point of introducing a new field is
+to define a new entity that may (and probably will) behave differently from classical entities.
+
+<br><span style="color:blue;">
+ベロットは、「反作用」の問題に関して、多重場（multi-field）の考え方を（概ね）否定している。すなわち、多重場はボーム力学的な粒子に作用するものの、粒子側から多重場への反作用は生じない。これは、古典的な場に見られるような「場と粒子の相互作用」とは対照的である。この指摘は正しいが、そもそもなぜ多重場が古典的な場のように振る舞わなければならないのか、その理由は明らかではない。新たな場を導入する主な目的は、古典的な実体とは異なる振る舞いをする（そして、おそらく実際にそうなるであろう）新たな実体を定義することにあるからだ。
+</span>
+</p><p style="padding-left:4em;">
+
+<sup>51</sup> Note that, while on the ontological level the positions of the Bohmian particles are fixed at
+any instant of time (thus we have only one value of the multi-field at each instant of time),
+epistemically the particles’ positions are distributed according to the Born rule.
+
+<br><span style="color:blue;">
+存在論的なレベルでは、ボーム力学における粒子の位置は任意の時刻において確定している（したがって、各時刻において多重場はただ一つの値をとる）が、認識論的なレベルでは、粒子の位置はボルンの規則に従って分布していることに注意されたい。
+</span>
+</p><p>
+
+Having complex values is not necessary for defining the multi-field: one of
+the authors (D.R.) suggested, in fact, that the multi-field might be more naturally
+interpreted in the original Bohm’s second-order theory (Bohm 1952), where the
+motion of the particles is guided by real forces originated by real-valued fields:
+the amplitude R(x, t) and phase S(x, t) of the wave function (Romano 2021).
+According to this view there are two (real-valued) multi-fields, one corresponding
+to the amplitude and one corresponding to the phase of the wave function,
+and the wave function is just a mathematical tool to encode the information
+and coupling between these two multi-fields. A final suggestion goes back to
+Schrödinger, who also regarded the idea to split the wave function into real
+components as a possibility to connect it with the ontology of the microscopic
+world:<sup>52</sup>
+
+<br><span style="color:blue;">
+「多重場（multi-field）」を定義するにあたって、複素数値を用いることは必ずしも必要ではない。実際、著者の一人（D.R.）は、この多重場を、ボームによる当初の二階理論（Bohm 1952）の枠組みにおいて解釈する方がより自然である可能性を示唆している。同理論では、粒子の運動は、波動関数の振幅 $R(x, t)$ および位相 $S(x, t)$ という、実数値の場に由来する実の力によって導かれる（Romano 2021）。この見方によれば、（実数値の）多重場は二つ存在することになる。一方は波動関数の振幅に対応し、もう一方は位相に対応する。そして波動関数は、これら二つの多重場に関する情報や、それらの間の結合を記述するための単なる数学的道具に過ぎないということになる。もう一つの示唆はシュレーディンガーにまで遡る。彼は、波動関数を実成分に分割するという考え方を、それを微視的世界の存在論（オントロジー）と結びつけるための一つの可能​​性と見なしていたのである。<sup>52</sup>
+</span>
+</p><p style="padding-left:4em;">
+
+<sup>52</sup> Schrödinger (1926d), sect. 7: “On the physical significance of the field scalar”; English translation
+in Schrödinger (1928, p. 123).
+
+<br><span style="color:blue;">
+シュレーディンガー (1926d)、第7節：「場スカラーの物理的意義について」；シュレーディンガー (1928, p. 123) における英訳。
+</span>
+</p><p style="padding-left:4em;">
+
+Meantime, there is no doubt a certain crudeness in the use of a complex wave
+function. If it were unavoidable in principle, and not merely a facilitation of the
+calculation, this would mean that there are in principle two wave functions, which
+must be used together in order to obtain information on the state of the system.
+This somewhat unacceptable inference admits, I believe, of the very much more
+congenial interpretation that the state of the system is given by a real function and
+its time-derivative.
+
+<br><span style="color:blue;">
+ところで、複素波動関数を用いることには、間違いなくある種の粗削りな側面がある。もしこれが単なる計算上の便宜ではなく、原理的に避けられないものだとしたら、それは、系の状態に関する情報を得るためには、原理的に二つの波動関数を組み合わせて用いる必要があることを意味することになる。このような、ある意味受け入れがたい帰結に対しては、もっとずっと納得のいく解釈が可能であると私は考える。すなわち、系の状態は、実関数とその時間微分によって与えられるという解釈である。
+</span>
+</p><p>
+
+The different realist approaches to the wave function discussed in the paper,
+all inspired (directly or indirectly) by Schrödinger’s proposal in 1926,<sup>53</sup> are listed
+in the following table:
+
+<br><span style="color:blue;">
+本稿で論じられる波動関数に対する様々な実在論的アプローチは、いずれも（直接的あるいは間接的に）1926年のシュレーディンガーの提案<sup>53</sup>に触発されたものであり、以下の表にまとめられている。
+</span>
+</p><p style="padding-left:4em;">
+
+<sup>53</sup> On the plurality of ontologies proposed for Bohm’s theory and the GRW theory, see Matarese,
+Hoffmann and Werner (this volume).
+
+<br><span style="color:blue;">
+ボームの理論およびGRW理論に関して提案されている複数の存在論については、Matarese, Hoffmann and Werner（本巻）を参照のこと。
+</span>
+</p><p>
+
+Table 1 Realist approaches to the wave function
+
+<br><span style="color:blue;">
+表1 波動関数に対する実在論的アプローチ
+</span>
+
+\[
+\begin{array}{l l l}
+\hline
+
+\textbf{Author (year) } & \textbf{Framework} & \textbf{Proposed approach} \\
+\hline
+
+\text{Schrödinger (1926)} & \text{Standard QM } & \text{electron charge density} \\
+\text{Forrest (1988)} & \text{Standard QM} & \text{polywave} \\
+\text{Ghirardi et al. (1995)} & \text{CSL model } & \text{mass density} \\
+\text{Hubert & Romano (2018)} & \text{Bohm’s theory} & \text{multi-field} \\
+\hline
+
+\end{array}
+\]
+
+</p>
+   
+<h2>6 CONCLUSIONS <span style="color:blue;">結論</span></h2>
+
+<p>
+From his earliest works on wave mechanics, Schrödinger thought of the new
+quantum theory as a realist theory of the microscopic world. His interpretation of
+(the absolute square of) the wave function as a physical field in 3D space shows us
+that quantum theory does not force us to renounce a precise description of matter.
+In fact, this served as a concrete example for the construction of modern realist
+approaches to the wave function, such as the mass-density and the multi-field
+approaches. Furthermore, Schrödinger’s interpretation of the electron as electric
+charge density seems to be implicitly used nowadays in quantum chemistry in
+formal techniques and approximations for computing the shapes of atoms and
+molecules. All this is a lively part of Schrödinger’s legacy, of which this paper,
+on the occasion of the centenary of quantum mechanics, is a humble tribute.
+
+<br><span style="color:blue;">
+シュレーディンガーは、波動力学に関する初期の著作の段階から、この新しい量子論を、微視的世界を扱う「実在論的」な理論として捉えていた。波動関数（の絶対値の二乗）を3次元空間における物理的場と見なす彼の解釈は、量子論が必ずしも物質の精密な記述を放棄させるものではないことを示している。実際、この解釈は、質量密度アプローチや多重場アプローチといった、波動関数に対する現代の実在論的アプローチを構築する上での具体的な先例となった。さらに、電子を電荷密度と見なすシュレーディンガーの解釈は、今日の量子化学においても、原子や分子の形状を計算するための形式的手法や近似法の中に、暗黙のうちに活用されている。これらすべてがシュレーディンガーの遺産として今なお息づいており、量子力学の誕生から100年を迎えるにあたって執筆された本稿は、その遺産に対するささやかな賛辞である。
+</span>
+</p>
+
+<h2>ACKNOWLEDGMENTS <span style="color:blue;">謝辞</span></h2>
+
+<p>
+We warmly thank Raoni Arroyo and Matteo Morganti for inviting us to contribute
+to this volume. The work of D. R. has been supported by the project QUANTUMARROW, “A Quantum Origin for Time’s Arrow” (MUR/PNRR Young
+Researchers, SOE2024_0000070), funded by the European Union – NextGenerationEU and hosted by the Department of Human Sciences at the University of
+Verona.
+
+<br><span style="color:blue;">
+本巻への寄稿の機会をくださったラオニ・アロヨ氏とマッテオ・モルガンティ氏に、心より感謝申し上げます。D. R.の研究は、欧州連合（EU）の「NextGenerationEU」から資金提供を受け、ヴェローナ大学人文科学部を拠点とするプロジェクト「QUANTUMARROW（時間の矢の量子論的起源）」（MUR/PNRR若手研究者支援、SOE2024_0000070）の支援を受けています。
+</span>
+</p>
+
+<h2>REFERENCES <span style="color:blue;">参考文献</span></h2>
+
+<p>
+<div class="styleRef">
+<ul><li>
+Acuña, P. (forthcoming). From incompleteness to nonlocality. In R. Arroyo & M. Morganti
+(Eds.), Quantum Dilemmas: Philosophical Issues in Quantum Theory after One Century.
+Cham: Springer.
+
+<br><span style="color:blue;">
+『不完全性から非局所性へ』 (近刊)
+</span>
+</li><br><li>
+
+Albert, D. Z. (1996). Elementary quantum metaphysics. In J. T. Cushing, A. Fine, & S.
+Goldstein (Eds.), Bohmian Mechanics and Quantum Theory: An Appraisal (pp. 277–284).
+Dordrecht: Kluwer.
+
+<br><span style="color:blue;">
+『初等的量子形而上学』 (1996)
+</span>
+</li><br><li>
+
+Allori, V., Goldstein, S., Tumulka, R., & Zanghì, N. (2008). On the common structure of
+Bohmian mechanics and the Ghirardi–Rimini–Weber theory. The British Journal for the
+Philosophy of Science, 59(3), 353–389.
+
+<br><span style="color:blue;">
+『ボーム力学とジラルディ＝リミニ＝ウェーバー理論の共通構造について』 (2008)
+</span>
+</li><br><li>
+
+Allori, V., Goldstein, S., Tumulka, R., & Zanghì, N. (2014). Predictions and primitive
+ontology in quantum foundations: a study of examples. The British Journal for the
+Philosophy of Science, 65(2), 323-352.
+
+<br><span style="color:blue;">
+『量子基礎論における予測と根源的存在論：諸事例の検討』 (2014)
+</span>
+</li><br><li>
+
+Allori, V. (forthcoming). From Einstein’s statistical interpretation to the de Broglie–
+Bohm pilot-wave theory: Reductionism, locality, and the incompleteness of quantum
+mechanics. In R. Arroyo & M. Morganti (Eds.), Quantum Dilemmas: Philosophical Issues
+in Quantum Theory after One Century. Cham: Springer.
+
+<br><span style="color:blue;">
+『アインシュタインの統計的解釈からド・ブロイ＝ボームのパイロット波理論へ：還元主義、局所性、そして量子力学の不完全性』 (近刊)
+</span>
+</li><br><li>
+
+Bacciagaluppi, G. (2025). The role of decoherence in quantum mechanics. In E. N. Zalta
+& U. Nodelman (Eds.), The Stanford Encyclopedia of Philosophy (Spring 2025 Edition).
+https://plato.stanford.edu/archives/spr2025/entries/qm-decoherence/
+
+<br><span style="color:blue;">
+『量子力学におけるデコヒーレンスの役割』 (2025)
+</span>
+</li><br><li>
+Bassi, A., & Ghirardi, G. (2003). Dynamical reduction models. Physics Reports, 379(5-6),
+257-426.
+
+<br><span style="color:blue;">
+『動的還元モデル』 (2003)
+</span>
+</li><br><li>
+
+Belot, G. (2012). Quantum states for primitive ontologists: A case study. European Journal
+for Philosophy of Science 2(1): 67–83.
+
+<br><span style="color:blue;">
+『原始存在論者のための量子状態：事例研究』 (2012)
+</span>
+</li><br><li>
+
+Bohm, D. (1952). A suggested interpretation of the quantum theory in terms of “hidden”
+variables. I. Physical Review, 85(2), 166.
+
+<br><span style="color:blue;">
+『「隠れた」変数による量子論の解釈案』 (1952)
+</span>
+</li><br><li>
+
+Bohm, D., Hiley, B. J., & Kaloyerou, P. N. (1987). An ontological basis for the quantum
+theory. Physics Reports, 144(6), 321-375.
+
+<br><span style="color:blue;">
+『量子論の存在論的基盤』 (1987)
+</span>
+</li><br><li>
+
+Born, M., and P. Jordan (1925). Zur Quantenmechanik. Zeitschrift für Physik 34: 858–888.
+
+<br><span style="color:blue;">
+『量子力学について』 (1925)
+</span>
+</li><br><li>
+
+Born, M., W. Heisenberg, and P. Jordan (1926). Zur Quantenmechanik II. Zeitschrift für
+Physik 35: 557–615.
+
+<br><span style="color:blue;">
+『量子力学について II』 (1926)
+</span>
+</li><br><li>
+
+Callender, C. (2023). Quantum mechanics: Keeping it real? The British Journal for the
+Philosophy of Science 74(4): 837–851.
+
+<br><span style="color:blue;">
+『量子力学：実在を維持するか？』 (2023)
+</span>
+</li><br><li>
+
+Calosi, C. (forthcoming). Varieties of wavefunction fundamentalism. In R. Arroyo & M.
+Morganti (Eds.), Quantum Dilemmas: Philosophical Issues in Quantum Theory after One
+Century. Cham: Springer.
+
+<br><span style="color:blue;">
+『波動関数根源主義の諸相』 (近刊)
+</span>
+</li><br><li>
+
+Crull, E. M. (2013). Exploring philosophical implications of quantum decoherence.
+Philosophy Compass 8(9): 875–885.
+
+<br><span style="color:blue;">
+『量子デコヒーレンスの哲学的含意を探る』 (2013)
+</span>
+</li><br><li>
+
+De Broglie, L. (1924). Recherches sur la théorie des quanta. Paris: Sorbonne.
+Duncan, A., and M. Janssen (2023). Constructing Quantum Mechanics. Volume Two: The
+Arch, 1923–1927. Oxford: Oxford University Press.
+
+<br><span style="color:blue;">
+『量子論に関する研究』 (1924)
+</span>
+</li><br><li>
+
+Einstein, A. (1924). Quantentheorie des einatomigen idealen Gases I. Sitzungsberichte der
+Preußischen Akademie der Wissenschaften: 261–267.
+
+<br><span style="color:blue;">
+『理想的なガスの量論 I』 (1924)
+</span>
+</li><br><li>
+
+Einstein, A. (1925). Quantentheorie des einatomigen idealen Gases II. Sitzungsberichte der
+Preußischen Akademie der Wissenschaften: 3–14.
+
+<br><span style="color:blue;">
+『理想的なガスの量論 Ⅱ』 (1925)
+</span>
+</li><br><li>
+
+Esfeld, M. (2014). The primitive ontology of quantum physics: guidelines for an assessment of the proposals. Studies in History and Philosophy of Science Part B: Studies in
+History and Philosophy of Modern Physics, 47, 99-106.
+
+<br><span style="color:blue;">
+『量子物理学の原始的オントロジー：提案の評価のためのガイドライン』 (2014)
+</span>
+</li><br><li>
+
+Forrest, P. (1988). Quantum Metaphysics. New York: Blackwell.
+
+<br><span style="color:blue;">
+『量子形而上学』 (1988)
+</span>
+</li><br><li>
+
+Ghirardi, G. C., Rimini, A., & Weber, T. (1986). Unified dynamics for microscopic and
+macroscopic systems. Physical Review D, 34(2), 470.
+
+<br><span style="color:blue;">
+『微視的システムと巨視的システムの統一力学』 (1986)
+</span>
+</li><br><li>
+
+Ghirardi, G. C., Pearle, P., & Rimini, A. (1990). Markov processes in Hilbert space and
+continuous spontaneous localization of systems of identical particles. Physical Review
+A, 42(1), 78–89.
+
+<br><span style="color:blue;">
+『ヒルベルト空間におけるマルコフ過程と同一粒子系の連続的自発局在化』 (1990)
+</span>
+</li><br><li>
+
+Ghirardi, G. C., Grassi, R., & Benatti, F. (1995). Describing the macroscopic world: closing
+the circle within the dynamical reduction program. Foundations of Physics, 25(1), 5-38.
+
+<br><span style="color:blue;">
+『巨視的世界の記述： 動的還元プログラムにおける円環の完成』 (1995)
+</span>
+</li><br><li>
+
+Hanle, P. A. (1977). The coming of age of Erwin Schrödinger: His quantum statistics of
+ideal gases. Archive for History of Exact Sciences 17: 165–192.
+
+<br><span style="color:blue;">
+『エルヴィン・シュレーディンガーの成熟：理想気体の量子統計』 (1977)
+</span>
+</li><br><li>
+
+Heisenberg, W. (1925). Über quantentheoretische Umdeutung kinematischer und mechanischer Beziehungen. Zeitschrift für Physik 33: 879–893.
+
+<br><span style="color:blue;">
+『究極の量子理論、運動機械と機械の研究』 (1925)
+</span>
+</li><br><li>
+
+Hubert, M., and D. Romano (2018). The Wave Function as a Multi-field. European Journal
+for Philosophy of Science 8(3): 521–537.
+
+<br><span style="color:blue;">
+『多場としての波動関数』 (2018)
+</span>
+</li><br><li>
+
+Joas, C., and C. Lehner (2009). The classical roots of wave mechanics: Schrödinger’s
+transformations of the optical-mechanical analogy. Studies in History and Philosophy of
+Science Part B: Studies in History and Philosophy of Modern Physics 40: 
+338–351.
+
+<br><span style="color:blue;">
+『波動力学の古典的ルーツ：シュレーディンガーによる光学力学的アナロジーの変換』 (2009)
+</span>
+</li><br><li>
+
+Lombardi, O., & Fortin, S. (forthcoming). Schrödinger on electron density: Current
+relevance in quantum chemistry. In R. Arroyo & M. Morganti (Eds.), Quantum
+Dilemmas: Philosophical Issues in Quantum Theory after One Century. Cham: Springer.
+
+<br><span style="color:blue;">
+『電子密度に関するシュレーディンガー：量子化学における現在の関連性』 (近刊)
+</span>
+</li><br><li>
+
+Matarese, V., Hoffmann, V., & Werner, J. (forthcoming). Nomic indeterminacy in quantum
+mechanics: A centennial problem. In R. Arroyo & M. Morganti (Eds.), Quantum
+Dilemmas: Philosophical Issues in Quantum Theory after One Century. Cham: Springer.
+
+<br><span style="color:blue;">
+『量子力学における法則的不確定性：100年来の問題』 (近刊)
+</span>
+</li><br><li>
+
+Maudlin, T. W. (2007). Completeness, supervenience and ontology. Journal of Physics A:
+Mathematical and Theoretical, 40(12), 3151-3171.
+
+<br><span style="color:blue;">
+『完全性、上位性、そして存在論』 (2007)
+</span>
+</li><br><li>
+
+Mehra, J., and H. Rechenberg (1987a). The Historical Development of Quantum Theory, Vol.
+5, Part 1: Erwin Schrödinger and the Rise of Wave Mechanics: Schrödinger in Vienna and
+Zürich, 1887–1925. Heidelberg: Springer.
+
+<br><span style="color:blue;">
+『量子論の歴史的発展、第5巻 第1部：エルヴィン・シュレーディンガーと波動力学の台頭――ウィーンおよびチューリッヒ時代のシュレーディンガー（1887年～1925年）』 (1987)
+</span>
+</li><br><li>
+
+Mehra, J., and H. Rechenberg (1987b). The Historical Development of Quantum Theory,
+Vol. 5, Part 2: Erwin Schrödinger and the Rise of Wave Mechanics: The Creation of Wave
+Mechanics: Early Response and Applications, 1925–1926. Heidelberg: Springer.
+
+<br><span style="color:blue;">
+『量子論の歴史的発展』第5巻 第2部：エルヴィン・シュレーディンガーと波動力学の台頭――波動力学の創出：初期の反応と応用（1925年～1926年）』 (1987)
+</span>
+</li><br><li>
+
+Ney, A. (2021). The World in the Wave Function: A Metaphysics for Quantum Physics. New
+York: Oxford University Press.
+
+<br><span style="color:blue;">
+『波動関数の中の世界――量子物理学のための形而上学』 (2021)
+</span>
+</li><br><li>
+
+Norsen, T. (2017). Foundations of Quantum Mechanics. Springer.
+
+<br><span style="color:blue;">
+『量子力学の基礎』 (2017)
+</span>
+</li><br><li>
+
+Pearle, P. (1989). Combining stochastic dynamical state-vector reduction with spontaneous localization. Physical Review A, 39(5), 2277–2289.
+
+<br><span style="color:blue;">
+『確率的力学的状態ベクトル収縮と自発的局在化の統合』 (1989)
+</span>
+</li><br><li>
+
+Przibram, K. (1967). Letters on Wave Mechanics: Schrödinger, Planck, Einstein, Lorentz. New
+York: Philosophical Library.
+
+<br><span style="color:blue;">
+『波動力学に関する書簡集――シュレーディンガー、プランク、アインシュタイン、ローレンツ』 (1967)
+</span>
+</li><br><li>
+
+Romano, D. (2021). Multi-field and Bohm’s theory. Synthese, 198(11), 10587-10609.
+
+<br><span style="color:blue;">
+『多重場とボームの理論』 (2021)
+</span>
+</li><br><li>
+
+Romano, D. (2022). The unreasonable effectiveness of decoherence. In V. Allori (Ed.),
+Quantum Mechanics and Fundamentality: Naturalizing Quantum Theory between
+Scientific Realism and Ontological Indeterminacy (pp. 3-18). Cham: Springer International Publishing.
+
+<br><span style="color:blue;">
+『デコヒーレンスの不合理な有効』 (2022)
+</span>
+</li><br><li>
+
+Romano, D. (2023). A decoherence-based approach to the classical limit in Bohm’s theory.
+Foundations of Physics, 53(2), 41.
+
+<br><span style="color:blue;">
+『ボーム理論における古典極限へのデコヒーレンスに基づくアプローチ』 (2023)
+</span>
+</li><br><li>
+
+Rusi El Hassani, A., & López, C. (forthcoming). The case against space realism: Heisenberg and algebraic quantum theory. In R. Arroyo & M. Morganti (Eds.), Quantum
+Dilemmas: Philosophical Issues in Quantum Theory after One Century. Cham: Springer.
+
+<br><span style="color:blue;">
+『空間実在論への反論：ハイゼンベルクと代数的量子論』 (近刊)
+</span>
+</li><br><li>
+
+Schlosshauer, M. (2007). Decoherence and the quantum-to-classical transition. Springer:
+Berlin-Heidelberg.
+
+<br><span style="color:blue;">
+『デコヒーレンスと量子-クラス間変換』 (2007)
+</span>
+</li><br><li>
+
+Schlosshauer, M. (2019). Quantum decoherence. Physics Reports, 831, 1-57.
+
+<br><span style="color:blue;">
+『量子デコヒーレンス』 (2019)
+</span>
+</li><br><li>
+
+Schrödinger, Erwin (1926a) ‘Quantisierung als Eigenwertproblem. Erste Mitteilung’,
+Annalen der Physik, 79: 361–76.
+
+<br><span style="color:blue;">
+『量子化を固有値問題として捉える。第一報』 (1926)
+</span>
+</li><br><li>
+
+Schrödinger, Erwin (1926b) ‘Quantisierung als Eigenwertproblem. Zweite Mitteilung’,
+Annalen der Physik, 79: 489–527.
+
+<br><span style="color:blue;">
+『量子化を固有値問題として捉える。第二報』 (1926)
+</span>
+</li><br><li>
+
+Schrödinger, Erwin (1926c) ‘Quantisierung als Eigenwertproblem. Dritte Mitteilung’,
+Annalen der Physik, 80: 437–90.
+
+<br><span style="color:blue;">
+『量子化を固有値問題として捉える。第三報』 (1926)
+</span>
+</li><br><li>
+
+Schrödinger, Erwin (1926d) ‘Quantisierung als Eigenwertproblem. Vierte Mitteilung’,
+Annalen der Physik, 81: 109–39.
+
+<br><span style="color:blue;">
+『量子化を固有値問題として捉える。第四報』 (1926)
+</span>
+</li><br><li>
+
+Schrödinger, E. (1928). Collected Papers on Wave Mechanics. London: Blackie & Son.
+
+<br><span style="color:blue;">
+『波動力学に関する論文集』 (1928)
+</span>
+</li><br><li>
+
+Scott, W. T. (1967). Erwin Schrödinger: An Introduction to His Writings. Amherst: University
+of Massachusetts Press.
+
+<br><span style="color:blue;">
+『エルヴィン・シュレーディンガー：著作入門』 (1967)
+</span>
+</li><br><li>
+
+Sebens, C. T. (2021). Electron charge density: A clue from quantum chemistry for
+quantum foundations. Foundations of Physics 51(4): 75.
+
+<br><span style="color:blue;">
+『電子電荷密度：量子化学から量子力学の基礎への手がかり』 (2021)
+</span>
+</li><br><li>
+
+Simon, D. (ed.) (2006). Albert Einstein: Akademie-Vorträge. Sitzungsberichte der Preußischen
+Akademie der Wissenschaften, 1914–1932. Weinheim: Wiley-VCH.
+
+<br><span style="color:blue;">
+『アルベルト・アインシュタイン：アカデミー講義録――プロイセン科学アカデミーにおける報告（1914年～1932年）』 (2006)
+</span>
+</li><br><li>
+
+Wallace, D. (2012). The Emergent Multiverse: Quantum theory according to the Everett
+interpretation. Oxford University Press, Oxford.
+
+<br><span style="color:blue;">
+『創発的多世界――エヴェレット解釈に基づく量子論』 (2012)
+</span>
+</li><br><li>
+
+Wessels, L. (1979). Schrödinger’s route to wave mechanics. Studies in History and Philosophy of Science Part A 10: 311–340.
+
+<br><span style="color:blue;">
+『シュレーディンガーの波動力学への道筋』 (1979)
+</span>
+</li><br><li>
+
+Zeh, H. D. (1993). There are no quantum jumps, nor are there particles!. Physics Letters A,
+172(4), 189-192.
+
+<br><span style="color:blue;">
+『量子跳躍など存在しないし、粒子も存在しない！』 (1993)
+</span>
+</li><br><li>
+
+Zurek, W. H. (1991). Decoherence and the transition from quantum to classical. Physics
+Today, 44(10), 36-44.
+
+<br><span style="color:blue;">
+『デコヒーレンスと量子から古典への移行』 (1991)
+</span>
+</li><br><li>
+
+Zurek, W. H., Habib, S., & Paz, J. P. (1993). Coherent states via decoherence. Physical
+Review Letters, 70(9), 1187.
+<br><span style="color:blue;">
+『デコヒーレンスを介したコヒーレント状態』 (1993)
+</span>
+</li></ul></div>
+</p>
+    </body>
+</html>
